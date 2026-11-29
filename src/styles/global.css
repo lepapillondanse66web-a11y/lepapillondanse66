@@ -1813,3 +1813,6 @@ p { margin: 0 0 1em; }
 }
 /* Cursos: aire entre la introducción y la tarjeta de la clase presencial */
 .info + .in-person { margin-block-start: 2.75rem; }
+
+/* El resplandor de los cursos no debe ensanchar la página en el celular */
+.courses { overflow-x: clip; overflow-y: visible; }
