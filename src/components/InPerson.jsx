@@ -14,7 +14,9 @@ export default function InPerson({ compact = false }) {
 
   return (
     <aside className={`in-person ${compact ? 'in-person--compact' : ''}`} id="presentiel">
-      <p className="in-person__eyebrow">{t('inPerson.title')}</p>
+      <p className="in-person__eyebrow">
+        <span className="mode-badge mode-badge--inperson">{t('inPerson.title')}</span>
+      </p>
       <h2 className="in-person__title">{t('inPerson.class')}</h2>
       <p className="in-person__text">{t('inPerson.text')}</p>
 

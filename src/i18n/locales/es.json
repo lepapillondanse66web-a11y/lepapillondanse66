@@ -369,5 +369,23 @@
     ],
     "book": "Reservar mi lugar",
     "all": "Todos los cursos y talleres"
+  },
+  "modes": {
+    "choose": "¿Presencial u online? Elige cómo quieres bailar",
+    "badgeInPerson": "Presencial",
+    "badgeOnline": "Online",
+    "badge": {
+      "online": "Online",
+      "inperson": "Presencial",
+      "workshop": "Taller"
+    },
+    "inPersonTitle": "En Perpignan, en la sala",
+    "inPersonText": "Clase en grupo en la Salle Sweet Om: vienes a la sala y bailamos juntas.",
+    "onlineTitle": "Online, desde casa",
+    "onlineText": "Clases para bailar desde tu casa, estés donde estés. No hace falta venir a Perpignan.",
+    "onlineIntro": "Estas clases son a distancia, no en la sala de Perpignan.",
+    "onlineWhen": "[A CONFIRMAR] Días y horarios de las clases online",
+    "workshopTitle": "Talleres creativos",
+    "see": "Ver detalles"
   }
 }

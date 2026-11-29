@@ -369,5 +369,23 @@
     ],
     "book": "Book my spot",
     "all": "All classes and workshops"
+  },
+  "modes": {
+    "choose": "In person or online? Choose how you want to dance",
+    "badgeInPerson": "In person",
+    "badgeOnline": "Online",
+    "badge": {
+      "online": "Online",
+      "inperson": "In person",
+      "workshop": "Workshop"
+    },
+    "inPersonTitle": "In Perpignan, at the studio",
+    "inPersonText": "Group class at the Salle Sweet Om: you come to the studio and we dance together.",
+    "onlineTitle": "Online, from home",
+    "onlineText": "Classes to dance from home, wherever you are. No need to come to Perpignan.",
+    "onlineIntro": "These classes take place remotely, not at the Perpignan studio.",
+    "onlineWhen": "[TO CONFIRM] Days and times of the online classes",
+    "workshopTitle": "Creative workshops",
+    "see": "See details"
   }
 }

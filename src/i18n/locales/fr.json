@@ -369,5 +369,23 @@
     ],
     "book": "Réserver ma place",
     "all": "Tous les cours et ateliers"
+  },
+  "modes": {
+    "choose": "En présentiel ou en ligne ? Choisis comment tu veux danser",
+    "badgeInPerson": "Présentiel",
+    "badgeOnline": "En ligne",
+    "badge": {
+      "online": "En ligne",
+      "inperson": "Présentiel",
+      "workshop": "Atelier"
+    },
+    "inPersonTitle": "À Perpignan, en salle",
+    "inPersonText": "Cours collectif à la Salle Sweet Om : tu viens en salle et nous dansons ensemble.",
+    "onlineTitle": "En ligne, depuis chez toi",
+    "onlineText": "Des cours pour danser chez toi, où que tu sois. Pas besoin de venir à Perpignan.",
+    "onlineIntro": "Ces cours se font à distance, pas dans la salle de Perpignan.",
+    "onlineWhen": "[À CONFIRMER] Jours et horaires des cours en ligne",
+    "workshopTitle": "Ateliers créatifs",
+    "see": "Voir les détails"
   }
 }

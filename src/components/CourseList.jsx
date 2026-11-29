@@ -6,17 +6,29 @@ import SafeImg from './SafeImg'
 import OrnateButton from './OrnateButton'
 import { ServiceActions, ServiceMeta } from './ServiceCard'
 
-export default function CourseList() {
+// Modalidad de cada curso (mismo orden que courses.items): se muestra con una
+// etiqueta grande para que se distinga online de presencial a simple vista.
+// [A CONFIRMAR con Zulgey qué clases son online]
+export const COURSE_MODES = ['online', 'online', 'online', 'workshop']
+
+export default function CourseList({ only } = {}) {
   const { t, i18n } = useTranslation()
-  const items = t('courses.items', { returnObjects: true })
+  const all = t('courses.items', { returnObjects: true })
+  const items = all
+    .map((c, i) => ({ ...c, i }))
+    .filter((c) => !only || only.includes(COURSE_MODES[c.i]))
 
   return (
     <ul className="courses">
-      {items.map((c, i) => {
+      {items.map(({ i, ...c }) => {
         const service = findService(COURSE_SERVICES[i])
+        const mode = COURSE_MODES[i]
         return (
           <li key={c.title} className="course">
-            <h3 className="course__title">{c.title}</h3>
+            <h3 className="course__title">
+              <span className={`mode-badge mode-badge--${mode}`}>{t(`modes.badge.${mode}`)}</span>
+              {c.title}
+            </h3>
             <div className="course__body">
               <p className="course__text">{c.text}</p>
               {service ? (
