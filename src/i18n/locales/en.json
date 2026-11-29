@@ -387,5 +387,10 @@
     "onlineWhen": "[TO CONFIRM] Days and times of the online classes",
     "workshopTitle": "Creative workshops",
     "see": "See details"
+  },
+  "reviews": {
+    "title": "What students say",
+    "leave": "Leave a review",
+    "stars": "{{n}} out of 5 stars"
   }
 }

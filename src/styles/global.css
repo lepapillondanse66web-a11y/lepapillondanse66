@@ -1876,3 +1876,10 @@ p { margin: 0 0 1em; }
 /* El resplandor de los cursos no debe ensanchar la página en el celular */
 .courses { overflow-x: clip; overflow-y: visible; }
 .door__when { display: grid; gap: .1rem; }
+
+/* ---------- Opiniones de alumnas ---------- */
+.reviews__list { list-style: none; padding: 0; margin: 0 auto 2rem; max-width: var(--max); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1.25rem; }
+.review { background: rgb(255 248 240 / 0.82); border: 1px solid rgb(214 168 79 / 0.7); border-radius: 22px; padding: 1.3rem 1.4rem; display: grid; gap: .5rem; align-content: start; }
+.review__stars { color: #b8862f; letter-spacing: .15em; margin: 0; }
+.review__text { margin: 0; font-size: 1.12rem; line-height: 1.5; font-style: italic; }
+.review__name { margin: 0; font-weight: 700; color: var(--purple); }

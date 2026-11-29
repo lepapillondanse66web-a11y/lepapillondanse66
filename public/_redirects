@@ -1,3 +1,8 @@
+# Opiniones: el QR impreso apunta a /avis. Cuando Sully pase el enlace de
+# "Pedir reseñas" de su Perfil de Empresa en Google, reemplazar la dirección de
+# abajo por ese enlace (302 = temporal, así se puede cambiar cuando haga falta).
+/avis  https://www.google.com/maps/search/?api=1&query=Le+Papillon+Danse+66+Perpignan  302
+
 # Direcciones del sitio viejo de Wix → páginas nuevas (301 = mudanza permanente,
 # así Google pasa el posicionamiento de las páginas viejas a las nuevas)
 /portfolio-collections/portfolio/réservation-de-cours-en-ligne  /fr/reserver  301

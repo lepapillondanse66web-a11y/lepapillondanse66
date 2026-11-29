@@ -387,5 +387,10 @@
     "onlineWhen": "[À CONFIRMER] Jours et horaires des cours en ligne",
     "workshopTitle": "Ateliers créatifs",
     "see": "Voir les détails"
+  },
+  "reviews": {
+    "title": "Ce qu'en disent les élèves",
+    "leave": "Laisser un avis",
+    "stars": "{{n}} étoiles sur 5"
   }
 }

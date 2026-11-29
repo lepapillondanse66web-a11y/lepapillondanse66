@@ -5,6 +5,7 @@ import { SERVICES } from '../config/booking'
 import BookLink from '../components/BookLink'
 import CourseList from '../components/CourseList'
 import InPerson from '../components/InPerson'
+import Reviews from '../components/Reviews'
 import SafeImg from '../components/SafeImg'
 import OrnateButton from '../components/OrnateButton'
 
@@ -90,6 +91,9 @@ export default function Home() {
           <OrnateButton as={Link} to={`/${lang}/soins`}>{t('services.discover')}</OrnateButton>
         </p>
       </section>
+
+      {/* Opiniones de alumnas (aparece cuando haya opiniones cargadas) */}
+      <Reviews />
 
       {/* Information et tarifs */}
       <section className="block sky block--short">

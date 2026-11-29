@@ -387,5 +387,10 @@
     "onlineWhen": "[A CONFIRMAR] Días y horarios de las clases online",
     "workshopTitle": "Talleres creativos",
     "see": "Ver detalles"
+  },
+  "reviews": {
+    "title": "Lo que dicen las alumnas",
+    "leave": "Deja tu opinión",
+    "stars": "{{n}} de 5 estrellas"
   }
 }
