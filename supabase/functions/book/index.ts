@@ -1,7 +1,7 @@
 // POST /functions/v1/book
 // Reserva de un servicio o inscripción a un evento desde el sitio.
 // Body: { serviceKey, startsAt }, { eventId } o { packageKey } (paquete mensual), más
-//       { name, email, phone?, notes?, lang, tz?, trial?, website (trampa anti-spam, vacío) }
+//       { name, email, phone?, notes?, lang, tz?, trial?, startsOn? (planes), website (trampa anti-spam, vacío) }
 import { admin, clean, cors, errorCode, isEmail, json, LANGS, loadFull, loadPackage, paypalLink } from '../_shared/common.ts'
 import { sendAll } from '../_shared/email.ts'
 import { adminEmail, adminPackageEmail, confirmationEmail, packageEmail } from '../_shared/templates.ts'
@@ -44,6 +44,7 @@ Deno.serve(async (req) => {
     const { data, error } = await db.rpc('create_package_purchase', {
       p_package_key: body.packageKey, p_name: name, p_email: email,
       p_phone: phone, p_lang: lang, p_notes: notes,
+      p_starts_on: typeof body.startsOn === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(body.startsOn) ? body.startsOn : null,
     }).single()
     if (error || !data) {
       const code = errorCode(error?.message)

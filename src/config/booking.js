@@ -24,13 +24,16 @@ export const BOOKING = {
 
 // Servicios: los textos están en los archivos de idioma (services.items.<key>)
 // price en euros (0 = gratis), minutes = duración
+// plans = modalidades de los planes de 1 / 3 meses. La sala (presencial) es solo
+// danza intuitiva y oriental, lunes 18:00–19:15 y miércoles 11:00–12:00; la
+// clase de prueba (15 €) es en la sala. Preparación corporal es solo online.
 export const SERVICES = {
   dance: [
-    { key: 'intuitiveDance', price: 45, minutes: 45, online: true, freeTrial: true, trialPrice: 15,
+    { key: 'intuitiveDance', price: 45, minutes: 60, online: true, freeTrial: true, trialPrice: 15, plans: ['presencial', 'online'],
       url: service('73ecbe7b-ae30-4e90-a0a4-e887201f2e33') },
-    { key: 'orientalIntuitive', price: 35, minutes: 45, online: true, freeTrial: true, trialPrice: 15,
+    { key: 'orientalIntuitive', price: 35, minutes: 60, online: true, freeTrial: true, trialPrice: 15, plans: ['presencial', 'online'],
       url: service('b680ddc3-931e-440d-89e3-d5ca0ad3d495') },
-    { key: 'pilatesOnline', price: 60, minutes: 45, online: true, freeTrial: true, trialPrice: 15,
+    { key: 'pilatesOnline', price: 60, minutes: 45, online: true, plans: ['online'],
       url: service('aad8c50e-880d-41b4-b4ad-55c266877270') },
   ],
   care: [

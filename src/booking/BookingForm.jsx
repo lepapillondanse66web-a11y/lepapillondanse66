@@ -84,15 +84,15 @@ export function BookingForm({ onSubmit, submitLabel, trial = null, trialOnly = n
   )
 }
 
-// Pantalla final: reservado + botón de PayPal si hay que pagar
 // Mensaje de WhatsApp para Zulgey con todos los datos, para que le pase la cuenta
-function waPayLink(t, lang, { what, slot, amount, name, email, phone }) {
+function waPayLink(t, lang, { what, slot, start, amount, name, email, phone }) {
   const when = slot ? `${formatDay(slot, lang)} · ${formatTime(slot, lang)} (${t('booking.franceTime')})` : ''
   const lines = [
     t('booking.wa.hello'),
     '',
     `• ${t('booking.wa.what')}: ${what}`,
     when ? `• ${t('booking.wa.when')}: ${when}` : null,
+    start ? `• ${start}` : null,
     `• ${t('booking.wa.amount')}: ${amount}`,
     `• ${t('booking.wa.name')}: ${name}`,
     `• Email: ${email}`,
@@ -103,7 +103,8 @@ function waPayLink(t, lang, { what, slot, amount, name, email, phone }) {
   return `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`
 }
 
-export function BookingSuccess({ title, email, booking, slot, trial = false, what = '', name = '', phone = '' }) {
+// Pantalla final: reservado + botón de WhatsApp para pagar por transferencia
+export function BookingSuccess({ title, email, booking, slot, start = '', trial = false, what = '', name = '', phone = '' }) {
   const { t, i18n } = useTranslation()
   const price = usePrice()
   const amount = price(booking?.price)
@@ -125,18 +126,13 @@ export function BookingSuccess({ title, email, booking, slot, trial = false, wha
       )}
       {trial && <p className="bk-success__trial">{t('booking.trialFree')}</p>}
       <p>{t('booking.successEmail', { email })}</p>
-      {booking?.paypalUrl && (
+      {start && <p className="bk-success__when"><strong>{start}</strong></p>}
+      {booking?.status === 'pending_payment' && Number(booking.price) > 0 && (
         <>
           <p>{t('booking.successPay', { amount })}</p>
           <p className="center bk-success__pay">
-            <OrnateButton as="a" className="ornate--book" href={booking.paypalUrl} target="_blank" rel="noopener">
-              {t('booking.payNow', { amount })}
-            </OrnateButton>
-          </p>
-          <p className="center bk-success__or">{t('booking.wa.or')}</p>
-          <p className="center bk-success__pay">
             <a className="bk-wa" target="_blank" rel="noopener"
-              href={waPayLink(t, i18n.language, { what: what || title || '', slot, amount, name, email, phone })}>
+              href={waPayLink(t, i18n.language, { what: what || title || '', slot, start, amount, name, email, phone })}>
               <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>
               {t('booking.wa.button')}
             </a>

@@ -125,7 +125,7 @@ function PurchaseRow({ x, today, onChange, onDelete }) {
         </span>
         <span className="adm-bk__who">
           <strong>{x.client_name}</strong>
-          <small>{packName(x.pack)}{x.pack.months >= 3 ? ' · con material teórico' : ''}</small>
+          <small>{packName(x.pack)}{x.pack.mode === 'online' && x.pack.months >= 3 ? ' · con material teórico' : ''}</small>
         </span>
         <span className="adm-bk__price">{money(x.price)}</span>
         <span className={`adm-badge adm-badge--${st.tone}`}>{st.label}</span>
@@ -163,7 +163,7 @@ function PurchaseRow({ x, today, onChange, onDelete }) {
             )}
             {x.status === 'pending_payment' && (
               <button className="adm-btn" disabled={busy}
-                onClick={async () => { setBusy(true); try { await notifyPackage(x.id, 'confirmation'); setMsg({ ok: 'Email reenviado (con PayPal y WhatsApp).' }) } catch { setMsg({ error: 'No se pudo enviar el email.' }) } setBusy(false) }}>
+                onClick={async () => { setBusy(true); try { await notifyPackage(x.id, 'confirmation'); setMsg({ ok: 'Email reenviado (con el botón de WhatsApp para pagar).' }) } catch { setMsg({ error: 'No se pudo enviar el email.' }) } setBusy(false) }}>
                 Reenviar email con el pago
               </button>
             )}
@@ -213,7 +213,7 @@ function Prices({ packs, onSaved }) {
   return (
     <form className="adm-box" onSubmit={save}>
       <h2>Precios de los paquetes</h2>
-      <p className="adm-help">Marcá «En la página» para que se pueda comprar. Los de 3 meses o más dicen «Incluye material teórico».</p>
+      <p className="adm-help">Marcá «En la página» para que se pueda comprar. Los online de 3 meses dicen «Incluye material teórico» (los de la sala son solo danza).</p>
       <table className="adm-table">
         <thead><tr><th>Paquete</th><th>Precio (€)</th><th>En la página</th></tr></thead>
         <tbody>

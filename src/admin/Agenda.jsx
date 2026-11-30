@@ -178,7 +178,7 @@ function NewBooking({ onDone }) {
         <label className="adm-field"><span>Teléfono</span><input name="phone" type="tel" /></label>
         <label className="adm-field adm-span2"><span>Notas</span><textarea name="notes" rows={2} /></label>
       </div>
-      <label className="adm-check"><input type="checkbox" name="send" defaultChecked /> Mandarle el email de confirmación (con el link de PayPal si está pendiente)</label>
+      <label className="adm-check"><input type="checkbox" name="send" defaultChecked /> Mandarle el email de confirmación (con el botón de WhatsApp para pagar si está pendiente)</label>
       {error && <p className="adm-error">{error}</p>}
       <button className="adm-btn adm-btn--main" disabled={busy}>{busy ? 'Guardando…' : 'Guardar reserva'}</button>
     </form>

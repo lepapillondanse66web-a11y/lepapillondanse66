@@ -10,7 +10,7 @@ await db.exec(`
   create function auth.uid() returns uuid language sql stable as
     $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
   set timezone = 'UTC';`)
-for (const f of ['20261030000000_reservas', '20261031000000_reglas_zulgey', '20261118000000_clases_danza', '20261130000000_zona_horaria_alumna', '20261130010000_primera_clase_gratis', '20261130020000_clase_de_prueba', '20261130030000_prueba_paga', '20261130040000_vacaciones_presencial', '20261201000000_paquetes'])
+for (const f of ['20261030000000_reservas', '20261031000000_reglas_zulgey', '20261118000000_clases_danza', '20261130000000_zona_horaria_alumna', '20261130010000_primera_clase_gratis', '20261130020000_clase_de_prueba', '20261130030000_prueba_paga', '20261130040000_vacaciones_presencial', '20261201000000_paquetes', '20261201010000_paquetes_inicio'])
   await db.exec(readFileSync(new URL(`../migrations/${f}.sql`, import.meta.url), 'utf8'))
 
 const q = async (sql, p) => (await db.query(sql, p)).rows
@@ -49,6 +49,20 @@ ok(c.cancelled_at && !c.paid_at, 'cancelar guarda la fecha y saca la de pago')
 
 await q(`update packages set price=80, active=true where key='presencial1x2'`)
 ok(Number((await buy('presencial1x2', 'd@m.com')).price) === 80, 'cuando Zulgey le pone precio, se puede comprar el de 2 por semana')
+
+// Fecha de inicio elegida por la alumna
+const nextDow = (dow) => { const d = new Date(); d.setUTCDate(d.getUTCDate() + 1); while (d.getUTCDay() !== dow) d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10) }
+const mon = nextDow(1), tue = nextDow(2)
+await q(`delete from class_closures`)
+const [s1] = await q(`select * from create_package_purchase('presencial1', 'S', 's@m.com', '', 'es', '', $1)`, [mon])
+ok(d(s1.starts_on) === mon && s1.status === 'pending_payment' && s1.ends_on, `sala: arranca el lunes elegido ${mon} → vence ${d(s1.ends_on)}`)
+await err(`select * from create_package_purchase('presencial1', 'S', 's@m.com', '', 'es', '', $1)`, [tue], 'slot_unavailable', 'sala: un martes no tiene clase')
+const [s2] = await q(`select * from create_package_purchase('online1', 'S', 's@m.com', '', 'es', '', $1)`, [tue])
+ok(d(s2.starts_on) === tue, 'online: cualquier día sirve como inicio')
+await err(`select * from create_package_purchase('online1', 'S', 's@m.com', '', 'es', '', '2020-01-01')`, [], 'invalid_input', 'no se puede empezar en el pasado')
+const [s3] = await q(`update package_purchases set status='paid' where id=$1 returning *`, [s1.id])
+ok(d(s3.starts_on) === mon, 'al marcarlo pagado se respeta la fecha elegida')
+ok((await q(`select free_trial from services where key='pilatesOnline'`))[0].free_trial === false, 'preparación corporal (online) ya no tiene clase de prueba')
 
 console.log(fails ? `\n${fails} fallas` : '\nTodo bien')
 process.exit(fails ? 1 : 0)

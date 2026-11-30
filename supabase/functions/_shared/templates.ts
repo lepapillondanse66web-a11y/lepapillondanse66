@@ -1,5 +1,5 @@
 // Emails en los 4 idiomas del sitio (a la clienta) y en español (a Zulgey)
-import { amountText, cancelLink, type Full, type Lang, type PackFull, paypalLink } from './common.ts'
+import { amountText, cancelLink, type Full, type Lang, type PackFull } from './common.ts'
 import type { Mail } from './email.ts'
 
 const PHONE = '+33 7 59 74 15 77'
@@ -14,14 +14,14 @@ const T = {
     when: 'Date', duration: 'Durée', place: 'Lieu', amount: 'Montant', free: 'Gratuit',
     tz: 'heure de France', yourTime: 'Votre heure', min: 'min',
     online: 'En ligne : vous recevrez le lien de connexion avant le rendez-vous.',
-    payText: 'Pour confirmer votre réservation, merci de régler {amount} via PayPal :',
+    payText: 'Pour confirmer votre réservation, merci de régler {amount} à l’avance par virement : écrivez à Zulgey sur WhatsApp avec le bouton ci-dessous, elle vous enverra les coordonnées bancaires.',
     payBtn: 'Payer {amount} avec PayPal',
     waBtn: 'Payer par virement (WhatsApp)',
     waOr: 'ou, si vous préférez le virement, écrivez à Zulgey sur WhatsApp : elle vous enverra les coordonnées bancaires.',
     waHello: 'Bonjour Zulgey ! Je viens de réserver sur le site :',
     waAsk: "Je souhaite payer par virement. Pouvez-vous m'envoyer les coordonnées bancaires ? Merci !",
     waName: 'Nom', waPhone: 'Téléphone',
-    payNote: 'Le paiement est fait au nom de Zulgey Castro. Si vous avez déjà payé, ne tenez pas compte de ce message.',
+    payNote: 'Sans paiement avant le cours, la réservation est annulée. Si vous avez déjà payé, ne tenez pas compte de ce message.',
     cancelText: "Un empêchement ? Vous pouvez annuler jusqu'à {h} h avant votre rendez-vous :",
     policy: 'Les paiements ne sont pas remboursés, mais vous pouvez changer la date : écrivez-nous au moins 24 à 48 h avant.',
     package: 'Forfait',
@@ -42,10 +42,10 @@ const T = {
     pkWeek: 'Rythme', pkPerWeek: '{n} cours par semaine', pkPerWeek1: '1 cours par semaine',
     pkValid: 'Validité', pkFrom: 'du {from} au {to} inclus',
     pkStart: '{months} à partir de la réception du paiement',
-    pkSalleNote: 'Lundi 18:00 et/ou mercredi 11:00, Salle Sweet Om. Les vacances de la salle ne sont pas décomptées.',
+    pkSalleNote: 'Lundi 18:00–19:15 et/ou mercredi 11:00–12:00, Salle Sweet Om. Danse uniquement. Les vacances de la salle ne sont pas décomptées.',
     pkOnlineNote: 'Zulgey vous contactera pour fixer les jours et horaires (mercredi ou samedi après-midi).',
     pkIntro: 'Merci ! Votre forfait est réservé et en attente de paiement.',
-    pkPayText: 'Pour activer votre forfait, merci de régler {amount} :',
+    pkPayText: 'Pour activer votre forfait, merci de régler {amount} à l’avance par virement : écrivez à Zulgey sur WhatsApp, elle vous enverra les coordonnées bancaires.',
     pkPaidIntro: 'Nous avons bien reçu votre paiement de {amount}. Votre forfait est actif !',
     pkSubject: 'Votre forfait : {title}',
     pkTheory: 'Inclut du matériel théorique', pkIncl: 'Inclus',
@@ -60,14 +60,14 @@ const T = {
     when: 'Fecha', duration: 'Duración', place: 'Lugar', amount: 'Monto', free: 'Gratis',
     tz: 'hora de Francia', yourTime: 'Tu hora', min: 'min',
     online: 'En línea: te enviaremos el link de conexión antes del encuentro.',
-    payText: 'Para confirmar tu reserva, aboná {amount} por PayPal:',
+    payText: 'Para confirmar tu reserva, aboná {amount} por adelantado por transferencia: escribile a Zulgey por WhatsApp con el botón de abajo y ella te pasa los datos de la cuenta.',
     payBtn: 'Pagar {amount} con PayPal',
     waBtn: 'Pagar por transferencia (WhatsApp)',
     waOr: 'o, si preferís transferencia, escribile a Zulgey por WhatsApp y ella te pasa los datos de la cuenta.',
     waHello: '¡Hola Zulgey! Acabo de reservar en la página:',
     waAsk: 'Quiero pagar por transferencia. ¿Me pasás los datos de la cuenta? ¡Gracias!',
     waName: 'Nombre', waPhone: 'Teléfono',
-    payNote: 'El pago se hace a nombre de Zulgey Castro. Si ya pagaste, ignorá este mensaje.',
+    payNote: 'Si no se recibe el pago antes de la clase, la reserva se cancela. Si ya pagaste, ignorá este mensaje.',
     cancelText: '¿Te surgió un imprevisto? Podés cancelar hasta {h} h antes del encuentro:',
     policy: 'Los pagos no se reembolsan, pero podés cambiar la fecha: escribinos con 24 a 48 h de anticipación.',
     package: 'Paquete',
@@ -82,18 +82,18 @@ const T = {
     cancelledIntro: 'Tu reserva fue cancelada.',
     rebook: 'Podés reservar un nuevo horario cuando quieras:',
     rebookBtn: 'Reservar',
-    pkTitle: 'Paquete {mode} · {months}',
+    pkTitle: 'Plan {months} · {mode}',
     pkSalle: 'clases en la sala', pkOnline: 'clases online',
     pkMonth1: '1 mes', pkMonths: '{n} meses',
     pkWeek: 'Ritmo', pkPerWeek: '{n} clases por semana', pkPerWeek1: '1 clase por semana',
     pkValid: 'Vigencia', pkFrom: 'del {from} al {to} inclusive',
     pkStart: '{months} desde que se recibe el pago',
-    pkSalleNote: 'Lunes 18:00 y/o miércoles 11:00, Salle Sweet Om. Las vacaciones de la sala no se descuentan.',
+    pkSalleNote: 'Lunes 18:00–19:15 y/o miércoles 11:00–12:00, Salle Sweet Om. Solo danza. Las vacaciones de la sala no se descuentan.',
     pkOnlineNote: 'Zulgey te va a escribir para arreglar los días y horarios (miércoles o sábado a la tarde).',
-    pkIntro: '¡Gracias! Tu paquete quedó reservado y está pendiente de pago.',
-    pkPayText: 'Para activar tu paquete, aboná {amount}:',
-    pkPaidIntro: 'Recibimos tu pago de {amount}. ¡Tu paquete ya está activo!',
-    pkSubject: 'Tu paquete: {title}',
+    pkIntro: '¡Gracias! Tu plan quedó reservado y está pendiente de pago.',
+    pkPayText: 'Para activar tu plan, aboná {amount} por adelantado por transferencia: escribile a Zulgey por WhatsApp y ella te pasa los datos de la cuenta.',
+    pkPaidIntro: 'Recibimos tu pago de {amount}. ¡Tu plan ya está activo!',
+    pkSubject: 'Tu plan: {title}',
     pkTheory: 'Incluye material teórico', pkIncl: 'Incluye',
     paidSubject: 'Pago recibido: {title}',
     paidIntro: 'Recibimos tu pago de {amount}. ¡Tu reserva está confirmada!',
@@ -106,14 +106,14 @@ const T = {
     when: 'Date', duration: 'Duration', place: 'Place', amount: 'Amount', free: 'Free',
     tz: 'French time', yourTime: 'Your time', min: 'min',
     online: 'Online: you will receive the meeting link before the session.',
-    payText: 'To confirm your booking, please pay {amount} via PayPal:',
+    payText: 'To confirm your booking, please pay {amount} in advance by bank transfer: message Zulgey on WhatsApp with the button below and she will send you the bank details.',
     payBtn: 'Pay {amount} with PayPal',
     waBtn: 'Pay by bank transfer (WhatsApp)',
     waOr: 'or, if you prefer a bank transfer, message Zulgey on WhatsApp and she will send you the bank details.',
     waHello: 'Hello Zulgey! I just booked on the website:',
     waAsk: 'I would like to pay by bank transfer. Could you send me the bank details? Thank you!',
     waName: 'Name', waPhone: 'Phone',
-    payNote: 'The payment goes to Zulgey Castro. If you have already paid, please ignore this message.',
+    payNote: 'If the payment is not received before the class, the booking is cancelled. If you have already paid, please ignore this message.',
     cancelText: 'Something came up? You can cancel up to {h} hours before your appointment:',
     policy: 'Payments are non-refundable, but you can change the date: message us at least 24 to 48 hours ahead.',
     package: 'Package',
@@ -128,18 +128,18 @@ const T = {
     cancelledIntro: 'Your booking has been cancelled.',
     rebook: 'You can book a new time whenever you like:',
     rebookBtn: 'Book',
-    pkTitle: 'Package {mode} · {months}',
+    pkTitle: '{months} plan · {mode}',
     pkSalle: 'studio classes', pkOnline: 'online classes',
     pkMonth1: '1 month', pkMonths: '{n} months',
     pkWeek: 'Frequency', pkPerWeek: '{n} classes per week', pkPerWeek1: '1 class per week',
     pkValid: 'Valid', pkFrom: 'from {from} to {to} inclusive',
     pkStart: '{months} from when the payment is received',
-    pkSalleNote: 'Monday 18:00 and/or Wednesday 11:00, Salle Sweet Om. Studio holidays are not counted.',
+    pkSalleNote: 'Monday 18:00–19:15 and/or Wednesday 11:00–12:00, Salle Sweet Om. Dance only. Studio holidays are not counted.',
     pkOnlineNote: 'Zulgey will contact you to arrange days and times (Wednesday or Saturday afternoon).',
-    pkIntro: 'Thank you! Your package is reserved and awaiting payment.',
-    pkPayText: 'To activate your package, please pay {amount}:',
-    pkPaidIntro: 'We have received your payment of {amount}. Your package is active!',
-    pkSubject: 'Your package: {title}',
+    pkIntro: 'Thank you! Your plan is reserved and awaiting payment.',
+    pkPayText: 'To activate your plan, please pay {amount} in advance by bank transfer: message Zulgey on WhatsApp and she will send you the bank details.',
+    pkPaidIntro: 'We have received your payment of {amount}. Your plan is active!',
+    pkSubject: 'Your plan: {title}',
     pkTheory: 'Includes theory material', pkIncl: 'Includes',
     paidSubject: 'Payment received: {title}',
     paidIntro: 'We have received your payment of {amount}. Your booking is confirmed!',
@@ -152,14 +152,14 @@ const T = {
     when: 'الموعد', duration: 'المدة', place: 'المكان', amount: 'المبلغ', free: 'مجاني',
     tz: 'بتوقيت فرنسا', yourTime: 'توقيتك', min: 'دقيقة',
     online: 'عبر الإنترنت: ستصلك رابط الاتصال قبل الموعد.',
-    payText: 'لتأكيد حجزك، يُرجى دفع {amount} عبر PayPal:',
+    payText: 'لتأكيد حجزك، يُرجى دفع {amount} مسبقًا بالتحويل البنكي: راسلي زولغي على واتساب عبر الزر أدناه وسترسل لك معلومات الحساب.',
     payBtn: 'ادفعي {amount} عبر PayPal',
     waBtn: 'الدفع بالتحويل (واتساب)',
     waOr: 'أو إذا كنت تفضلين التحويل البنكي، راسلي زولغي على واتساب وسترسل لك معلومات الحساب.',
     waHello: 'مرحبا زولغي! حجزت للتو على الموقع:',
     waAsk: 'أرغب في الدفع بالتحويل البنكي. هل يمكنك إرسال معلومات الحساب؟ شكرا!',
     waName: 'الاسم', waPhone: 'الهاتف',
-    payNote: 'يتم الدفع باسم Zulgey Castro. إذا كنتِ قد دفعتِ بالفعل، يُرجى تجاهل هذه الرسالة.',
+    payNote: 'إذا لم يتم استلام الدفع قبل الحصة، يُلغى الحجز. إذا كنتِ قد دفعتِ بالفعل، يُرجى تجاهل هذه الرسالة.',
     cancelText: 'هل طرأ ظرف ما؟ يمكنك الإلغاء حتى {h} ساعة قبل الموعد:',
     policy: 'المبالغ المدفوعة غير قابلة للاسترداد، لكن يمكنك تغيير الموعد: راسلينا قبل 24 إلى 48 ساعة على الأقل.',
     package: 'الباقة',
@@ -180,10 +180,10 @@ const T = {
     pkWeek: 'الإيقاع', pkPerWeek: '{n} درس في الأسبوع', pkPerWeek1: 'درس واحد في الأسبوع',
     pkValid: 'الصلاحية', pkFrom: 'من {from} إلى {to}',
     pkStart: '{months} من تاريخ استلام الدفع',
-    pkSalleNote: 'الاثنين 18:00 و/أو الأربعاء 11:00، Salle Sweet Om. لا تُحتسب عطل القاعة.',
+    pkSalleNote: 'الاثنين 18:00–19:15 و/أو الأربعاء 11:00–12:00، Salle Sweet Om. رقص فقط. لا تُحتسب عطل القاعة.',
     pkOnlineNote: 'ستتواصل معك زولغي لتحديد الأيام والمواعيد (الأربعاء أو السبت بعد الظهر).',
     pkIntro: 'شكرا! تم حجز باقتك وهي في انتظار الدفع.',
-    pkPayText: 'لتفعيل باقتك، يُرجى دفع {amount}:',
+    pkPayText: 'لتفعيل باقتك، يُرجى دفع {amount} مسبقًا بالتحويل البنكي: راسلي زولغي على واتساب وسترسل لك معلومات الحساب.',
     pkPaidIntro: 'استلمنا دفعتك بقيمة {amount}. باقتك مفعّلة!',
     pkSubject: 'باقتك: {title}',
     pkTheory: 'يشمل موادًا نظرية', pkIncl: 'يشمل',
@@ -268,7 +268,7 @@ function payBlock(f: Full, t: Dict, intro: string) {
 
 // PayPal + WhatsApp (transferencia: le escribe a Zulgey con todos los datos)
 function payButtons(
-  t: Dict, intro: string, paypalBase: string, price: number, what: string[],
+  t: Dict, intro: string, _paypalBase: string, price: number, what: string[],
   c: { client_name: string; client_email: string; client_phone: string | null },
 ) {
   const amount = money(price)
@@ -283,8 +283,6 @@ function payButtons(
   ]
   const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`
   return `<p>${esc(fill(intro, { amount }))}</p>
-    ${button(paypalLink(paypalBase, price), fill(t.payBtn, { amount }), '#b08533')}
-    <p style="text-align:center">${esc(t.waOr)}</p>
     ${button(wa, t.waBtn, '#1f8f55')}
     <p style="font-size:13px;color:#8a7350">${esc(t.payNote)}</p>`
 }
@@ -380,7 +378,7 @@ export function adminEmail(f: Full, kind: 'new' | 'cancelled' | 'unpaid'): Mail 
   const intro = {
     new: '¡Nueva reserva!',
     cancelled: 'Una clienta canceló su reserva.',
-    unpaid: 'Aviso: esta reserva todavía no está pagada y la clase es dentro de poco. A la clienta le llegó un recordatorio con el link de PayPal. Si ya te pagó, marcala como pagada en el panel.',
+    unpaid: 'Aviso: esta reserva todavía no está pagada y la clase es dentro de poco. A la clienta le llegó un recordatorio con el botón de WhatsApp para pagarte. Si ya te pagó, marcala como pagada en el panel.',
   }[kind]
   const body = `<p>${esc(intro)}</p>
     <table role="presentation" style="border-collapse:collapse;width:100%">${rows
@@ -418,7 +416,7 @@ function packRows(f: PackFull, t: Dict, lang: Lang) {
       ? fill(t.pkFrom, { from: dayText(x.starts_on, lang), to: dayText(x.ends_on, lang) })
       : fill(t.pkStart, { months })],
     [t.place, p.mode === 'online' ? t.pkOnlineNote : t.pkSalleNote],
-    ...(p.months >= 3 ? [[t.pkIncl, t.pkTheory] as [string, string]] : []),
+    ...(p.mode === 'online' && p.months >= 3 ? [[t.pkIncl, t.pkTheory] as [string, string]] : []),
     [t.amount, money(x.price)],
   ]
   return `<h2 style="font-size:19px;color:#762b87;margin:18px 0 8px">${esc(packageTitle(p, lang))}</h2>
@@ -457,7 +455,7 @@ export function adminPackageEmail(f: PackFull): Mail {
   const x = f.purchase
   const name = packageTitle(f.pack, 'es')
   const rows: [string, string][] = [
-    ['Paquete', `${name} · ${f.pack.per_week === 1 ? '1 clase' : `${f.pack.per_week} clases`} por semana${f.pack.months >= 3 ? ' · con material teórico' : ''}`],
+    ['Paquete', `${name} · ${f.pack.per_week === 1 ? '1 clase' : `${f.pack.per_week} clases`} por semana${f.pack.mode === 'online' && f.pack.months >= 3 ? ' · con material teórico' : ''}`],
     ['Clienta', x.client_name],
     ['Email', x.client_email],
     ['Teléfono', x.client_phone ?? '—'],
@@ -465,10 +463,11 @@ export function adminPackageEmail(f: PackFull): Mail {
     ['Monto', money(x.price)],
     ['Estado', STATUS_ES[x.status]],
   ]
+  if (x.starts_on) rows.push([f.pack.mode === 'presencial' ? 'Primera clase' : 'Quiere empezar', dayText(x.starts_on, 'es')])
   if (x.client_tz) rows.push(['Zona horaria', x.client_tz])
   if (x.notes) rows.push(['Mensaje', x.notes])
   const site = f.settings.site_url.replace(/\/+$/, '')
-  const body = `<p>¡Compraron un paquete! Cuando te pague, marcalo como pagado en el panel (pestaña Paquetes): ahí empieza a correr.${f.pack.mode === 'online' ? ' Escribile para arreglar los días de las clases online.' : ''}</p>
+  const body = `<p>¡Reservaron un plan! La persona te va a escribir por WhatsApp para pagar por adelantado. Cuando te pague, marcalo como pagado en el panel (pestaña Paquetes).${f.pack.mode === 'online' ? ' Escribile para arreglar los días de las clases online.' : ''}</p>
     <table role="presentation" style="border-collapse:collapse;width:100%">${rows
       .map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#8a7350;vertical-align:top">${esc(k)}</td>
         <td style="padding:4px 0;white-space:pre-wrap">${esc(v)}</td></tr>`)

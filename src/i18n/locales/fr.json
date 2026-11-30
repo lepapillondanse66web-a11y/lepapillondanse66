@@ -166,14 +166,16 @@
     "freeTrial": "Cours d'essai",
     "min": "min",
     "hour": "h",
-    "payNote": "Paiement sécurisé via PayPal, au nom de Zulgey Castro. Le lien vous est envoyé après la réservation.",
+    "payNote": "Paiement à l'avance par virement : après la réservation, vous écrivez à Zulgey sur WhatsApp et elle vous envoie les coordonnées bancaires.",
     "call": {
       "title": "Faisons connaissance",
       "text": "Un premier appel personnalisé de 30 minutes, en direct et sans frais, pour répondre à vos questions et choisir l'accompagnement qui vous correspond.",
       "cta": "Réserver mon appel gratuit"
     },
     "trialPaid": "Cours d'essai : {{price}}",
-    "plansTag": "Forfaits 1 et 3 mois"
+    "plansTag": "Forfaits 1 et 3 mois",
+    "classLength": "1 h – 1 h 15",
+    "salleOnline": "En salle ou en ligne"
   },
   "services": {
     "metaTitle": "Soins holistiques, coaching et cours en ligne | Le Papillon Danse 66",
@@ -182,14 +184,14 @@
     "motto": "Renaître • Rayonner • S'envoler",
     "intro": "Des séances pour vous reconnecter à votre intuition, libérer ce qui vous pèse et avancer avec confiance, en ligne ou à Perpignan.",
     "danceTitle": "Danse & mouvement",
-    "danceIntro": "Cours en salle à Perpignan ou en ligne depuis chez vous. Commencez par un cours d'essai (15 €), puis continuez avec un forfait de 1 ou 3 mois.",
+    "danceIntro": "Danse intuitive et danse orientale en salle à Perpignan (lundi et mercredi) ou en ligne. Préparation corporelle : en ligne. Cours d'essai en salle : 15 €, puis forfait de 1 ou 3 mois.",
     "careTitle": "Soins & accompagnement",
     "careIntro": "Des séances individuelles guidées par Sully, entre intuition, énergie et transformation personnelle.",
     "howTitle": "Comment réserver",
     "how": [
-      "Choisissez votre séance et réservez votre créneau en ligne.",
-      "Vous recevez un e-mail de confirmation avec le lien de paiement PayPal.",
-      "Réglez votre séance pour la confirmer."
+      "Choisissez votre séance et réservez votre horaire en ligne.",
+      "Vous recevez un email de confirmation.",
+      "Écrivez à Zulgey sur WhatsApp pour payer à l'avance par virement : sans paiement, la réservation est annulée."
     ],
     "disclaimer": "Ces accompagnements holistiques ne remplacent pas un avis ou un traitement médical.",
     "items": {
@@ -288,8 +290,7 @@
     "change": "Modifier",
     "successTitle": "C'est réservé !",
     "successEmail": "Un e-mail de confirmation a été envoyé à {{email}} (pensez à regarder dans les spams).",
-    "successPay": "Pour confirmer votre place, réglez {{amount}} par PayPal ou par virement.",
-    "payNow": "Payer {{amount}} avec PayPal",
+    "successPay": "Pour confirmer votre place, réglez {{amount}} à l'avance par virement : écrivez à Zulgey sur WhatsApp, elle vous enverra les coordonnées bancaires. Sans paiement, la réservation est annulée.",
     "backHome": "Retour à l'accueil",
     "errors": {
       "slot_unavailable": "Ce créneau vient d'être réservé. Choisissez-en un autre.",
@@ -338,7 +339,7 @@
     },
     "wa": {
       "button": "Virement via WhatsApp",
-      "note": "Vous envoyez vos données à Zulgey sur WhatsApp et elle vous répond avec les coordonnées bancaires.",
+      "note": "Le bouton ouvre WhatsApp avec un message déjà rempli avec vos données.",
       "hello": "Bonjour Zulgey ! Je viens de réserver sur le site :",
       "what": "Réservation",
       "when": "Date",
@@ -351,7 +352,7 @@
     },
     "closed": "Pas de cours pendant les vacances : {{dates}}",
     "closedRange": "du {{from}} au {{to}}",
-    "trialOnly": "C'est votre cours d'essai ({{price}}, une seule fois). Ensuite, vous continuez avec un forfait mensuel."
+    "trialOnly": "C'est votre cours d'essai ({{price}}, une seule fois), en salle à Perpignan. Ensuite, vous continuez avec un forfait de 1 ou 3 mois."
   },
   "lp": {
     "eyebrow": "Perpignan · Pyrénées-Orientales",
@@ -410,9 +411,9 @@
     "online": "cours en ligne",
     "title": "Forfait {{mode}} · {{months}}",
     "presencialTitle": "En salle, à Perpignan",
-    "presencialText": "Lundi 18:00 et/ou mercredi 11:00 à la Salle Sweet Om. De septembre à fin juin ; les vacances scolaires ne sont pas décomptées de votre forfait.",
+    "presencialText": "Lundi 18:00–19:15 et/ou mercredi 11:00–12:00 à la Salle Sweet Om. Danse uniquement. De septembre à fin juin ; les vacances scolaires ne sont pas décomptées.",
     "onlineTitle": "En ligne, depuis chez vous",
-    "onlineText": "Cours individuels, ouverts toute l’année et partout dans le monde. Après le paiement, Zulgey vous contacte pour fixer les jours et horaires (mercredi ou samedi après-midi).",
+    "onlineText": "Cours individuels, toute l’année et partout dans le monde. Vous choisissez quand commencer et Zulgey vous contacte pour fixer les jours et horaires.",
     "month1": "1 mois",
     "months": "{{n}} mois",
     "perWeek1": "1 cours par semaine",
@@ -420,9 +421,8 @@
     "choose": "Choisir",
     "submit": "Réserver le forfait ({{amount}})",
     "successTitle": "Votre forfait est réservé !",
-    "note": "Paiement par PayPal ou par virement (via WhatsApp). Le forfait est nominatif.",
+    "note": "Paiement à l'avance par virement (via WhatsApp). Le forfait commence à la date choisie une fois le paiement reçu.",
     "theory": "Inclut du matériel théorique",
-    "danceOnly": "Cours de danse uniquement",
     "whichClass": "Quel cours ?",
     "classLabel": "Cours",
     "question": "Que souhaitez-vous réserver ?",
@@ -430,6 +430,12 @@
     "trialNote": "Une seule fois · vous choisissez le jour et l’heure",
     "planName": "Forfait {{months}}",
     "where": "Où allez-vous suivre les cours ?",
-    "otherOptions": "Voir les autres options (forfaits)"
+    "otherOptions": "Voir les autres options (forfaits)",
+    "theoryOnline": "En ligne : inclut du matériel théorique",
+    "classesOnly": "Cours uniquement",
+    "firstClass": "Premier cours",
+    "startFrom": "Début souhaité",
+    "pickFirst": "Choisissez votre premier cours",
+    "pickStart": "À partir de quand voulez-vous commencer ?"
   }
 }

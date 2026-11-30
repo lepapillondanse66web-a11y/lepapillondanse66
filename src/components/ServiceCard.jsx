@@ -1,3 +1,4 @@
+import { findService } from '../config/booking'
 import { useTranslation } from 'react-i18next'
 import BookLink from './BookLink'
 import { useLiveService } from '../lib/liveServices'
@@ -32,18 +33,22 @@ export function ServiceMeta({ service: base }) {
   const live = useLiveService(base?.key ? base : null)
   const service = base?.key ? live : base
   if (!service) return null
-  // Clases de danza: se prueban con una clase de prueba y después se sigue con un plan
-  const plans = service.freeTrial && service.trialPrice > 0
+  // Clases de danza: clase de prueba (en la sala) y planes de 1 / 3 meses
+  const modes = findService(service.key)?.plans
+  const plans = !!modes
+  const salle = modes?.includes('presencial')
   return (
     <div className="service-meta">
       <span className="service-meta__main">
-        {service.sessions > 1 && `${service.sessions} × `}{duration(service.minutes)}
+        {service.sessions > 1 && `${service.sessions} × `}
+        {salle ? t('book.classLength') : duration(service.minutes)}
         {!plans && <> · <strong>{price(service.price)}</strong></>}
       </span>
+      {plans && <span className="tag">{t(salle ? 'book.salleOnline' : 'book.online')}</span>}
       {service.online && !plans && <span className="tag">{t('book.online')}</span>}
-      {service.freeTrial && (
+      {service.freeTrial && service.trialPrice > 0 && (
         <span className="tag tag--gem">
-          {service.trialPrice > 0 ? t('book.trialPaid', { price: price(service.trialPrice) }) : t('book.freeTrial')}
+          {t('book.trialPaid', { price: price(service.trialPrice) })}
         </span>
       )}
       {plans && <span className="tag">{t('book.plansTag')}</span>}

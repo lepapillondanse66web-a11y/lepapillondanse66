@@ -1879,3 +1879,5 @@ p { margin: 0 0 1em; }
 .opt-card__gem { opacity: 1; color: #0f7c78; font-weight: 600; }
 .bk-switch { grid-column: 1 / -1; margin: 0 0 0.4rem; }
 @media (prefers-reduced-motion: reduce) { .opt-card { transition: none; } .opt-card:hover { transform: none; } }
+.plan-cal { display: grid; gap: 0.8rem; justify-items: center; margin-block-end: 1.2rem; }
+.plan-cal__chosen { width: 100%; }

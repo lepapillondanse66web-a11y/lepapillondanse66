@@ -166,14 +166,16 @@
     "freeTrial": "Trial class",
     "min": "min",
     "hour": "h",
-    "payNote": "Secure payment via PayPal, to Zulgey Castro. The link is sent to you after booking.",
+    "payNote": "Payment in advance by bank transfer: after booking, message Zulgey on WhatsApp and she will send you the bank details.",
     "call": {
       "title": "Let's get to know each other",
       "text": "A first personalised 30-minute call, live and free of charge, to answer your questions and choose the guidance that suits you.",
       "cta": "Book my free call"
     },
     "trialPaid": "Trial class: {{price}}",
-    "plansTag": "1- and 3-month plans"
+    "plansTag": "1- and 3-month plans",
+    "classLength": "1 h – 1 h 15",
+    "salleOnline": "Studio or online"
   },
   "services": {
     "metaTitle": "Holistic therapies, coaching and online classes | Le Papillon Danse 66",
@@ -182,14 +184,14 @@
     "motto": "Be reborn • Shine • Take flight",
     "intro": "Sessions to reconnect with your intuition, let go of what weighs on you and move forward with confidence, online or in Perpignan.",
     "danceTitle": "Dance & movement",
-    "danceIntro": "Studio classes in Perpignan or online from home. Start with a trial class (€15), then continue with a 1- or 3-month plan.",
+    "danceIntro": "Intuitive dance and oriental dance in the studio in Perpignan (Monday and Wednesday) or online. Body conditioning: online. Trial class in the studio: €15, then a 1- or 3-month plan.",
     "careTitle": "Therapies & guidance",
     "careIntro": "One-to-one sessions guided by Sully, between intuition, energy and personal transformation.",
     "howTitle": "How to book",
     "how": [
-      "Choose your session and book your time slot online.",
-      "You receive a confirmation email with the PayPal payment link.",
-      "Pay for your session to confirm it."
+      "Choose your session and book your time online.",
+      "You receive a confirmation email.",
+      "Message Zulgey on WhatsApp to pay in advance by bank transfer: unpaid bookings are cancelled."
     ],
     "disclaimer": "These holistic sessions do not replace medical advice or treatment.",
     "items": {
@@ -288,8 +290,7 @@
     "change": "Change",
     "successTitle": "You're booked!",
     "successEmail": "A confirmation email has been sent to {{email}} (check your spam folder too).",
-    "successPay": "To confirm your place, please pay {{amount}} via PayPal or by bank transfer.",
-    "payNow": "Pay {{amount}} with PayPal",
+    "successPay": "To confirm your place, please pay {{amount}} in advance by bank transfer: message Zulgey on WhatsApp and she will send you the bank details. Unpaid bookings are cancelled.",
     "backHome": "Back to home",
     "errors": {
       "slot_unavailable": "That time has just been booked. Please choose another one.",
@@ -338,7 +339,7 @@
     },
     "wa": {
       "button": "Bank transfer via WhatsApp",
-      "note": "You send your details to Zulgey on WhatsApp and she replies with the bank details.",
+      "note": "The button opens WhatsApp with a message already filled in with your details.",
       "hello": "Hello Zulgey! I just booked on the website:",
       "what": "Booking",
       "when": "Date",
@@ -351,7 +352,7 @@
     },
     "closed": "No classes during the holidays: {{dates}}",
     "closedRange": "{{from}} to {{to}}",
-    "trialOnly": "This is your trial class ({{price}}, once only). Afterwards, continue with a monthly plan."
+    "trialOnly": "This is your trial class ({{price}}, once only), in the studio in Perpignan. Afterwards, continue with a 1- or 3-month plan."
   },
   "lp": {
     "eyebrow": "Perpignan · Pyrénées-Orientales",
@@ -410,9 +411,9 @@
     "online": "online classes",
     "title": "Package {{mode}} · {{months}}",
     "presencialTitle": "In the studio, in Perpignan",
-    "presencialText": "Monday 18:00 and/or Wednesday 11:00 at Salle Sweet Om. September to the end of June; school holidays are not counted against your package.",
+    "presencialText": "Monday 18:00–19:15 and/or Wednesday 11:00–12:00 at Salle Sweet Om. Dance only. September to the end of June; school holidays are not counted.",
     "onlineTitle": "Online, from home",
-    "onlineText": "One-to-one classes, open all year round and from anywhere in the world. After payment, Zulgey will contact you to arrange days and times (Wednesday or Saturday afternoon).",
+    "onlineText": "One-to-one classes, all year round and from anywhere in the world. You choose when to start and Zulgey contacts you to arrange days and times.",
     "month1": "1 month",
     "months": "{{n}} months",
     "perWeek1": "1 class per week",
@@ -420,9 +421,8 @@
     "choose": "Choose",
     "submit": "Book the plan ({{amount}})",
     "successTitle": "Your plan is booked!",
-    "note": "Payment by PayPal or bank transfer (via WhatsApp). Plans are personal.",
+    "note": "Payment in advance by bank transfer (via WhatsApp). The plan starts on the chosen date once the payment is received.",
     "theory": "Includes theory material",
-    "danceOnly": "Dance classes only",
     "whichClass": "Which class?",
     "classLabel": "Class",
     "question": "What would you like to book?",
@@ -430,6 +430,12 @@
     "trialNote": "Once only · you choose the day and time",
     "planName": "{{months}} plan",
     "where": "Where will you take the classes?",
-    "otherOptions": "See the other options (plans)"
+    "otherOptions": "See the other options (plans)",
+    "theoryOnline": "Online: includes theory material",
+    "classesOnly": "Classes only",
+    "firstClass": "First class",
+    "startFrom": "Preferred start",
+    "pickFirst": "Choose your first class",
+    "pickStart": "When would you like to start?"
   }
 }

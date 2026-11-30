@@ -45,12 +45,14 @@ export default function BookService() {
   const text = isCall ? t('book.call.text') : t(`services.items.${key}.text`, { defaultValue: '' })
   // Precio y duración: los de la base (los que edita Zulgey) o los del sitio
   const meta = service
-    ? { price: Number(service.price), minutes: service.minutes, online: service.online, freeTrial: service.free_trial, trialPrice: Number(service.trial_price ?? 0), sessions: service.sessions }
+    ? { key, price: Number(service.price), minutes: service.minutes, online: service.online, freeTrial: service.free_trial, trialPrice: Number(service.trial_price ?? 0), sessions: service.sessions }
     : findService(key)
 
   const price = usePrice()
   // Clases de danza: primero se elige clase de prueba o plan de 1 / 3 meses
-  const withPlans = !!(meta?.freeTrial && meta.trialPrice > 0)
+  const modes = findService(key)?.plans
+  const withPlans = !!modes
+  const hasTrial = !!(meta?.freeTrial && meta.trialPrice > 0)
   const tz = visitorTz()
   const showLocal = slot && !sameOffset(slot, 'Europe/Paris', tz)
 
@@ -100,7 +102,8 @@ export default function BookService() {
             name={done.name} phone={done.phone} what={done.trial ? `${title} (${t('booking.wa.trial')})` : title}
             trial={meta?.freeTrial && meta.price > 0 && Number(done.booking?.price) === 0} />
         ) : withPlans && !trialChosen ? (
-          <DanceOptions classTitle={title} trialPrice={meta.trialPrice} onTrial={() => setTrialChosen(true)} />
+          <DanceOptions serviceKey={key} classTitle={title} modes={modes} days={days}
+            trialPrice={hasTrial ? meta.trialPrice : null} onTrial={() => setTrialChosen(true)} />
         ) : !days ? (
           <p className="bk-loading">{t('booking.loading')}</p>
         ) : days.size === 0 ? (
@@ -128,7 +131,7 @@ export default function BookService() {
             <h2 className="bk-step">{t('booking.details')}</h2>
             <BookingForm onSubmit={submit} submitLabel={t('booking.submit')}
               trial={meta?.freeTrial && meta.price > 0 && !(meta.trialPrice > 0) ? { price: price(meta.price), trialPrice: null } : null}
-              trialOnly={meta?.freeTrial && meta.trialPrice > 0 ? t('booking.trialOnly', { price: price(meta.trialPrice) }) : null} />
+              trialOnly={withPlans && hasTrial ? t('booking.trialOnly', { price: price(meta.trialPrice) }) : null} />
           </>
         ) : (
           <div className="bk-pick">
