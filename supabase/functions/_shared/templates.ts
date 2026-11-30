@@ -11,7 +11,7 @@ const T = {
     introPending: 'Merci pour votre réservation ! Votre place est retenue et en attente de paiement.',
     introConfirmed: 'Merci pour votre réservation, elle est confirmée !',
     when: 'Date', duration: 'Durée', place: 'Lieu', amount: 'Montant', free: 'Gratuit',
-    tz: 'heure de France', min: 'min',
+    tz: 'heure de France', yourTime: 'Votre heure', min: 'min',
     online: 'En ligne : vous recevrez le lien de connexion avant le rendez-vous.',
     payText: 'Pour confirmer votre réservation, merci de régler {amount} via PayPal :',
     payBtn: 'Payer {amount} avec PayPal',
@@ -39,7 +39,7 @@ const T = {
     introPending: '¡Gracias por tu reserva! Tu lugar quedó guardado y está pendiente de pago.',
     introConfirmed: '¡Gracias por tu reserva, ya está confirmada!',
     when: 'Fecha', duration: 'Duración', place: 'Lugar', amount: 'Monto', free: 'Gratis',
-    tz: 'hora de Francia', min: 'min',
+    tz: 'hora de Francia', yourTime: 'Tu hora', min: 'min',
     online: 'En línea: te enviaremos el link de conexión antes del encuentro.',
     payText: 'Para confirmar tu reserva, aboná {amount} por PayPal:',
     payBtn: 'Pagar {amount} con PayPal',
@@ -67,7 +67,7 @@ const T = {
     introPending: 'Thank you for your booking! Your place is held and awaiting payment.',
     introConfirmed: 'Thank you for your booking, it is confirmed!',
     when: 'Date', duration: 'Duration', place: 'Place', amount: 'Amount', free: 'Free',
-    tz: 'French time', min: 'min',
+    tz: 'French time', yourTime: 'Your time', min: 'min',
     online: 'Online: you will receive the meeting link before the session.',
     payText: 'To confirm your booking, please pay {amount} via PayPal:',
     payBtn: 'Pay {amount} with PayPal',
@@ -95,7 +95,7 @@ const T = {
     introPending: 'شكرًا على حجزك! تم حجز مكانك وهو في انتظار الدفع.',
     introConfirmed: 'شكرًا على حجزك، لقد تم تأكيده!',
     when: 'الموعد', duration: 'المدة', place: 'المكان', amount: 'المبلغ', free: 'مجاني',
-    tz: 'بتوقيت فرنسا', min: 'دقيقة',
+    tz: 'بتوقيت فرنسا', yourTime: 'توقيتك', min: 'دقيقة',
     online: 'عبر الإنترنت: ستصلك رابط الاتصال قبل الموعد.',
     payText: 'لتأكيد حجزك، يُرجى دفع {amount} عبر PayPal:',
     payBtn: 'ادفعي {amount} عبر PayPal',
@@ -166,6 +166,11 @@ function details(f: Full, t: Dict) {
   const rows: [string, string][] = [
     [t.when, `${formatDate(b.starts_at, lang, s.timezone)} (${t.tz})`],
   ]
+  // Si reservó desde otro país: también la hora en su zona
+  if (b.client_tz && formatDate(b.starts_at, lang, b.client_tz) !== formatDate(b.starts_at, lang, s.timezone)) {
+    const place = b.client_tz.split('/').pop()!.replace(/_/g, ' ')
+    rows.push([t.yourTime, `${formatDate(b.starts_at, lang, b.client_tz)} (${place})`])
+  }
   if (!f.isEvent && f.sessions > 1) rows.push([t.package, fill(t.packageNote, { n: String(f.sessions), m: String(f.minutes) })])
   else if (!f.isEvent) rows.push([t.duration, `${f.minutes} ${t.min}`])
   if (f.online) rows.push([t.place, t.online])

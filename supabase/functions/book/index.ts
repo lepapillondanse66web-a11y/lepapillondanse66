@@ -1,10 +1,19 @@
 // POST /functions/v1/book
 // Reserva de un servicio o inscripción a un evento desde el sitio.
 // Body: { serviceKey, startsAt } o { eventId }, más
-//       { name, email, phone?, notes?, lang, website (trampa anti-spam, vacío) }
+//       { name, email, phone?, notes?, lang, tz?, website (trampa anti-spam, vacío) }
 import { admin, clean, cors, errorCode, isEmail, json, LANGS, loadFull, paypalLink } from '../_shared/common.ts'
 import { sendAll } from '../_shared/email.ts'
 import { adminEmail, confirmationEmail } from '../_shared/templates.ts'
+
+const validTz = (tz: string) => {
+  try {
+    new Intl.DateTimeFormat('en', { timeZone: tz })
+    return true
+  } catch {
+    return false
+  }
+}
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
@@ -48,7 +57,15 @@ Deno.serve(async (req) => {
     return json({ error: code }, code === 'server_error' ? 500 : 409)
   }
 
-  const f = await loadFull((data as { id: string }).id)
+  // Zona horaria de quien reserva (la manda el sitio): para los mails
+  const id = (data as { id: string }).id
+  const tz = clean(body.tz, 64)
+  if (tz && tz !== 'Europe/Paris' && validTz(tz)) {
+    const { error: tzError } = await db.from('bookings').update({ client_tz: tz }).eq('id', id)
+    if (tzError) console.error('client_tz', tzError.message) // si falta la columna, se sigue igual
+  }
+
+  const f = await loadFull(id)
   const emailed = await sendAll([confirmationEmail(f), adminEmail(f, 'new')])
 
   const b = f.booking

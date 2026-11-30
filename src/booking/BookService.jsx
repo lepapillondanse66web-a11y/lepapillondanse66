@@ -52,7 +52,7 @@ export default function BookService() {
       const notes = local
         ? `[Hora de la alumna: ${local} (${tzName(tz)})]${values.notes ? ' ' + values.notes : ''}`
         : values.notes
-      const res = await book({ ...values, notes, lang, serviceKey: key, startsAt: slot })
+      const res = await book({ ...values, notes, lang, tz, serviceKey: key, startsAt: slot })
       setDone({ email: values.email, booking: res.booking, slot })
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } catch (e) {
