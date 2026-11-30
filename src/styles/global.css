@@ -1883,3 +1883,9 @@ p { margin: 0 0 1em; }
 .review__stars { color: #b8862f; letter-spacing: .15em; margin: 0; }
 .review__text { margin: 0; font-size: 1.12rem; line-height: 1.5; font-style: italic; }
 .review__name { margin: 0; font-weight: 700; color: var(--purple); }
+.bk-mode { border: 0; padding: 0; margin: 0; display: grid; gap: .4rem; }
+.bk-mode legend { padding: 0; margin-bottom: .35rem; font-weight: 600; }
+.bk-mode label { display: flex; gap: .55rem; align-items: center; cursor: pointer; }
+.bk-mode input { accent-color: #5e1f6e; width: 1.1rem; height: 1.1rem; }
+.mode-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: .4em; margin: 0 auto .45em; font-size: 0.5em; }
+.mode-badges .mode-badge { display: inline-block; margin: 0; font-size: 1em; }

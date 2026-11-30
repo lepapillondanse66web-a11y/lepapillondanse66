@@ -26,7 +26,7 @@ export default function Courses() {
         <p className="mode-section__text">{t('modes.onlineIntro')}</p>
         <p className="mode-section__when" dir="auto">{t('modes.onlineWhen')}</p>
       </div>
-      <CourseList only={['online']} />
+      <CourseList only={['online', 'both']} />
 
       {/* 3. Talleres (su tarjeta ya lleva la etiqueta "Taller") */}
       <CourseList only={['workshop']} />

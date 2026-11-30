@@ -323,7 +323,12 @@
     },
     "packageNote_one": "One session.",
     "packageNote_other": "Package of {{count}} sessions, paid in full. Book the first one here; the rest are arranged with Sully.",
-    "policy": "You can cancel up to 24 hours before. Payments are non-refundable, but you can change the date by messaging us."
+    "policy": "You can cancel up to 24 hours before. Payments are non-refundable, but you can change the date by messaging us.",
+    "mode": {
+      "question": "How will you take the class?",
+      "inPerson": "At the studio, in Perpignan",
+      "online": "Online, from home"
+    }
   },
   "lp": {
     "eyebrow": "Perpignan · Pyrénées-Orientales",
@@ -375,15 +380,16 @@
     "badgeInPerson": "In person",
     "badgeOnline": "Online",
     "badge": {
-      "online": "Online",
       "inperson": "In person",
-      "workshop": "Workshop"
+      "workshop": "Workshop",
+      "online": "Online",
+      "both": "In person & online"
     },
     "inPersonTitle": "In Perpignan, at the studio",
     "inPersonText": "Group class at the Salle Sweet Om: you come to the studio and we dance together.",
     "onlineTitle": "Online, from home",
     "onlineText": "Classes to dance from home, wherever you are. No need to come to Perpignan.",
-    "onlineIntro": "These classes take place remotely, not at the Perpignan studio.",
+    "onlineIntro": "The same dance classes can also be taken online, from home.",
     "onlineWhen": "[TO CONFIRM] Days and times of the online classes",
     "workshopTitle": "Creative workshops",
     "see": "See details"

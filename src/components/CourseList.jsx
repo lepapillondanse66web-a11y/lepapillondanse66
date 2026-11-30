@@ -8,8 +8,8 @@ import { ServiceActions, ServiceMeta } from './ServiceCard'
 
 // Modalidad de cada curso (mismo orden que courses.items): se muestra con una
 // etiqueta grande para que se distinga online de presencial a simple vista.
-// [A CONFIRMAR con Zulgey qué clases son online]
-export const COURSE_MODES = ['online', 'online', 'online', 'workshop']
+// both = se puede tomar en la sala de Perpignan o online (según David, 30/11)
+export const COURSE_MODES = ['both', 'both', 'both', 'workshop']
 
 export default function CourseList({ only } = {}) {
   const { t, i18n } = useTranslation()
@@ -26,7 +26,11 @@ export default function CourseList({ only } = {}) {
         return (
           <li key={c.title} className="course">
             <h3 className="course__title">
-              <span className={`mode-badge mode-badge--${mode}`}>{t(`modes.badge.${mode}`)}</span>
+              <span className="mode-badges">
+                {(mode === 'both' ? ['inperson', 'online'] : [mode]).map((m) => (
+                  <span key={m} className={`mode-badge mode-badge--${m}`}>{t(`modes.badge.${m}`)}</span>
+                ))}
+              </span>
               {c.title}
             </h3>
             <div className="course__body">

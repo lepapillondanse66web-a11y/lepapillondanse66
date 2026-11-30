@@ -323,7 +323,12 @@
     },
     "packageNote_one": "Une séance.",
     "packageNote_other": "Forfait de {{count}} séances, payé en une fois. Vous réservez ici la première ; les suivantes sont fixées avec Sully.",
-    "policy": "Annulation possible jusqu'à 24 h avant. Les paiements ne sont pas remboursés, mais vous pouvez changer la date en nous écrivant."
+    "policy": "Annulation possible jusqu'à 24 h avant. Les paiements ne sont pas remboursés, mais vous pouvez changer la date en nous écrivant.",
+    "mode": {
+      "question": "Comment veux-tu suivre le cours ?",
+      "inPerson": "En salle, à Perpignan",
+      "online": "En ligne, depuis chez moi"
+    }
   },
   "lp": {
     "eyebrow": "Perpignan · Pyrénées-Orientales",
@@ -375,15 +380,16 @@
     "badgeInPerson": "Présentiel",
     "badgeOnline": "En ligne",
     "badge": {
-      "online": "En ligne",
       "inperson": "Présentiel",
-      "workshop": "Atelier"
+      "workshop": "Atelier",
+      "online": "En ligne",
+      "both": "Présentiel et en ligne"
     },
     "inPersonTitle": "À Perpignan, en salle",
     "inPersonText": "Cours collectif à la Salle Sweet Om : tu viens en salle et nous dansons ensemble.",
     "onlineTitle": "En ligne, depuis chez toi",
     "onlineText": "Des cours pour danser chez toi, où que tu sois. Pas besoin de venir à Perpignan.",
-    "onlineIntro": "Ces cours se font à distance, pas dans la salle de Perpignan.",
+    "onlineIntro": "Les mêmes cours de danse peuvent aussi se suivre en ligne, depuis chez toi.",
     "onlineWhen": "[À CONFIRMER] Jours et horaires des cours en ligne",
     "workshopTitle": "Ateliers créatifs",
     "see": "Voir les détails"

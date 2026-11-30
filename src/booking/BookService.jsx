@@ -6,6 +6,7 @@ import { ServiceMeta } from '../components/ServiceCard'
 import { findService } from '../config/booking'
 import Calendar from './Calendar'
 import { BookingForm, BookingSuccess } from './BookingForm'
+import { SERVICES } from '../config/booking'
 import { book, dayKey, fetchService, fetchSlots, formatDay, formatTime, sameOffset, visitorTz } from './api'
 
 // /:lang/reserver/:key → elegir día, horario y completar datos
@@ -97,7 +98,7 @@ export default function BookService() {
               <button type="button" className="bk-link" onClick={() => setSlot(null)}>{t('booking.change')}</button>
             </div>
             <h2 className="bk-step">{t('booking.details')}</h2>
-            <BookingForm onSubmit={submit} submitLabel={t('booking.submit')} />
+            <BookingForm onSubmit={submit} submitLabel={t('booking.submit')} askMode={SERVICES.dance.some((d) => d.key === key)} />
           </>
         ) : (
           <div className="bk-pick">
