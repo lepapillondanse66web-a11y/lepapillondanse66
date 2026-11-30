@@ -96,10 +96,18 @@ export default function BookService() {
           <>
             <div className="bk-chosen">
               <span>
-                <strong>{formatDay(slot, lang)} · {formatTime(slot, lang)}</strong>
-                <small> ({t('booking.franceTime')})</small>
-                {showLocal && (
-                  <span className="bk-local">{t('booking.localTime', { time: `${localLabel(slot, lang, tz, true)} (${tzName(tz)})` })}</span>
+                {showLocal ? (
+                  <>
+                    {/* Primero su hora; debajo, la de Francia como referencia */}
+                    <strong>{formatDay(slot, lang, tz)} · {formatTime(slot, lang, tz)}</strong>
+                    <small> ({tzName(tz)})</small>
+                    <span className="bk-france">{formatDay(slot, lang)} · {formatTime(slot, lang)} ({t('booking.franceTime')})</span>
+                  </>
+                ) : (
+                  <>
+                    <strong>{formatDay(slot, lang)} · {formatTime(slot, lang)}</strong>
+                    <small> ({t('booking.franceTime')})</small>
+                  </>
                 )}
               </span>
               <button type="button" className="bk-link" onClick={() => setSlot(null)}>{t('booking.change')}</button>
@@ -122,8 +130,8 @@ export default function BookService() {
                     {days.get(day).map((iso) => (
                       <li key={iso}>
                         <button type="button" className="bk-time" onClick={() => setSlot(iso)}>
-                          {formatTime(iso, lang)}
-                          {localLabel(iso, lang, tz) && <small className="bk-time__local">{localLabel(iso, lang, tz)}</small>}
+                          {/* Solo la hora de quien reserva (en Francia, la de Francia) */}
+                          {localLabel(iso, lang, tz) ?? formatTime(iso, lang)}
                         </button>
                       </li>
                     ))}
@@ -131,8 +139,9 @@ export default function BookService() {
                 </>
               )}
               <p className="bk-tz">
-                {t('booking.tzNote')}
-                {!sameOffset(new Date().toISOString(), 'Europe/Paris', tz) && ` ${t('booking.tzBoth', { zone: tzName(tz) })}`}
+                {sameOffset(new Date().toISOString(), 'Europe/Paris', tz)
+                  ? t('booking.tzNote')
+                  : t('booking.tzLocal', { zone: tzName(tz) })}
               </p>
             </div>
           </div>

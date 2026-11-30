@@ -324,8 +324,8 @@
     "packageNote_one": "Une séance.",
     "packageNote_other": "Forfait de {{count}} séances, payé en une fois. Vous réservez ici la première ; les suivantes sont fixées avec Sully.",
     "policy": "Annulation possible jusqu'à 24 h avant. Les paiements ne sont pas remboursés, mais vous pouvez changer la date en nous écrivant.",
-    "tzBoth": "Sous chaque horaire, vous voyez votre heure ({{zone}}).",
-    "franceTime": "heure de France"
+    "franceTime": "heure de France",
+    "tzLocal": "Horaires dans votre heure ({{zone}}). En choisissant, vous verrez aussi l'heure de France."
   },
   "lp": {
     "eyebrow": "Perpignan · Pyrénées-Orientales",

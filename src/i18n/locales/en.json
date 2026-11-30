@@ -324,8 +324,8 @@
     "packageNote_one": "One session.",
     "packageNote_other": "Package of {{count}} sessions, paid in full. Book the first one here; the rest are arranged with Sully.",
     "policy": "You can cancel up to 24 hours before. Payments are non-refundable, but you can change the date by messaging us.",
-    "tzBoth": "Your local time ({{zone}}) is shown under each time.",
-    "franceTime": "French time"
+    "franceTime": "French time",
+    "tzLocal": "Times shown in your time zone ({{zone}}). When you pick one, you'll also see the French time."
   },
   "lp": {
     "eyebrow": "Perpignan · Pyrénées-Orientales",

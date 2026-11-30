@@ -324,8 +324,8 @@
     "packageNote_one": "Una sesión.",
     "packageNote_other": "Paquete de {{count}} sesiones, se paga el total. Acá reservás la primera; las siguientes se acuerdan con Sully.",
     "policy": "Podés cancelar hasta 24 h antes. Los pagos no se reembolsan, pero podés cambiar la fecha escribiéndonos.",
-    "tzBoth": "Debajo de cada horario ves tu hora ({{zone}}).",
-    "franceTime": "hora de Francia"
+    "franceTime": "hora de Francia",
+    "tzLocal": "Horarios en tu hora ({{zone}}). Al elegir uno, también ves la hora de Francia."
   },
   "lp": {
     "eyebrow": "Perpignan · Pirineos Orientales",
