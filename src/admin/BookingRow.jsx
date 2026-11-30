@@ -17,7 +17,8 @@ function otherTrials(b, trials = []) {
 
 // Una reserva con sus acciones: pagada, cancelar, reenviar email…
 // onChange(bookingActualizada) para refrescar la lista.
-export default function BookingRow({ b, onChange, showDate = false, trials = [] }) {
+// onDelete(id): se llama al borrar definitivamente una reserva cancelada
+export default function BookingRow({ b, onChange, onDelete, showDate = false, trials = [] }) {
   const [open, setOpen] = useState(false)
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState(null)
@@ -47,6 +48,21 @@ export default function BookingRow({ b, onChange, showDate = false, trials = [] 
       }
     }
     setBusy(false)
+  }
+
+  // Borrar para siempre (solo reservas canceladas)
+  async function remove() {
+    const extra = b.is_trial ? '\n\nEra una clase de prueba: al borrarla, esta persona podría volver a reservar una prueba gratis.' : ''
+    if (!confirm(`¿Borrar definitivamente la reserva de ${b.client_name}? No se puede deshacer.${extra}`)) return
+    setBusy(true)
+    setMsg(null)
+    const { error } = await supabase.from('bookings').delete().eq('id', b.id)
+    if (error) {
+      setMsg({ error: errText(error) })
+      setBusy(false)
+    } else {
+      onDelete?.(b.id)
+    }
   }
 
   async function resend() {
@@ -122,10 +138,17 @@ export default function BookingRow({ b, onChange, showDate = false, trials = [] 
               </>
             )}
             {b.status === 'cancelled' && (
-              <button className="adm-btn" disabled={busy}
-                onClick={() => setStatus(Number(b.price) > 0 ? 'pending_payment' : 'confirmed')}>
-                Reactivar
-              </button>
+              <>
+                <button className="adm-btn" disabled={busy}
+                  onClick={() => setStatus(Number(b.price) > 0 ? 'pending_payment' : 'confirmed')}>
+                  Reactivar
+                </button>
+                {onDelete && (
+                  <button className="adm-btn adm-btn--danger" disabled={busy} onClick={remove}>
+                    Borrar
+                  </button>
+                )}
+              </>
             )}
           </div>
           {msg?.ok && <p className="adm-ok">{msg.ok}</p>}

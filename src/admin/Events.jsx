@@ -94,7 +94,8 @@ function EventCard({ ev, onEdit, onChange }) {
         <ul className="adm-list">
           {list.map((b) => (
             <BookingRow key={b.id} b={b} showDate={false}
-              onChange={(nb) => { setList((l) => l.map((x) => (x.id === nb.id ? nb : x))); onChange() }} />
+              onChange={(nb) => { setList((l) => l.map((x) => (x.id === nb.id ? nb : x))); onChange() }}
+              onDelete={(id) => { setList((l) => l.filter((x) => x.id !== id)); onChange() }} />
           ))}
         </ul>
       ))}

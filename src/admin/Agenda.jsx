@@ -89,7 +89,8 @@ export default function Agenda() {
           <div key={g.k} className="adm-day">
             <h2 className="adm-day__title">{fDay(g.iso)}</h2>
             <ul className="adm-list">
-              {g.items.map((b) => <BookingRow trials={trials} key={b.id} b={b} onChange={update} />)}
+              {g.items.map((b) => <BookingRow trials={trials} key={b.id} b={b} onChange={update}
+                onDelete={(id) => setRows((list) => list.filter((x) => x.id !== id))} />)}
             </ul>
           </div>
         ))
