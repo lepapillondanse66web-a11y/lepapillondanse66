@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import OrnateButton from '../components/OrnateButton'
 import { usePrice } from '../components/ServiceCard'
+import { formatDay, formatTime, localLabel, tzName } from './api'
 
 // Formulario de datos de la clienta (reservas y eventos).
 // onSubmit(values) devuelve una promesa; si falla con { code } se muestra
@@ -76,13 +77,24 @@ export function BookingForm({ onSubmit, submitLabel, askMode = false }) {
 }
 
 // Pantalla final: reservado + botón de PayPal si hay que pagar
-export function BookingSuccess({ title, email, booking }) {
+export function BookingSuccess({ title, email, booking, slot }) {
   const { t, i18n } = useTranslation()
   const price = usePrice()
   const amount = price(booking?.price)
   return (
     <div className="bk-success" role="status">
       <h2 className="bk-success__title">{title || t('booking.successTitle')}</h2>
+      {slot && (
+        <p className="bk-success__when">
+          <strong>{formatDay(slot, i18n.language)} · {formatTime(slot, i18n.language)}</strong> ({t('booking.franceTime')})
+          {localLabel(slot, i18n.language) && (
+            <>
+              <br />
+              {t('booking.localTime', { time: `${localLabel(slot, i18n.language, undefined, true)} (${tzName()})` })}
+            </>
+          )}
+        </p>
+      )}
       <p>{t('booking.successEmail', { email })}</p>
       {booking?.paypalUrl && (
         <>

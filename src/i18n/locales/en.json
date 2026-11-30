@@ -328,7 +328,9 @@
       "question": "How will you take the class?",
       "inPerson": "At the studio, in Perpignan",
       "online": "Online, from home"
-    }
+    },
+    "tzBoth": "Your local time ({{zone}}) is shown under each time.",
+    "franceTime": "French time"
   },
   "lp": {
     "eyebrow": "Perpignan · Pyrénées-Orientales",

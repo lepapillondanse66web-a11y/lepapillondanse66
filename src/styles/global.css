@@ -1889,3 +1889,9 @@ p { margin: 0 0 1em; }
 .bk-mode input { accent-color: #5e1f6e; width: 1.1rem; height: 1.1rem; }
 .mode-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: .4em; margin: 0 auto .45em; font-size: 0.5em; }
 .mode-badges .mode-badge { display: inline-block; margin: 0; font-size: 1em; }
+
+/* Reservas desde otro país: la hora local de la persona debajo de la de Francia */
+.bk-time { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.15; }
+.bk-time__local { font-size: .72em; opacity: .8; font-weight: 600; margin-top: .15em; }
+.bk-local { display: block; font-weight: 700; color: #0b5753; margin-top: .2rem; }
+.bk-success__when { font-size: 1.1rem; }

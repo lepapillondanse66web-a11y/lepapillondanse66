@@ -7,7 +7,7 @@ import { findService } from '../config/booking'
 import Calendar from './Calendar'
 import { BookingForm, BookingSuccess } from './BookingForm'
 import { SERVICES } from '../config/booking'
-import { book, dayKey, fetchService, fetchSlots, formatDay, formatTime, sameOffset, visitorTz } from './api'
+import { book, dayKey, fetchService, fetchSlots, formatDay, formatTime, localLabel, sameOffset, tzName, visitorTz } from './api'
 
 // /:lang/reserver/:key → elegir día, horario y completar datos
 export default function BookService() {
@@ -48,8 +48,13 @@ export default function BookService() {
 
   async function submit(values) {
     try {
-      const res = await book({ ...values, lang, serviceKey: key, startsAt: slot })
-      setDone({ email: values.email, booking: res.booking })
+      // Si reserva desde otro país, Zulgey ve también la hora de la alumna
+      const local = localLabel(slot, 'es', tz, true)
+      const notes = local
+        ? `[Hora de la alumna: ${local} (${tzName(tz)})]${values.notes ? ' ' + values.notes : ''}`
+        : values.notes
+      const res = await book({ ...values, notes, lang, serviceKey: key, startsAt: slot })
+      setDone({ email: values.email, booking: res.booking, slot })
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } catch (e) {
       if (e.code === 'slot_unavailable') {
@@ -83,7 +88,7 @@ export default function BookService() {
 
       <div className="bk-card">
         {done ? (
-          <BookingSuccess email={done.email} booking={done.booking} />
+          <BookingSuccess email={done.email} booking={done.booking} slot={done.slot} />
         ) : !days ? (
           <p className="bk-loading">{t('booking.loading')}</p>
         ) : days.size === 0 ? (
@@ -93,7 +98,10 @@ export default function BookService() {
             <div className="bk-chosen">
               <span>
                 <strong>{formatDay(slot, lang)} · {formatTime(slot, lang)}</strong>
-                <small> ({t('booking.tzNote').replace(/\.$/, '')}{showLocal ? ` ${t('booking.localTime', { time: formatTime(slot, lang, tz) })}` : ''})</small>
+                <small> ({t('booking.franceTime')})</small>
+                {showLocal && (
+                  <span className="bk-local">{t('booking.localTime', { time: `${localLabel(slot, lang, tz, true)} (${tzName(tz)})` })}</span>
+                )}
               </span>
               <button type="button" className="bk-link" onClick={() => setSlot(null)}>{t('booking.change')}</button>
             </div>
@@ -116,13 +124,17 @@ export default function BookService() {
                       <li key={iso}>
                         <button type="button" className="bk-time" onClick={() => setSlot(iso)}>
                           {formatTime(iso, lang)}
+                          {localLabel(iso, lang, tz) && <small className="bk-time__local">{localLabel(iso, lang, tz)}</small>}
                         </button>
                       </li>
                     ))}
                   </ul>
                 </>
               )}
-              <p className="bk-tz">{t('booking.tzNote')}</p>
+              <p className="bk-tz">
+                {t('booking.tzNote')}
+                {!sameOffset(new Date().toISOString(), 'Europe/Paris', tz) && ` ${t('booking.tzBoth', { zone: tzName(tz) })}`}
+              </p>
             </div>
           </div>
         )}

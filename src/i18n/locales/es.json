@@ -274,7 +274,7 @@
     "noSlotsMonth": "No hay horarios disponibles este mes.",
     "noSlots": "Por ahora no hay horarios disponibles. Escribinos por WhatsApp y buscamos un momento juntas.",
     "tzNote": "Horarios en hora de Francia.",
-    "localTime": "En tu zona: {{time}}",
+    "localTime": "Tu hora: {{time}}",
     "details": "Tus datos",
     "name": "Nombre y apellido",
     "email": "Email",
@@ -328,7 +328,9 @@
       "question": "¿Cómo vas a tomar la clase?",
       "inPerson": "En la sala, en Perpignan",
       "online": "Online, desde casa"
-    }
+    },
+    "tzBoth": "Debajo de cada horario ves tu hora ({{zone}}).",
+    "franceTime": "hora de Francia"
   },
   "lp": {
     "eyebrow": "Perpignan · Pirineos Orientales",
