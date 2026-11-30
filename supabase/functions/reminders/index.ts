@@ -2,10 +2,10 @@
 // La llama la base cada 30 minutos (ver supabase/cron.sql). Manda un
 // recordatorio a cada reserva que empieza dentro de las próximas
 // `settings.reminder_hours` horas (24 por defecto), con el link de PayPal
-// si todavía no está pagada.
+// si todavía no está pagada. Si no está pagada, también le avisa a Zulgey.
 import { admin, json, loadFull } from '../_shared/common.ts'
 import { sendEmail } from '../_shared/email.ts'
-import { reminderEmail } from '../_shared/templates.ts'
+import { adminEmail, reminderEmail } from '../_shared/templates.ts'
 
 Deno.serve(async (req) => {
   const secret = Deno.env.get('CRON_SECRET')
@@ -21,7 +21,7 @@ Deno.serve(async (req) => {
 
   const { data: due, error } = await db
     .from('bookings')
-    .select('id, created_at, starts_at')
+    .select('id, created_at, starts_at, status')
     .is('reminder_sent_at', null)
     .neq('status', 'cancelled')
     .gt('starts_at', now.toISOString())
@@ -36,11 +36,16 @@ Deno.serve(async (req) => {
     // no hace falta otro email
     const fresh = now.getTime() - Date.parse(row.created_at) < 3 * 3600_000
     try {
+      const f = !fresh || row.status === 'pending_payment' ? await loadFull(row.id) : null
       if (!fresh) {
-        await sendEmail(reminderEmail(await loadFull(row.id)))
+        await sendEmail(reminderEmail(f!))
         sent++
       } else {
         skipped++
+      }
+      // Pedido de Zulgey: si la clase se acerca y no está pagada, avisarle a ella
+      if (row.status === 'pending_payment') {
+        await sendEmail(adminEmail(f!, 'unpaid')).catch((e) => console.error('unpaid alert', row.id, e))
       }
       await db.from('bookings').update({ reminder_sent_at: now.toISOString() }).eq('id', row.id)
     } catch (e) {

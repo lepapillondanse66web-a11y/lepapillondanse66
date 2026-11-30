@@ -264,7 +264,7 @@ const STATUS_ES = {
 
 const LANG_ES: Record<Lang, string> = { fr: 'francés', es: 'español', en: 'inglés', ar: 'árabe' }
 
-export function adminEmail(f: Full, kind: 'new' | 'cancelled'): Mail {
+export function adminEmail(f: Full, kind: 'new' | 'cancelled' | 'unpaid'): Mail {
   const b = f.booking
   const name = f.title.es || f.title.fr || ''
   const date = formatDate(b.starts_at, 'es', f.settings.timezone)
@@ -280,7 +280,12 @@ export function adminEmail(f: Full, kind: 'new' | 'cancelled'): Mail {
   ]
   if (b.notes) rows.push(['Mensaje', b.notes])
   const site = f.settings.site_url.replace(/\/+$/, '')
-  const body = `<p>${kind === 'new' ? '¡Nueva reserva!' : 'Una clienta canceló su reserva.'}</p>
+  const intro = {
+    new: '¡Nueva reserva!',
+    cancelled: 'Una clienta canceló su reserva.',
+    unpaid: 'Aviso: esta reserva todavía no está pagada y la clase es dentro de poco. A la clienta le llegó un recordatorio con el link de PayPal. Si ya te pagó, marcala como pagada en el panel.',
+  }[kind]
+  const body = `<p>${esc(intro)}</p>
     <table role="presentation" style="border-collapse:collapse;width:100%">${rows
       .map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#8a7350;vertical-align:top">${esc(k)}</td>
         <td style="padding:4px 0;white-space:pre-wrap">${esc(v)}</td></tr>`)
@@ -288,7 +293,7 @@ export function adminEmail(f: Full, kind: 'new' | 'cancelled'): Mail {
     ${button(`${site}/admin`, 'Abrir el panel')}`
   return {
     to: f.settings.admin_email,
-    subject: `${kind === 'new' ? 'Nueva reserva' : 'Reserva cancelada'}: ${name} · ${formatDate(b.starts_at, 'es', f.settings.timezone, 'short')} · ${b.client_name}`,
+    subject: `${{ new: 'Nueva reserva', cancelled: 'Reserva cancelada', unpaid: 'Sin pagar' }[kind]}: ${name} · ${formatDate(b.starts_at, 'es', f.settings.timezone, 'short')} · ${b.client_name}`,
     html: layout('es', body),
     replyTo: b.client_email,
   }
