@@ -3,6 +3,7 @@ import { amountText, cancelLink, type Full, type Lang, paypalLink } from './comm
 import type { Mail } from './email.ts'
 
 const PHONE = '+33 7 59 74 15 77'
+const WHATSAPP = '33759741577'
 
 const T = {
   fr: {
@@ -15,6 +16,11 @@ const T = {
     online: 'En ligne : vous recevrez le lien de connexion avant le rendez-vous.',
     payText: 'Pour confirmer votre réservation, merci de régler {amount} via PayPal :',
     payBtn: 'Payer {amount} avec PayPal',
+    waBtn: 'Payer par virement (WhatsApp)',
+    waOr: 'ou, si vous préférez le virement, écrivez à Zulgey sur WhatsApp : elle vous enverra les coordonnées bancaires.',
+    waHello: 'Bonjour Zulgey ! Je viens de réserver sur le site :',
+    waAsk: "Je souhaite payer par virement. Pouvez-vous m'envoyer les coordonnées bancaires ? Merci !",
+    waName: 'Nom', waPhone: 'Téléphone',
     payNote: 'Le paiement est fait au nom de Zulgey Castro. Si vous avez déjà payé, ne tenez pas compte de ce message.',
     cancelText: "Un empêchement ? Vous pouvez annuler jusqu'à {h} h avant votre rendez-vous :",
     policy: 'Les paiements ne sont pas remboursés, mais vous pouvez changer la date : écrivez-nous au moins 24 à 48 h avant.',
@@ -43,6 +49,11 @@ const T = {
     online: 'En línea: te enviaremos el link de conexión antes del encuentro.',
     payText: 'Para confirmar tu reserva, aboná {amount} por PayPal:',
     payBtn: 'Pagar {amount} con PayPal',
+    waBtn: 'Pagar por transferencia (WhatsApp)',
+    waOr: 'o, si preferís transferencia, escribile a Zulgey por WhatsApp y ella te pasa los datos de la cuenta.',
+    waHello: '¡Hola Zulgey! Acabo de reservar en la página:',
+    waAsk: 'Quiero pagar por transferencia. ¿Me pasás los datos de la cuenta? ¡Gracias!',
+    waName: 'Nombre', waPhone: 'Teléfono',
     payNote: 'El pago se hace a nombre de Zulgey Castro. Si ya pagaste, ignorá este mensaje.',
     cancelText: '¿Te surgió un imprevisto? Podés cancelar hasta {h} h antes del encuentro:',
     policy: 'Los pagos no se reembolsan, pero podés cambiar la fecha: escribinos con 24 a 48 h de anticipación.',
@@ -71,6 +82,11 @@ const T = {
     online: 'Online: you will receive the meeting link before the session.',
     payText: 'To confirm your booking, please pay {amount} via PayPal:',
     payBtn: 'Pay {amount} with PayPal',
+    waBtn: 'Pay by bank transfer (WhatsApp)',
+    waOr: 'or, if you prefer a bank transfer, message Zulgey on WhatsApp and she will send you the bank details.',
+    waHello: 'Hello Zulgey! I just booked on the website:',
+    waAsk: 'I would like to pay by bank transfer. Could you send me the bank details? Thank you!',
+    waName: 'Name', waPhone: 'Phone',
     payNote: 'The payment goes to Zulgey Castro. If you have already paid, please ignore this message.',
     cancelText: 'Something came up? You can cancel up to {h} hours before your appointment:',
     policy: 'Payments are non-refundable, but you can change the date: message us at least 24 to 48 hours ahead.',
@@ -99,6 +115,11 @@ const T = {
     online: 'عبر الإنترنت: ستصلك رابط الاتصال قبل الموعد.',
     payText: 'لتأكيد حجزك، يُرجى دفع {amount} عبر PayPal:',
     payBtn: 'ادفعي {amount} عبر PayPal',
+    waBtn: 'الدفع بالتحويل (واتساب)',
+    waOr: 'أو إذا كنت تفضلين التحويل البنكي، راسلي زولغي على واتساب وسترسل لك معلومات الحساب.',
+    waHello: 'مرحبا زولغي! حجزت للتو على الموقع:',
+    waAsk: 'أرغب في الدفع بالتحويل البنكي. هل يمكنك إرسال معلومات الحساب؟ شكرا!',
+    waName: 'الاسم', waPhone: 'الهاتف',
     payNote: 'يتم الدفع باسم Zulgey Castro. إذا كنتِ قد دفعتِ بالفعل، يُرجى تجاهل هذه الرسالة.',
     cancelText: 'هل طرأ ظرف ما؟ يمكنك الإلغاء حتى {h} ساعة قبل الموعد:',
     policy: 'المبالغ المدفوعة غير قابلة للاسترداد، لكن يمكنك تغيير الموعد: راسلينا قبل 24 إلى 48 ساعة على الأقل.',
@@ -189,7 +210,25 @@ function payBlock(f: Full, t: Dict, intro: string) {
   const amount = money(f.booking.price)
   return `<p>${esc(fill(intro, { amount }))}</p>
     ${button(paypalLink(f.settings.paypal_url, f.booking.price), fill(t.payBtn, { amount }), '#b08533')}
+    <p style="text-align:center">${esc(t.waOr)}</p>
+    ${button(waLink(f, t), t.waBtn, '#1f8f55')}
     <p style="font-size:13px;color:#8a7350">${esc(t.payNote)}</p>`
+}
+
+// WhatsApp a Zulgey con los datos de la reserva, para pagar por transferencia
+function waLink(f: Full, t: Dict) {
+  const b = f.booking
+  const lines = [
+    t.waHello, '',
+    `• ${title(f)}`,
+    `• ${t.when}: ${formatDate(b.starts_at, b.lang, f.settings.timezone)} (${t.tz})`,
+    `• ${t.amount}: ${money(b.price)}`,
+    `• ${t.waName}: ${b.client_name}`,
+    `• Email: ${b.client_email}`,
+    ...(b.client_phone ? [`• ${t.waPhone}: ${b.client_phone}`] : []),
+    '', t.waAsk,
+  ]
+  return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`
 }
 
 const footer = (f: Full, t: Dict, withCancel = true) => `

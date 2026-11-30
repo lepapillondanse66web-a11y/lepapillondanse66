@@ -287,7 +287,7 @@
     "change": "Modifier",
     "successTitle": "C'est réservé !",
     "successEmail": "Un e-mail de confirmation a été envoyé à {{email}} (pensez à regarder dans les spams).",
-    "successPay": "Pour confirmer votre place, réglez {{amount}} via PayPal. Le lien est aussi dans l'e-mail.",
+    "successPay": "Pour confirmer votre place, réglez {{amount}} par PayPal ou par virement.",
     "payNow": "Payer {{amount}} avec PayPal",
     "backHome": "Retour à l'accueil",
     "errors": {
@@ -334,6 +334,19 @@
       "trial": "Cours d'essai offert (seulement la première fois)",
       "normal": "Cours normal ({{price}})",
       "trialPaid": "Cours d'essai ({{price}}, seulement la première fois)"
+    },
+    "wa": {
+      "button": "Virement via WhatsApp",
+      "note": "Vous envoyez vos données à Zulgey sur WhatsApp et elle vous répond avec les coordonnées bancaires.",
+      "hello": "Bonjour Zulgey ! Je viens de réserver sur le site :",
+      "what": "Réservation",
+      "when": "Date",
+      "amount": "Montant",
+      "name": "Nom",
+      "phone": "Téléphone",
+      "ask": "Je souhaite payer par virement. Pouvez-vous m'envoyer les coordonnées bancaires ? Merci !",
+      "trial": "cours d’essai",
+      "or": "ou"
     }
   },
   "lp": {

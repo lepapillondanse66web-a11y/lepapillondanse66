@@ -287,7 +287,7 @@
     "change": "Cambiar",
     "successTitle": "¡Listo, está reservado!",
     "successEmail": "Te enviamos un email de confirmación a {{email}} (revisá también el spam).",
-    "successPay": "Para confirmar tu lugar, aboná {{amount}} por PayPal. El link también está en el email.",
+    "successPay": "Para confirmar tu lugar, aboná {{amount}} por PayPal o por transferencia.",
     "payNow": "Pagar {{amount}} con PayPal",
     "backHome": "Volver al inicio",
     "errors": {
@@ -334,6 +334,19 @@
       "trial": "Clase de prueba gratis (solo la primera vez)",
       "normal": "Clase normal ({{price}})",
       "trialPaid": "Clase de prueba ({{price}}, solo la primera vez)"
+    },
+    "wa": {
+      "button": "Transferencia por WhatsApp",
+      "note": "Le mandás tus datos a Zulgey por WhatsApp y ella te responde con los datos de la cuenta.",
+      "hello": "¡Hola Zulgey! Acabo de reservar en la página:",
+      "what": "Reserva",
+      "when": "Fecha",
+      "amount": "Monto",
+      "name": "Nombre",
+      "phone": "Teléfono",
+      "ask": "Quiero pagar por transferencia. ¿Me pasás los datos de la cuenta? ¡Gracias!",
+      "trial": "clase de prueba",
+      "or": "o"
     }
   },
   "lp": {

@@ -54,7 +54,7 @@ export default function BookService() {
         ? `[Hora de la alumna: ${local} (${tzName(tz)})]${values.notes ? ' ' + values.notes : ''}`
         : values.notes
       const res = await book({ ...values, notes, lang, tz, serviceKey: key, startsAt: slot })
-      setDone({ email: values.email, booking: res.booking, slot })
+      setDone({ email: values.email, name: values.name, phone: values.phone, booking: res.booking, slot, trial: values.trial })
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } catch (e) {
       if (e.code === 'slot_unavailable') {
@@ -89,6 +89,7 @@ export default function BookService() {
       <div className="bk-card">
         {done ? (
           <BookingSuccess email={done.email} booking={done.booking} slot={done.slot}
+            name={done.name} phone={done.phone} what={done.trial ? `${title} (${t('booking.wa.trial')})` : title}
             trial={meta?.freeTrial && meta.price > 0 && Number(done.booking?.price) === 0} />
         ) : !days ? (
           <p className="bk-loading">{t('booking.loading')}</p>

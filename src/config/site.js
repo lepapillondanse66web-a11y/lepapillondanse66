@@ -4,6 +4,7 @@ export const SITE = {
   url: 'https://www.lepapillondanse66.com',
   phone: '+33 7 59 74 15 77',
   phoneHref: 'tel:+33759741577',
+  whatsapp: '33759741577',
   email: 'lepapillondanse@gmail.com',
   social: {
     facebook: 'https://www.facebook.com/share/1F7gmMpUMo/',

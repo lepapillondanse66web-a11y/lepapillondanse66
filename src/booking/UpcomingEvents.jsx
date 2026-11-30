@@ -26,7 +26,7 @@ export default function UpcomingEvents() {
   async function register(ev, values) {
     try {
       const res = await book({ ...values, lang, eventId: ev.id })
-      setDone((d) => ({ ...d, [ev.id]: { email: values.email, booking: res.booking } }))
+      setDone((d) => ({ ...d, [ev.id]: { email: values.email, name: values.name, phone: values.phone, booking: res.booking } }))
       setEvents((list) => list.map((e) => (e.id === ev.id ? { ...e, spots_left: e.spots_left - 1 } : e)))
     } catch (e) {
       if (e.code === 'event_full') {
@@ -61,7 +61,8 @@ export default function UpcomingEvents() {
               {pick(ev.description) && <p className="bk-event__text">{pick(ev.description)}</p>}
 
               {result ? (
-                <BookingSuccess title={t('booking.events.successTitle')} email={result.email} booking={result.booking} />
+                <BookingSuccess title={t('booking.events.successTitle')} email={result.email} booking={result.booking}
+                  what={pick(ev.title)} slot={ev.starts_at} name={result.name} phone={result.phone} />
               ) : open === ev.id ? (
                 <>
                   <h4 className="bk-step">{t('booking.events.registerTitle')}</h4>

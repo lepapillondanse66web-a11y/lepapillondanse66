@@ -287,7 +287,7 @@
     "change": "Change",
     "successTitle": "You're booked!",
     "successEmail": "A confirmation email has been sent to {{email}} (check your spam folder too).",
-    "successPay": "To confirm your place, please pay {{amount}} via PayPal. The link is also in the email.",
+    "successPay": "To confirm your place, please pay {{amount}} via PayPal or by bank transfer.",
     "payNow": "Pay {{amount}} with PayPal",
     "backHome": "Back to home",
     "errors": {
@@ -334,6 +334,19 @@
       "trial": "Free trial class (first time only)",
       "normal": "Regular class ({{price}})",
       "trialPaid": "Trial class ({{price}}, first time only)"
+    },
+    "wa": {
+      "button": "Bank transfer via WhatsApp",
+      "note": "You send your details to Zulgey on WhatsApp and she replies with the bank details.",
+      "hello": "Hello Zulgey! I just booked on the website:",
+      "what": "Booking",
+      "when": "Date",
+      "amount": "Amount",
+      "name": "Name",
+      "phone": "Phone",
+      "ask": "I would like to pay by bank transfer. Could you send me the bank details? Thank you!",
+      "trial": "trial class",
+      "or": "or"
     }
   },
   "lp": {
