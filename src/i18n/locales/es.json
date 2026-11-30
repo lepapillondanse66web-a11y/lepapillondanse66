@@ -325,7 +325,9 @@
     "packageNote_other": "Paquete de {{count}} sesiones, se paga el total. Acá reservás la primera; las siguientes se acuerdan con Sully.",
     "policy": "Podés cancelar hasta 24 h antes. Los pagos no se reembolsan, pero podés cambiar la fecha escribiéndonos.",
     "franceTime": "hora de Francia",
-    "tzLocal": "Horarios en tu hora ({{zone}}). Al elegir uno, también ves la hora de Francia."
+    "tzLocal": "Horarios en tu hora ({{zone}}). Al elegir uno, también ves la hora de Francia.",
+    "trialNote": "Tu primera clase es gratis: si nunca reservaste antes, no tenés que pagar nada.",
+    "trialFree": "¡Es tu primera clase, así que es gratis! No tenés que pagar nada."
   },
   "lp": {
     "eyebrow": "Perpignan · Pirineos Orientales",

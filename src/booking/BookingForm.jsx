@@ -63,7 +63,7 @@ export function BookingForm({ onSubmit, submitLabel }) {
 }
 
 // Pantalla final: reservado + botón de PayPal si hay que pagar
-export function BookingSuccess({ title, email, booking, slot }) {
+export function BookingSuccess({ title, email, booking, slot, trial = false }) {
   const { t, i18n } = useTranslation()
   const price = usePrice()
   const amount = price(booking?.price)
@@ -83,6 +83,7 @@ export function BookingSuccess({ title, email, booking, slot }) {
           )}
         </p>
       )}
+      {trial && <p className="bk-success__trial">{t('booking.trialFree')}</p>}
       <p>{t('booking.successEmail', { email })}</p>
       {booking?.paypalUrl && (
         <>

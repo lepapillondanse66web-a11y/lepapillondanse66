@@ -10,7 +10,7 @@ await db.exec(`
   create function auth.uid() returns uuid language sql stable as
     $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
   set timezone = 'UTC';`)
-for (const f of ['20261030000000_reservas', '20261031000000_reglas_zulgey', '20261118000000_clases_danza'])
+for (const f of ['20261030000000_reservas', '20261031000000_reglas_zulgey', '20261118000000_clases_danza', '20261130000000_zona_horaria_alumna', '20261130010000_primera_clase_gratis'])
   await db.exec(readFileSync(new URL(`../migrations/${f}.sql`, import.meta.url), 'utf8'))
 
 const q = async (sql, p) => (await db.query(sql, p)).rows
@@ -32,6 +32,13 @@ const slot = `${mon} 18:00 Europe/Paris`
 const [a] = await q(`select * from create_booking('orientalIntuitive', $1::timestamptz, 'Ana', 'a@m.com', '', 'es', '')`, [slot])
 const [b] = await q(`select * from create_booking('intuitiveDance', $1::timestamptz, 'Bea', 'b@m.com', '', 'fr', '')`, [slot])
 ok(a.is_class && b.is_class, 'dos alumnas reservan la misma clase')
+ok(Number(a.price) === 0 && a.status === 'confirmed', `primera clase de Ana gratis y confirmada → ${a.price} ${a.status}`)
+const [a2] = await q(`select * from create_booking('intuitiveDance', $1::timestamptz, 'Ana', 'A@M.com', '', 'es', '')`, [`${wed} 11:00 Europe/Paris`])
+ok(Number(a2.price) === 45 && a2.status === 'pending_payment', `segunda clase de Ana (mismo email, otra mayúscula) se cobra → ${a2.price} ${a2.status}`)
+await q(`delete from bookings where id=$1`, [a2.id])
+const [{ starts_at: tslot }] = await q(`select starts_at from available_slots('tarot', $1, $2) limit 1`, [mon, sun])
+const [tz] = await q(`select * from create_booking('tarot', $1, 'Tere', 't@m.com', '', 'es', '')`, [tslot])
+ok(Number(tz.price) === 40, `servicio sin clase de prueba (tarot) se cobra igual → ${tz.price}`)
 ok(new Date(a.ends_at).toLocaleTimeString('fr-FR', { timeZone: 'Europe/Paris' }).startsWith('19:15'), 'la reserva termina a las 19:15')
 await err(`select * from create_booking('orientalIntuitive', $1::timestamptz, 'X', 'x@m.com', '', 'fr', '')`, [`${sat} 18:00 Europe/Paris`], 'slot_unavailable', 'sábado 18:00 rechazado')
 

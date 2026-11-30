@@ -1830,3 +1830,5 @@ p { margin: 0 0 1em; }
 .bk-local { display: block; font-weight: 700; color: #0b5753; margin-top: .2rem; }
 .bk-success__when { font-size: 1.1rem; }
 .bk-france { display: block; font-size: .9em; opacity: .8; margin-top: .2rem; }
+.bk-trial { font-weight: 700; color: #0b5753; }
+.bk-success__trial { font-size: 1.15rem; font-weight: 700; color: #0b5753; }

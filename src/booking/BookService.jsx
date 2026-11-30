@@ -84,10 +84,12 @@ export default function BookService() {
         <p className="info bk-text">{t('booking.packageNote', { count: meta.sessions })}</p>
       )}
       {text && !done && <p className="info bk-text">{text}</p>}
+      {meta?.freeTrial && !done && <p className="info bk-text bk-trial">{t('booking.trialNote')}</p>}
 
       <div className="bk-card">
         {done ? (
-          <BookingSuccess email={done.email} booking={done.booking} slot={done.slot} />
+          <BookingSuccess email={done.email} booking={done.booking} slot={done.slot}
+            trial={meta?.freeTrial && meta.price > 0 && Number(done.booking?.price) === 0} />
         ) : !days ? (
           <p className="bk-loading">{t('booking.loading')}</p>
         ) : days.size === 0 ? (

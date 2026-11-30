@@ -325,7 +325,9 @@
     "packageNote_other": "Forfait de {{count}} séances, payé en une fois. Vous réservez ici la première ; les suivantes sont fixées avec Sully.",
     "policy": "Annulation possible jusqu'à 24 h avant. Les paiements ne sont pas remboursés, mais vous pouvez changer la date en nous écrivant.",
     "franceTime": "heure de France",
-    "tzLocal": "Horaires dans votre heure ({{zone}}). En choisissant, vous verrez aussi l'heure de France."
+    "tzLocal": "Horaires dans votre heure ({{zone}}). En choisissant, vous verrez aussi l'heure de France.",
+    "trialNote": "Ton premier cours est offert : si tu n'as jamais réservé, tu n'as rien à payer.",
+    "trialFree": "C'est ton premier cours, il est offert ! Tu n'as rien à payer."
   },
   "lp": {
     "eyebrow": "Perpignan · Pyrénées-Orientales",
