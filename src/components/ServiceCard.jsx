@@ -32,17 +32,21 @@ export function ServiceMeta({ service: base }) {
   const live = useLiveService(base?.key ? base : null)
   const service = base?.key ? live : base
   if (!service) return null
+  // Clases de danza: se prueban con una clase de prueba y después se sigue con un plan
+  const plans = service.freeTrial && service.trialPrice > 0
   return (
     <div className="service-meta">
       <span className="service-meta__main">
-        {service.sessions > 1 && `${service.sessions} × `}{duration(service.minutes)} · <strong>{price(service.price)}</strong>
+        {service.sessions > 1 && `${service.sessions} × `}{duration(service.minutes)}
+        {!plans && <> · <strong>{price(service.price)}</strong></>}
       </span>
-      {service.online && <span className="tag">{t('book.online')}</span>}
+      {service.online && !plans && <span className="tag">{t('book.online')}</span>}
       {service.freeTrial && (
         <span className="tag tag--gem">
           {service.trialPrice > 0 ? t('book.trialPaid', { price: price(service.trialPrice) }) : t('book.freeTrial')}
         </span>
       )}
+      {plans && <span className="tag">{t('book.plansTag')}</span>}
     </div>
   )
 }
@@ -51,7 +55,8 @@ export function ServiceMeta({ service: base }) {
 // clienta en el email de confirmación, después de reservar.
 export function ServiceActions({ service }) {
   const { t } = useTranslation()
-  if (!useLiveService(service)) return null // desactivado en el panel
+  const live = useLiveService(service)
+  if (!live) return null // desactivado en el panel
   return (
     <div className="service-actions">
       <BookLink serviceKey={service.key} size="sm" className="ornate--book">

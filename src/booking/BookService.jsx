@@ -6,6 +6,7 @@ import { ServiceMeta, usePrice } from '../components/ServiceCard'
 import { findService } from '../config/booking'
 import Calendar from './Calendar'
 import { BookingForm, BookingSuccess } from './BookingForm'
+import DanceOptions from './Packages'
 import { book, dayKey, fetchClosures, fetchService, fetchSlots, formatDay, formatTime, localLabel, sameOffset, tzName, visitorTz } from './api'
 
 // /:lang/reserver/:key → elegir día, horario y completar datos
@@ -21,6 +22,7 @@ export default function BookService() {
   const [slot, setSlot] = useState(null)
   const [done, setDone] = useState(null)
   const [closures, setClosures] = useState([])
+  const [trialChosen, setTrialChosen] = useState(false)
 
   const load = () =>
     Promise.all([fetchService(key), fetchSlots(key)])
@@ -47,6 +49,8 @@ export default function BookService() {
     : findService(key)
 
   const price = usePrice()
+  // Clases de danza: primero se elige clase de prueba o plan de 1 / 3 meses
+  const withPlans = !!(meta?.freeTrial && meta.trialPrice > 0)
   const tz = visitorTz()
   const showLocal = slot && !sameOffset(slot, 'Europe/Paris', tz)
 
@@ -95,6 +99,8 @@ export default function BookService() {
           <BookingSuccess email={done.email} booking={done.booking} slot={done.slot}
             name={done.name} phone={done.phone} what={done.trial ? `${title} (${t('booking.wa.trial')})` : title}
             trial={meta?.freeTrial && meta.price > 0 && Number(done.booking?.price) === 0} />
+        ) : withPlans && !trialChosen ? (
+          <DanceOptions classTitle={title} trialPrice={meta.trialPrice} onTrial={() => setTrialChosen(true)} />
         ) : !days ? (
           <p className="bk-loading">{t('booking.loading')}</p>
         ) : days.size === 0 ? (
@@ -121,10 +127,15 @@ export default function BookService() {
             </div>
             <h2 className="bk-step">{t('booking.details')}</h2>
             <BookingForm onSubmit={submit} submitLabel={t('booking.submit')}
-              trial={meta?.freeTrial && meta.price > 0 ? { price: price(meta.price), trialPrice: meta.trialPrice > 0 ? price(meta.trialPrice) : null } : null} />
+              trial={meta?.freeTrial && meta.price > 0 && !(meta.trialPrice > 0) ? { price: price(meta.price), trialPrice: null } : null}
+              trialOnly={meta?.freeTrial && meta.trialPrice > 0 ? t('booking.trialOnly', { price: price(meta.trialPrice) }) : null} />
           </>
         ) : (
           <div className="bk-pick">
+            {withPlans && (
+              <p className="bk-switch"><button type="button" className="bk-link" onClick={() => { setTrialChosen(false); setSlot(null) }}>
+                {lang === 'ar' ? '→' : '←'} {t('packs.otherOptions')}</button></p>
+            )}
             <div>
               <h2 className="bk-step">{t('booking.pickDay')}</h2>
               <Calendar days={days} today={dayKey(new Date())} selected={day} onSelect={setDay} />

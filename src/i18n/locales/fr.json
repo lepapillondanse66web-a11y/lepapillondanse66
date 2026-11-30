@@ -163,7 +163,7 @@
     "pay": "Payer avec PayPal",
     "free": "Gratuit",
     "online": "En ligne",
-    "freeTrial": "1er cours offert",
+    "freeTrial": "Cours d'essai",
     "min": "min",
     "hour": "h",
     "payNote": "Paiement sécurisé via PayPal, au nom de Zulgey Castro. Le lien vous est envoyé après la réservation.",
@@ -172,7 +172,8 @@
       "text": "Un premier appel personnalisé de 30 minutes, en direct et sans frais, pour répondre à vos questions et choisir l'accompagnement qui vous correspond.",
       "cta": "Réserver mon appel gratuit"
     },
-    "trialPaid": "Cours d'essai : {{price}}"
+    "trialPaid": "Cours d'essai : {{price}}",
+    "plansTag": "Forfaits 1 et 3 mois"
   },
   "services": {
     "metaTitle": "Soins holistiques, coaching et cours en ligne | Le Papillon Danse 66",
@@ -181,7 +182,7 @@
     "motto": "Renaître • Rayonner • S'envoler",
     "intro": "Des séances pour vous reconnecter à votre intuition, libérer ce qui vous pèse et avancer avec confiance, en ligne ou à Perpignan.",
     "danceTitle": "Danse & mouvement",
-    "danceIntro": "Des cours en ligne pour danser chez vous, à votre rythme. Cours d'essai : 15 €.",
+    "danceIntro": "Cours en salle à Perpignan ou en ligne depuis chez vous. Commencez par un cours d'essai (15 €), puis continuez avec un forfait de 1 ou 3 mois.",
     "careTitle": "Soins & accompagnement",
     "careIntro": "Des séances individuelles guidées par Sully, entre intuition, énergie et transformation personnelle.",
     "howTitle": "Comment réserver",
@@ -299,7 +300,7 @@
       "service_not_found": "Cette séance n'est plus disponible.",
       "generic": "Une erreur est survenue. Réessayez ou écrivez-nous sur WhatsApp.",
       "too_late": "Il reste moins de 24 h avant votre rendez-vous : pour l'annuler ou changer la date, écrivez-nous sur WhatsApp.",
-      "trial_used": "Tu as déjà fait ton cours d'essai. Choisis « Cours normal » pour réserver."
+      "trial_used": "Vous avez déjà fait votre cours d'essai. Pour continuer, choisissez un forfait mensuel (1 ou 3 mois) sur la page Réserver."
     },
     "events": {
       "title": "Prochains événements",
@@ -328,7 +329,7 @@
     "policy": "Annulation possible jusqu'à 24 h avant. Les paiements ne sont pas remboursés, mais vous pouvez changer la date en nous écrivant.",
     "franceTime": "heure de France",
     "tzLocal": "Horaires dans votre heure ({{zone}}). En choisissant, vous verrez aussi l'heure de France.",
-    "trialFree": "C'est ton cours d'essai : il est offert, tu n'as rien à payer.",
+    "trialFree": "C'est votre cours d'essai.",
     "kind": {
       "question": "Quel cours veux-tu réserver ?",
       "trial": "Cours d'essai offert (seulement la première fois)",
@@ -349,7 +350,8 @@
       "or": "ou"
     },
     "closed": "Pas de cours pendant les vacances : {{dates}}",
-    "closedRange": "du {{from}} au {{to}}"
+    "closedRange": "du {{from}} au {{to}}",
+    "trialOnly": "C'est votre cours d'essai ({{price}}, une seule fois). Ensuite, vous continuez avec un forfait mensuel."
   },
   "lp": {
     "eyebrow": "Perpignan · Pyrénées-Orientales",
@@ -402,8 +404,8 @@
     "stars": "{{n}} étoiles sur 5"
   },
   "packs": {
-    "heading": "Forfaits mensuels",
-    "intro": "Après le cours d’essai, continuez avec un forfait. Vous le réservez ici et il démarre dès réception du paiement.",
+    "heading": "Forfaits : 1 mois ou 3 mois",
+    "intro": "Après le cours d'essai, continuez avec un forfait pour le cours de votre choix. Il démarre dès réception du paiement.",
     "presencial": "cours en salle",
     "online": "cours en ligne",
     "title": "Forfait {{mode}} · {{months}}",
@@ -420,6 +422,14 @@
     "successTitle": "Votre forfait est réservé !",
     "note": "Paiement par PayPal ou par virement (via WhatsApp). Le forfait est nominatif.",
     "theory": "Inclut du matériel théorique",
-    "danceOnly": "Cours de danse uniquement"
+    "danceOnly": "Cours de danse uniquement",
+    "whichClass": "Quel cours ?",
+    "classLabel": "Cours",
+    "question": "Que souhaitez-vous réserver ?",
+    "trialName": "Cours d'essai",
+    "trialNote": "Une seule fois · vous choisissez le jour et l’heure",
+    "planName": "Forfait {{months}}",
+    "where": "Où allez-vous suivre les cours ?",
+    "otherOptions": "Voir les autres options (forfaits)"
   }
 }

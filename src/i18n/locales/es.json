@@ -163,7 +163,7 @@
     "pay": "Pagar con PayPal",
     "free": "Gratis",
     "online": "Online",
-    "freeTrial": "1.ª clase gratis",
+    "freeTrial": "Clase de prueba",
     "min": "min",
     "hour": "h",
     "payNote": "Pago seguro por PayPal, a nombre de Zulgey Castro. El link te llega después de reservar.",
@@ -172,7 +172,8 @@
       "text": "Una primera llamada personalizada de 30 minutos, en vivo y sin costo, para responder tus dudas y elegir el acompañamiento que mejor te va.",
       "cta": "Reservar mi llamada gratis"
     },
-    "trialPaid": "Clase de prueba: {{price}}"
+    "trialPaid": "Clase de prueba: {{price}}",
+    "plansTag": "Planes de 1 y 3 meses"
   },
   "services": {
     "metaTitle": "Terapias holísticas, coaching y clases online | Le Papillon Danse 66",
@@ -181,7 +182,7 @@
     "motto": "Renacer • Brillar • Volar",
     "intro": "Sesiones para reconectar con tu intuición, soltar lo que te pesa y avanzar con confianza, online o en Perpignan.",
     "danceTitle": "Danza y movimiento",
-    "danceIntro": "Clases online para bailar desde casa, a tu ritmo. Clase de prueba: 15 €.",
+    "danceIntro": "Clases en la sala en Perpignan u online desde tu casa. Empezá con una clase de prueba (15 €) y seguí con un plan de 1 o 3 meses.",
     "careTitle": "Terapias y acompañamiento",
     "careIntro": "Sesiones individuales guiadas por Sully, entre intuición, energía y transformación personal.",
     "howTitle": "Cómo reservar",
@@ -299,7 +300,7 @@
       "service_not_found": "Esta sesión ya no está disponible.",
       "generic": "Ocurrió un error. Probá de nuevo o escribinos por WhatsApp.",
       "too_late": "Faltan menos de 24 h para tu encuentro: para cancelar o cambiar la fecha, escribinos por WhatsApp.",
-      "trial_used": "Ya hiciste tu clase de prueba. Elegí \"Clase normal\" para reservar."
+      "trial_used": "Ya hiciste tu clase de prueba. Para seguir, elegí un plan de 1 o 3 meses en la página Reservar."
     },
     "events": {
       "title": "Próximos eventos",
@@ -328,7 +329,7 @@
     "policy": "Podés cancelar hasta 24 h antes. Los pagos no se reembolsan, pero podés cambiar la fecha escribiéndonos.",
     "franceTime": "hora de Francia",
     "tzLocal": "Horarios en tu hora ({{zone}}). Al elegir uno, también ves la hora de Francia.",
-    "trialFree": "Es tu clase de prueba: es gratis, no tenés que pagar nada.",
+    "trialFree": "Es tu clase de prueba.",
     "kind": {
       "question": "¿Qué clase querés reservar?",
       "trial": "Clase de prueba gratis (solo la primera vez)",
@@ -349,7 +350,8 @@
       "or": "o"
     },
     "closed": "No hay clases en vacaciones: {{dates}}",
-    "closedRange": "del {{from}} al {{to}}"
+    "closedRange": "del {{from}} al {{to}}",
+    "trialOnly": "Esta es tu clase de prueba ({{price}}, una sola vez). Después seguís con un plan mensual."
   },
   "lp": {
     "eyebrow": "Perpignan · Pirineos Orientales",
@@ -402,8 +404,8 @@
     "stars": "{{n}} de 5 estrellas"
   },
   "packs": {
-    "heading": "Paquetes mensuales",
-    "intro": "Después de la clase de prueba, seguí con un paquete. Lo reservás acá y empieza a correr cuando se recibe el pago.",
+    "heading": "Planes de 1 mes o 3 meses",
+    "intro": "Después de la clase de prueba, seguí con un plan para la clase que elijas. Empieza a correr cuando se recibe el pago.",
     "presencial": "clases en la sala",
     "online": "clases online",
     "title": "Paquete {{mode}} · {{months}}",
@@ -416,10 +418,18 @@
     "perWeek1": "1 clase por semana",
     "perWeek": "{{n}} clases por semana",
     "choose": "Elegir",
-    "submit": "Reservar el paquete ({{amount}})",
-    "successTitle": "¡Tu paquete está reservado!",
-    "note": "Pago por PayPal o por transferencia (por WhatsApp). El paquete es personal.",
+    "submit": "Reservar el plan ({{amount}})",
+    "successTitle": "¡Tu plan está reservado!",
+    "note": "Pago por PayPal o por transferencia (por WhatsApp). El plan es personal.",
     "theory": "Incluye material teórico",
-    "danceOnly": "Solo clases de danza"
+    "danceOnly": "Solo clases de danza",
+    "whichClass": "¿Qué clase?",
+    "classLabel": "Clase",
+    "question": "¿Qué querés reservar?",
+    "trialName": "Clase de prueba",
+    "trialNote": "Una sola vez · elegís día y hora",
+    "planName": "Plan {{months}}",
+    "where": "¿Dónde vas a tomar las clases?",
+    "otherOptions": "Ver las otras opciones (planes)"
   }
 }

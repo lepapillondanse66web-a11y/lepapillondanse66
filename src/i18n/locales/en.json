@@ -163,7 +163,7 @@
     "pay": "Pay with PayPal",
     "free": "Free",
     "online": "Online",
-    "freeTrial": "1st class free",
+    "freeTrial": "Trial class",
     "min": "min",
     "hour": "h",
     "payNote": "Secure payment via PayPal, to Zulgey Castro. The link is sent to you after booking.",
@@ -172,7 +172,8 @@
       "text": "A first personalised 30-minute call, live and free of charge, to answer your questions and choose the guidance that suits you.",
       "cta": "Book my free call"
     },
-    "trialPaid": "Trial class: {{price}}"
+    "trialPaid": "Trial class: {{price}}",
+    "plansTag": "1- and 3-month plans"
   },
   "services": {
     "metaTitle": "Holistic therapies, coaching and online classes | Le Papillon Danse 66",
@@ -181,7 +182,7 @@
     "motto": "Be reborn • Shine • Take flight",
     "intro": "Sessions to reconnect with your intuition, let go of what weighs on you and move forward with confidence, online or in Perpignan.",
     "danceTitle": "Dance & movement",
-    "danceIntro": "Online classes to dance at home, at your own pace. Trial class: €15.",
+    "danceIntro": "Studio classes in Perpignan or online from home. Start with a trial class (€15), then continue with a 1- or 3-month plan.",
     "careTitle": "Therapies & guidance",
     "careIntro": "One-to-one sessions guided by Sully, between intuition, energy and personal transformation.",
     "howTitle": "How to book",
@@ -299,7 +300,7 @@
       "service_not_found": "This session is no longer available.",
       "generic": "Something went wrong. Please try again or message us on WhatsApp.",
       "too_late": "Your appointment is less than 24 hours away: to cancel or change the date, please message us on WhatsApp.",
-      "trial_used": "You've already had your trial class. Choose \"Regular class\" to book."
+      "trial_used": "You have already taken your trial class. To continue, choose a 1- or 3-month plan on the Book page."
     },
     "events": {
       "title": "Upcoming events",
@@ -328,7 +329,7 @@
     "policy": "You can cancel up to 24 hours before. Payments are non-refundable, but you can change the date by messaging us.",
     "franceTime": "French time",
     "tzLocal": "Times shown in your time zone ({{zone}}). When you pick one, you'll also see the French time.",
-    "trialFree": "This is your trial class: it's free, there's nothing to pay.",
+    "trialFree": "This is your trial class.",
     "kind": {
       "question": "Which class would you like to book?",
       "trial": "Free trial class (first time only)",
@@ -349,7 +350,8 @@
       "or": "or"
     },
     "closed": "No classes during the holidays: {{dates}}",
-    "closedRange": "{{from}} to {{to}}"
+    "closedRange": "{{from}} to {{to}}",
+    "trialOnly": "This is your trial class ({{price}}, once only). Afterwards, continue with a monthly plan."
   },
   "lp": {
     "eyebrow": "Perpignan · Pyrénées-Orientales",
@@ -402,8 +404,8 @@
     "stars": "{{n}} out of 5 stars"
   },
   "packs": {
-    "heading": "Monthly packages",
-    "intro": "After your trial class, continue with a package. Book it here; it starts once the payment is received.",
+    "heading": "Plans: 1 month or 3 months",
+    "intro": "After your trial class, continue with a plan for the class of your choice. It starts once the payment is received.",
     "presencial": "studio classes",
     "online": "online classes",
     "title": "Package {{mode}} · {{months}}",
@@ -416,10 +418,18 @@
     "perWeek1": "1 class per week",
     "perWeek": "{{n}} classes per week",
     "choose": "Choose",
-    "submit": "Book the package ({{amount}})",
-    "successTitle": "Your package is booked!",
-    "note": "Payment by PayPal or bank transfer (via WhatsApp). Packages are personal.",
+    "submit": "Book the plan ({{amount}})",
+    "successTitle": "Your plan is booked!",
+    "note": "Payment by PayPal or bank transfer (via WhatsApp). Plans are personal.",
     "theory": "Includes theory material",
-    "danceOnly": "Dance classes only"
+    "danceOnly": "Dance classes only",
+    "whichClass": "Which class?",
+    "classLabel": "Class",
+    "question": "What would you like to book?",
+    "trialName": "Trial class",
+    "trialNote": "Once only · you choose the day and time",
+    "planName": "{{months}} plan",
+    "where": "Where will you take the classes?",
+    "otherOptions": "See the other options (plans)"
   }
 }

@@ -10,7 +10,7 @@ import { formatDay, formatTime, localLabel, tzName, visitorTz } from './api'
 // onSubmit(values) devuelve una promesa; si falla con { code } se muestra
 // el mensaje traducido.
 // trial: { price } en las clases con prueba gratis → se elige prueba o normal
-export function BookingForm({ onSubmit, submitLabel, trial = null }) {
+export function BookingForm({ onSubmit, submitLabel, trial = null, trialOnly = null, choices = null }) {
   const { t } = useTranslation()
   const [sending, setSending] = useState(false)
   const [error, setError] = useState(null)
@@ -19,6 +19,7 @@ export function BookingForm({ onSubmit, submitLabel, trial = null }) {
     e.preventDefault()
     const values = Object.fromEntries(new FormData(e.currentTarget))
     if (trial) values.trial = values.kind === 'trial'
+    if (trialOnly) values.trial = true
     delete values.kind
     setSending(true)
     setError(null)
@@ -46,6 +47,16 @@ export function BookingForm({ onSubmit, submitLabel, trial = null }) {
         <span>{t('booking.phone')}</span>
         <input name="phone" type="tel" maxLength={40} autoComplete="tel" dir="ltr" />
       </label>
+      {choices && (
+        <label className="bk-field">
+          <span>{choices.label}</span>
+          <select name="choice" required defaultValue="">
+            <option value="" disabled>—</option>
+            {choices.options.map((o) => <option key={o}>{o}</option>)}
+          </select>
+        </label>
+      )}
+      {trialOnly && <p className="bk-trial-only">{trialOnly}</p>}
       {trial && (
         <fieldset className="bk-field bk-mode">
           <legend>{t('booking.kind.question')}</legend>
