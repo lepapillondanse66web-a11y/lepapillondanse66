@@ -59,6 +59,20 @@ export const visitorTz = () => {
 
 export const sameOffset = (iso, tzA, tzB) => formatTime(iso, 'en', tzA) === formatTime(iso, 'en', tzB)
 
+// Hora de quien reserva si no está en hora de Francia; con el día si cambia
+// (ej.: 18:00 en Francia = 11:00 en México, mismo día; 3:00 del día siguiente en Japón).
+// Devuelve null si está en la misma hora que Francia.
+export const localLabel = (iso, lang, tz = visitorTz(), withDay = false) => {
+  if (sameOffset(iso, TIMEZONE, tz)) return null
+  const time = formatTime(iso, lang, tz)
+  const otherDay = dayKey(iso, tz) !== dayKey(iso)
+  if (!withDay && !otherDay) return time
+  return `${formatDay(iso, lang, tz, { weekday: 'short', day: 'numeric', month: 'short' })} · ${time}`
+}
+
+// Nombre legible de la zona ("America/Mexico_City" → "Mexico City")
+export const tzName = (tz = visitorTz()) => tz.split('/').pop().replace(/_/g, ' ')
+
 // ---------------------------------------------------------------------------
 // Sitio público
 // ---------------------------------------------------------------------------

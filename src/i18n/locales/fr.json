@@ -274,7 +274,7 @@
     "noSlotsMonth": "Aucun créneau disponible ce mois-ci.",
     "noSlots": "Aucun créneau disponible pour le moment. Écrivez-nous sur WhatsApp et nous trouverons un moment ensemble.",
     "tzNote": "Horaires en heure de France.",
-    "localTime": "Chez vous : {{time}}",
+    "localTime": "Votre heure : {{time}}",
     "details": "Vos coordonnées",
     "name": "Prénom et nom",
     "email": "E-mail",
@@ -323,7 +323,9 @@
     },
     "packageNote_one": "Une séance.",
     "packageNote_other": "Forfait de {{count}} séances, payé en une fois. Vous réservez ici la première ; les suivantes sont fixées avec Sully.",
-    "policy": "Annulation possible jusqu'à 24 h avant. Les paiements ne sont pas remboursés, mais vous pouvez changer la date en nous écrivant."
+    "policy": "Annulation possible jusqu'à 24 h avant. Les paiements ne sont pas remboursés, mais vous pouvez changer la date en nous écrivant.",
+    "tzBoth": "Sous chaque horaire, vous voyez votre heure ({{zone}}).",
+    "franceTime": "heure de France"
   },
   "lp": {
     "eyebrow": "Perpignan · Pyrénées-Orientales",

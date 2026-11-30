@@ -1823,3 +1823,9 @@ p { margin: 0 0 1em; }
 .review__stars { color: #b8862f; letter-spacing: .15em; margin: 0; }
 .review__text { margin: 0; font-size: 1.12rem; line-height: 1.5; font-style: italic; }
 .review__name { margin: 0; font-weight: 700; color: var(--purple); }
+
+/* Reservas desde otro país: la hora local de la persona debajo de la de Francia */
+.bk-time { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.15; }
+.bk-time__local { font-size: .72em; opacity: .8; font-weight: 600; margin-top: .15em; }
+.bk-local { display: block; font-weight: 700; color: #0b5753; margin-top: .2rem; }
+.bk-success__when { font-size: 1.1rem; }

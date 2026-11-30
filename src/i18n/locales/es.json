@@ -274,7 +274,7 @@
     "noSlotsMonth": "No hay horarios disponibles este mes.",
     "noSlots": "Por ahora no hay horarios disponibles. Escribinos por WhatsApp y buscamos un momento juntas.",
     "tzNote": "Horarios en hora de Francia.",
-    "localTime": "En tu zona: {{time}}",
+    "localTime": "Tu hora: {{time}}",
     "details": "Tus datos",
     "name": "Nombre y apellido",
     "email": "Email",
@@ -323,7 +323,9 @@
     },
     "packageNote_one": "Una sesión.",
     "packageNote_other": "Paquete de {{count}} sesiones, se paga el total. Acá reservás la primera; las siguientes se acuerdan con Sully.",
-    "policy": "Podés cancelar hasta 24 h antes. Los pagos no se reembolsan, pero podés cambiar la fecha escribiéndonos."
+    "policy": "Podés cancelar hasta 24 h antes. Los pagos no se reembolsan, pero podés cambiar la fecha escribiéndonos.",
+    "tzBoth": "Debajo de cada horario ves tu hora ({{zone}}).",
+    "franceTime": "hora de Francia"
   },
   "lp": {
     "eyebrow": "Perpignan · Pirineos Orientales",
