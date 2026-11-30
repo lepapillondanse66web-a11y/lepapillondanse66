@@ -297,7 +297,8 @@
       "invalid_input": "Vérifiez votre nom et votre e-mail.",
       "service_not_found": "Cette séance n'est plus disponible.",
       "generic": "Une erreur est survenue. Réessayez ou écrivez-nous sur WhatsApp.",
-      "too_late": "Il reste moins de 24 h avant votre rendez-vous : pour l'annuler ou changer la date, écrivez-nous sur WhatsApp."
+      "too_late": "Il reste moins de 24 h avant votre rendez-vous : pour l'annuler ou changer la date, écrivez-nous sur WhatsApp.",
+      "trial_used": "Tu as déjà profité de ton cours d'essai offert. Choisis « Cours normal » pour réserver."
     },
     "events": {
       "title": "Prochains événements",
@@ -326,8 +327,12 @@
     "policy": "Annulation possible jusqu'à 24 h avant. Les paiements ne sont pas remboursés, mais vous pouvez changer la date en nous écrivant.",
     "franceTime": "heure de France",
     "tzLocal": "Horaires dans votre heure ({{zone}}). En choisissant, vous verrez aussi l'heure de France.",
-    "trialNote": "Ton premier cours est offert : si tu n'as jamais réservé, tu n'as rien à payer.",
-    "trialFree": "C'est ton premier cours, il est offert ! Tu n'as rien à payer."
+    "trialFree": "C'est ton cours d'essai : il est offert, tu n'as rien à payer.",
+    "kind": {
+      "question": "Quel cours veux-tu réserver ?",
+      "trial": "Cours d'essai offert (seulement la première fois)",
+      "normal": "Cours normal ({{price}})"
+    }
   },
   "lp": {
     "eyebrow": "Perpignan · Pyrénées-Orientales",

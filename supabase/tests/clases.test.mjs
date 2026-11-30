@@ -10,7 +10,7 @@ await db.exec(`
   create function auth.uid() returns uuid language sql stable as
     $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
   set timezone = 'UTC';`)
-for (const f of ['20261030000000_reservas', '20261031000000_reglas_zulgey', '20261118000000_clases_danza', '20261130000000_zona_horaria_alumna', '20261130010000_primera_clase_gratis'])
+for (const f of ['20261030000000_reservas', '20261031000000_reglas_zulgey', '20261118000000_clases_danza', '20261130000000_zona_horaria_alumna', '20261130010000_primera_clase_gratis', '20261130020000_clase_de_prueba'])
   await db.exec(readFileSync(new URL(`../migrations/${f}.sql`, import.meta.url), 'utf8'))
 
 const q = async (sql, p) => (await db.query(sql, p)).rows
@@ -32,13 +32,18 @@ const slot = `${mon} 18:00 Europe/Paris`
 const [a] = await q(`select * from create_booking('orientalIntuitive', $1::timestamptz, 'Ana', 'a@m.com', '', 'es', '')`, [slot])
 const [b] = await q(`select * from create_booking('intuitiveDance', $1::timestamptz, 'Bea', 'b@m.com', '', 'fr', '')`, [slot])
 ok(a.is_class && b.is_class, 'dos alumnas reservan la misma clase')
-ok(Number(a.price) === 0 && a.status === 'confirmed', `primera clase de Ana gratis y confirmada → ${a.price} ${a.status}`)
-const [a2] = await q(`select * from create_booking('intuitiveDance', $1::timestamptz, 'Ana', 'A@M.com', '', 'es', '')`, [`${wed} 11:00 Europe/Paris`])
-ok(Number(a2.price) === 45 && a2.status === 'pending_payment', `segunda clase de Ana (mismo email, otra mayúscula) se cobra → ${a2.price} ${a2.status}`)
-await q(`delete from bookings where id=$1`, [a2.id])
+ok(Number(a.price) === 35 && a.status === 'pending_payment' && !a.is_trial, `clase normal se cobra → ${a.price} ${a.status}`)
+const [tr] = await q(`select * from create_booking('intuitiveDance', $1::timestamptz, 'Caro', 'c@m.com', '+33 6 11 22 33 44', 'es', '', true)`, [`${wed} 11:00 Europe/Paris`])
+ok(Number(tr.price) === 0 && tr.status === 'confirmed' && tr.is_trial, `clase de prueba gratis y marcada → ${tr.price} ${tr.status} ${tr.is_trial}`)
+await err(`select * from create_booking('orientalIntuitive', $1::timestamptz, 'Caro', 'C@M.COM', '', 'es', '', true)`, [`${wed} 11:00 Europe/Paris`], 'trial_used', 'segunda prueba con el mismo email rechazada')
+await err(`select * from create_booking('orientalIntuitive', $1::timestamptz, 'Carolina', 'otro@m.com', '06 11 22 33 44', 'es', '', true)`, [`${wed} 11:00 Europe/Paris`], 'trial_used', 'segunda prueba con otro email pero el mismo teléfono rechazada')
+const [n2] = await q(`select * from create_booking('orientalIntuitive', $1::timestamptz, 'Caro', 'c@m.com', '', 'es', '', false)`, [`${wed} 11:00 Europe/Paris`])
+ok(Number(n2.price) === 35, `después de la prueba puede reservar clase normal → ${n2.price}`)
+await q(`delete from bookings where id in ($1, $2)`, [tr.id, n2.id])
 const [{ starts_at: tslot }] = await q(`select starts_at from available_slots('tarot', $1, $2) limit 1`, [mon, sun])
 const [tz] = await q(`select * from create_booking('tarot', $1, 'Tere', 't@m.com', '', 'es', '')`, [tslot])
-ok(Number(tz.price) === 40, `servicio sin clase de prueba (tarot) se cobra igual → ${tz.price}`)
+ok(Number(tz.price) === 40, `tarot se cobra → ${tz.price}`)
+await err(`select * from create_booking('tarot', $1, 'Tere', 't2@m.com', '', 'es', '', true)`, [tslot], 'invalid_input', 'tarot no tiene clase de prueba')
 ok(new Date(a.ends_at).toLocaleTimeString('fr-FR', { timeZone: 'Europe/Paris' }).startsWith('19:15'), 'la reserva termina a las 19:15')
 await err(`select * from create_booking('orientalIntuitive', $1::timestamptz, 'X', 'x@m.com', '', 'fr', '')`, [`${sat} 18:00 Europe/Paris`], 'slot_unavailable', 'sábado 18:00 rechazado')
 

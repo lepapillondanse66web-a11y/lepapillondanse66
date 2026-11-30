@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Helmet } from 'react-helmet-async'
-import { ServiceMeta } from '../components/ServiceCard'
+import { ServiceMeta, usePrice } from '../components/ServiceCard'
 import { findService } from '../config/booking'
 import Calendar from './Calendar'
 import { BookingForm, BookingSuccess } from './BookingForm'
@@ -42,6 +42,7 @@ export default function BookService() {
     ? { price: Number(service.price), minutes: service.minutes, online: service.online, freeTrial: service.free_trial, sessions: service.sessions }
     : findService(key)
 
+  const price = usePrice()
   const tz = visitorTz()
   const showLocal = slot && !sameOffset(slot, 'Europe/Paris', tz)
 
@@ -84,7 +85,6 @@ export default function BookService() {
         <p className="info bk-text">{t('booking.packageNote', { count: meta.sessions })}</p>
       )}
       {text && !done && <p className="info bk-text">{text}</p>}
-      {meta?.freeTrial && !done && <p className="info bk-text bk-trial">{t('booking.trialNote')}</p>}
 
       <div className="bk-card">
         {done ? (
@@ -115,7 +115,8 @@ export default function BookService() {
               <button type="button" className="bk-link" onClick={() => setSlot(null)}>{t('booking.change')}</button>
             </div>
             <h2 className="bk-step">{t('booking.details')}</h2>
-            <BookingForm onSubmit={submit} submitLabel={t('booking.submit')} />
+            <BookingForm onSubmit={submit} submitLabel={t('booking.submit')}
+              trial={meta?.freeTrial && meta.price > 0 ? { price: price(meta.price) } : null} />
           </>
         ) : (
           <div className="bk-pick">

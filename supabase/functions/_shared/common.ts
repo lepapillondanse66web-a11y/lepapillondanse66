@@ -104,6 +104,7 @@ export const clean = (s: unknown, max: number) =>
 
 // Errores de la base que se muestran a la clienta con un mensaje propio
 export const KNOWN_ERRORS = [
+  'trial_used', 'invalid_input',
   'service_not_found', 'slot_unavailable', 'event_not_found', 'event_past',
   'event_full', 'already_registered', 'booking_not_found', 'already_cancelled',
   'booking_past', 'too_late',

@@ -1832,3 +1832,13 @@ p { margin: 0 0 1em; }
 .bk-france { display: block; font-size: .9em; opacity: .8; margin-top: .2rem; }
 .bk-trial { font-weight: 700; color: #0b5753; }
 .bk-success__trial { font-size: 1.15rem; font-weight: 700; color: #0b5753; }
+
+/* Opciones (clase de prueba o normal; presencial u online) */
+.bk-mode { border: 0; padding: 0; margin: 0; display: grid; gap: .5rem; min-width: 0; }
+.bk-mode legend { padding: 0; margin-bottom: .4rem; }
+.bk-mode label { display: flex; gap: .6rem; align-items: center; cursor: pointer; font-size: 1rem;
+  padding: .6rem .8rem; border: 1px solid rgb(118 43 135 / .25); border-radius: 12px; background: rgb(255 255 255 / .6); }
+.bk-mode label:has(input:checked) { border-color: #762b87; background: rgb(118 43 135 / .08); }
+.bk-field.bk-mode input { width: 1.15rem; height: 1.15rem; padding: 0; margin: 0; flex: none; border: 0; accent-color: #762b87; box-shadow: none; }
+.bk-field.bk-mode input:focus { outline: none; }
+.bk-field.bk-mode label:has(input:focus-visible) { outline: 2px solid rgb(118 43 135 / 0.45); outline-offset: 1px; }

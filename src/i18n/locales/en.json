@@ -297,7 +297,8 @@
       "invalid_input": "Please check your name and email.",
       "service_not_found": "This session is no longer available.",
       "generic": "Something went wrong. Please try again or message us on WhatsApp.",
-      "too_late": "Your appointment is less than 24 hours away: to cancel or change the date, please message us on WhatsApp."
+      "too_late": "Your appointment is less than 24 hours away: to cancel or change the date, please message us on WhatsApp.",
+      "trial_used": "You've already used your free trial class. Choose \"Regular class\" to book."
     },
     "events": {
       "title": "Upcoming events",
@@ -326,8 +327,12 @@
     "policy": "You can cancel up to 24 hours before. Payments are non-refundable, but you can change the date by messaging us.",
     "franceTime": "French time",
     "tzLocal": "Times shown in your time zone ({{zone}}). When you pick one, you'll also see the French time.",
-    "trialNote": "Your first class is free: if you've never booked before, there's nothing to pay.",
-    "trialFree": "It's your first class, so it's free! There's nothing to pay."
+    "trialFree": "This is your trial class: it's free, there's nothing to pay.",
+    "kind": {
+      "question": "Which class would you like to book?",
+      "trial": "Free trial class (first time only)",
+      "normal": "Regular class ({{price}})"
+    }
   },
   "lp": {
     "eyebrow": "Perpignan · Pyrénées-Orientales",

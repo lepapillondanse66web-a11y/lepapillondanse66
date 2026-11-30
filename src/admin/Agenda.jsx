@@ -22,6 +22,8 @@ export default function Agenda() {
   const [error, setError] = useState(null)
   const [adding, setAdding] = useState(false)
   const [pendingTotal, setPendingTotal] = useState(null)
+  // Clases de prueba hechas (para avisar si alguien repite con otro email)
+  const [trials, setTrials] = useState([])
 
   const load = useCallback(async () => {
     setError(null)
@@ -30,6 +32,10 @@ export default function Agenda() {
     else setRows(data)
     const { data: p } = await supabase.from('bookings').select('price').eq('status', 'pending_payment')
     setPendingTotal(p ? { count: p.length, sum: p.reduce((a, r) => a + Number(r.price), 0) } : null)
+    const { data: tr } = await supabase.from('bookings')
+      .select('id, client_name, client_email, client_phone, starts_at')
+      .eq('is_trial', true).neq('status', 'cancelled')
+    setTrials(tr ?? [])
   }, [filter])
 
   useEffect(() => {
@@ -83,7 +89,7 @@ export default function Agenda() {
           <div key={g.k} className="adm-day">
             <h2 className="adm-day__title">{fDay(g.iso)}</h2>
             <ul className="adm-list">
-              {g.items.map((b) => <BookingRow key={b.id} b={b} onChange={update} />)}
+              {g.items.map((b) => <BookingRow trials={trials} key={b.id} b={b} onChange={update} />)}
             </ul>
           </div>
         ))

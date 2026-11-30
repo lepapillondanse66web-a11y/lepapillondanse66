@@ -155,3 +155,5 @@
 .adm-service__name { flex: 1 1 220px; display: grid; }
 .adm-service__name small { opacity: 0.6; }
 .adm-service .adm-field { width: 8rem; }
+.adm-trial { color: #0b5753; font-weight: 700; }
+.adm-trial--warn { color: #b3261e; }

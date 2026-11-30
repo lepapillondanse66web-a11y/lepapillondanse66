@@ -1,7 +1,7 @@
 // POST /functions/v1/book
 // Reserva de un servicio o inscripción a un evento desde el sitio.
 // Body: { serviceKey, startsAt } o { eventId }, más
-//       { name, email, phone?, notes?, lang, tz?, website (trampa anti-spam, vacío) }
+//       { name, email, phone?, notes?, lang, tz?, trial?, website (trampa anti-spam, vacío) }
 import { admin, clean, cors, errorCode, isEmail, json, LANGS, loadFull, paypalLink } from '../_shared/common.ts'
 import { sendAll } from '../_shared/email.ts'
 import { adminEmail, confirmationEmail } from '../_shared/templates.ts'
@@ -46,6 +46,7 @@ Deno.serve(async (req) => {
       ? db.rpc('create_booking', {
           p_service_key: body.serviceKey, p_starts_at: body.startsAt, p_name: name,
           p_email: email, p_phone: phone, p_lang: lang, p_notes: notes,
+          p_trial: body.trial === true,
         })
       : null
   if (!rpc) return json({ error: 'invalid_input' }, 400)

@@ -297,7 +297,8 @@
       "invalid_input": "Revisá tu nombre y tu email.",
       "service_not_found": "Esta sesión ya no está disponible.",
       "generic": "Ocurrió un error. Probá de nuevo o escribinos por WhatsApp.",
-      "too_late": "Faltan menos de 24 h para tu encuentro: para cancelar o cambiar la fecha, escribinos por WhatsApp."
+      "too_late": "Faltan menos de 24 h para tu encuentro: para cancelar o cambiar la fecha, escribinos por WhatsApp.",
+      "trial_used": "Ya usaste tu clase de prueba gratis. Elegí \"Clase normal\" para reservar."
     },
     "events": {
       "title": "Próximos eventos",
@@ -326,8 +327,12 @@
     "policy": "Podés cancelar hasta 24 h antes. Los pagos no se reembolsan, pero podés cambiar la fecha escribiéndonos.",
     "franceTime": "hora de Francia",
     "tzLocal": "Horarios en tu hora ({{zone}}). Al elegir uno, también ves la hora de Francia.",
-    "trialNote": "Tu primera clase es gratis: si nunca reservaste antes, no tenés que pagar nada.",
-    "trialFree": "¡Es tu primera clase, así que es gratis! No tenés que pagar nada."
+    "trialFree": "Es tu clase de prueba: es gratis, no tenés que pagar nada.",
+    "kind": {
+      "question": "¿Qué clase querés reservar?",
+      "trial": "Clase de prueba gratis (solo la primera vez)",
+      "normal": "Clase normal ({{price}})"
+    }
   },
   "lp": {
     "eyebrow": "Perpignan · Pirineos Orientales",

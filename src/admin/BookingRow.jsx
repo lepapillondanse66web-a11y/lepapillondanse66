@@ -4,15 +4,27 @@ import { STATUS, errText, fShort, fTime, money, nameOf, waLink } from './util'
 
 const LANG = { fr: 'Francés', es: 'Español', en: 'Inglés', ar: 'Árabe' }
 
+const digits = (p) => (p ?? '').replace(/\D/g, '').slice(-9)
+const norm = (s) => (s ?? '').trim().toLowerCase()
+
+// Otras clases de prueba de la misma persona (mismo email, teléfono o nombre)
+function otherTrials(b, trials = []) {
+  return trials.filter((x) => x.id !== b.id && (
+    norm(x.client_email) === norm(b.client_email) ||
+    (digits(b.client_phone).length >= 8 && digits(x.client_phone) === digits(b.client_phone)) ||
+    norm(x.client_name) === norm(b.client_name)))
+}
+
 // Una reserva con sus acciones: pagada, cancelar, reenviar email…
 // onChange(bookingActualizada) para refrescar la lista.
-export default function BookingRow({ b, onChange, showDate = false }) {
+export default function BookingRow({ b, onChange, showDate = false, trials = [] }) {
   const [open, setOpen] = useState(false)
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState(null)
   const st = STATUS[b.status]
   const title = b.service ? nameOf(b.service.name) : nameOf(b.event?.title)
   const wa = waLink(b.client_phone)
+  const others = otherTrials(b, trials)
 
   async function setStatus(status, { ask, kind } = {}) {
     if (status === 'cancelled' && !confirm(`¿Cancelar la reserva de ${b.client_name}?`)) return
@@ -55,7 +67,11 @@ export default function BookingRow({ b, onChange, showDate = false }) {
         <span className="adm-bk__time">{showDate ? fShort(b.starts_at) : `${fTime(b.starts_at)}–${fTime(b.ends_at)}`}</span>
         <span className="adm-bk__who">
           <strong>{b.client_name}</strong>
-          <small>{b.event ? '★ ' : ''}{title}</small>
+          <small>
+            {b.event ? '★ ' : ''}{title}
+            {b.is_trial && <span className="adm-trial"> · Clase de prueba</span>}
+            {b.is_trial && others.length > 0 && <span className="adm-trial adm-trial--warn"> · ⚠ ya hizo una prueba</span>}
+          </small>
         </span>
         <span className="adm-bk__price">{money(b.price)}</span>
         <span className={`adm-badge adm-badge--${st.tone}`}>{st.label}</span>
@@ -68,6 +84,17 @@ export default function BookingRow({ b, onChange, showDate = false }) {
             <dt>Teléfono</dt>
             <dd>{b.client_phone ? <>{b.client_phone}{wa && <> · <a href={wa} target="_blank" rel="noopener">WhatsApp</a></>}</> : '—'}</dd>
             <dt>Idioma</dt><dd>{LANG[b.lang] ?? b.lang}</dd>
+            {(b.is_trial || others.length > 0) && (
+              <>
+                <dt>Clase de prueba</dt>
+                <dd>
+                  {b.is_trial ? 'Esta reserva es su clase de prueba gratis.' : ''}
+                  {others.length > 0 && (
+                    <>{b.is_trial ? ' ⚠ ' : ''}Ya hizo {others.length === 1 ? 'una clase de prueba' : `${others.length} clases de prueba`}: {others.map((x) => `${fShort(x.starts_at)} (${x.client_name}, ${x.client_email})`).join('; ')}</>
+                  )}
+                </dd>
+              </>
+            )}
             {b.notes && <><dt>Mensaje</dt><dd className="adm-pre">{b.notes}</dd></>}
             <dt>Reservó</dt><dd>{fShort(b.created_at)}{b.source === 'admin' ? ' (cargada a mano)' : ''}</dd>
             {b.paid_at && <><dt>Pagó</dt><dd>{fShort(b.paid_at)}</dd></>}
