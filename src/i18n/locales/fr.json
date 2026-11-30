@@ -400,5 +400,26 @@
     "title": "Ce qu'en disent les élèves",
     "leave": "Laisser un avis",
     "stars": "{{n}} étoiles sur 5"
+  },
+  "packs": {
+    "heading": "Forfaits mensuels",
+    "intro": "Après le cours d’essai, continuez avec un forfait. Vous le réservez ici et il démarre dès réception du paiement.",
+    "presencial": "cours en salle",
+    "online": "cours en ligne",
+    "title": "Forfait {{mode}} · {{months}}",
+    "presencialTitle": "En salle, à Perpignan",
+    "presencialText": "Lundi 18:00 et/ou mercredi 11:00 à la Salle Sweet Om. De septembre à fin juin ; les vacances scolaires ne sont pas décomptées de votre forfait.",
+    "onlineTitle": "En ligne, depuis chez vous",
+    "onlineText": "Cours individuels, ouverts toute l’année et partout dans le monde. Après le paiement, Zulgey vous contacte pour fixer les jours et horaires (mercredi ou samedi après-midi).",
+    "month1": "1 mois",
+    "months": "{{n}} mois",
+    "perWeek1": "1 cours par semaine",
+    "perWeek": "{{n}} cours par semaine",
+    "choose": "Choisir",
+    "submit": "Réserver le forfait ({{amount}})",
+    "successTitle": "Votre forfait est réservé !",
+    "note": "Paiement par PayPal ou par virement (via WhatsApp). Le forfait est nominatif.",
+    "theory": "Inclut du matériel théorique",
+    "danceOnly": "Cours de danse uniquement"
   }
 }

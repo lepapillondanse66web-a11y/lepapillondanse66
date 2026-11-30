@@ -400,5 +400,26 @@
     "title": "Lo que dicen las alumnas",
     "leave": "Deja tu opinión",
     "stars": "{{n}} de 5 estrellas"
+  },
+  "packs": {
+    "heading": "Paquetes mensuales",
+    "intro": "Después de la clase de prueba, seguí con un paquete. Lo reservás acá y empieza a correr cuando se recibe el pago.",
+    "presencial": "clases en la sala",
+    "online": "clases online",
+    "title": "Paquete {{mode}} · {{months}}",
+    "presencialTitle": "En la sala, en Perpignan",
+    "presencialText": "Lunes 18:00 y/o miércoles 11:00 en la Salle Sweet Om. De septiembre a fin de junio; las vacaciones escolares no se descuentan del paquete.",
+    "onlineTitle": "Online, desde tu casa",
+    "onlineText": "Clases individuales, abiertas todo el año y desde cualquier país. Después del pago, Zulgey te escribe para arreglar los días y horarios (miércoles o sábado a la tarde).",
+    "month1": "1 mes",
+    "months": "{{n}} meses",
+    "perWeek1": "1 clase por semana",
+    "perWeek": "{{n}} clases por semana",
+    "choose": "Elegir",
+    "submit": "Reservar el paquete ({{amount}})",
+    "successTitle": "¡Tu paquete está reservado!",
+    "note": "Pago por PayPal o por transferencia (por WhatsApp). El paquete es personal.",
+    "theory": "Incluye material teórico",
+    "danceOnly": "Solo clases de danza"
   }
 }

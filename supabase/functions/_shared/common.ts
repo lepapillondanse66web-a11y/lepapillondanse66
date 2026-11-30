@@ -63,6 +63,29 @@ export type Full = {
   sessions: number
 }
 
+// Compra de un paquete mensual, con lo necesario para los emails
+export type PackFull = {
+  purchase: {
+    id: string; status: Booking['status']; price: number; lang: Lang
+    client_name: string; client_email: string; client_phone: string | null
+    client_tz: string | null; notes: string | null
+    starts_on: string | null; ends_on: string | null
+  }
+  pack: { key: string; mode: 'presencial' | 'online'; months: number; per_week: number }
+  settings: Settings
+}
+
+export async function loadPackage(id: string): Promise<PackFull> {
+  const db = admin()
+  const [{ data, error }, { data: settings }] = await Promise.all([
+    db.from('package_purchases').select('*, pack:packages(key, mode, months, per_week)').eq('id', id).single(),
+    db.from('settings').select('*').eq('id', 1).single(),
+  ])
+  if (error || !data || !settings) throw new Error('booking_not_found')
+  const { pack, ...purchase } = data
+  return { purchase: { ...purchase, price: Number(purchase.price) }, pack, settings }
+}
+
 // Reserva con todo lo necesario para armar los emails
 export async function loadFull(id: string): Promise<Full> {
   const db = admin()

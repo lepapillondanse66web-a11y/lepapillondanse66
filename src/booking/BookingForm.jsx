@@ -81,14 +81,14 @@ function waPayLink(t, lang, { what, slot, amount, name, email, phone }) {
     t('booking.wa.hello'),
     '',
     `• ${t('booking.wa.what')}: ${what}`,
-    when && `• ${t('booking.wa.when')}: ${when}`,
+    when ? `• ${t('booking.wa.when')}: ${when}` : null,
     `• ${t('booking.wa.amount')}: ${amount}`,
     `• ${t('booking.wa.name')}: ${name}`,
     `• Email: ${email}`,
-    phone && `• ${t('booking.wa.phone')}: ${phone}`,
+    phone ? `• ${t('booking.wa.phone')}: ${phone}` : null,
     '',
     t('booking.wa.ask'),
-  ].filter((l) => l !== false && l !== null && l !== undefined)
+  ].filter((l) => l !== null)
   return `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`
 }
 

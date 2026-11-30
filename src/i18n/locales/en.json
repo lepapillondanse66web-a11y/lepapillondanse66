@@ -400,5 +400,26 @@
     "title": "What students say",
     "leave": "Leave a review",
     "stars": "{{n}} out of 5 stars"
+  },
+  "packs": {
+    "heading": "Monthly packages",
+    "intro": "After your trial class, continue with a package. Book it here; it starts once the payment is received.",
+    "presencial": "studio classes",
+    "online": "online classes",
+    "title": "Package {{mode}} · {{months}}",
+    "presencialTitle": "In the studio, in Perpignan",
+    "presencialText": "Monday 18:00 and/or Wednesday 11:00 at Salle Sweet Om. September to the end of June; school holidays are not counted against your package.",
+    "onlineTitle": "Online, from home",
+    "onlineText": "One-to-one classes, open all year round and from anywhere in the world. After payment, Zulgey will contact you to arrange days and times (Wednesday or Saturday afternoon).",
+    "month1": "1 month",
+    "months": "{{n}} months",
+    "perWeek1": "1 class per week",
+    "perWeek": "{{n}} classes per week",
+    "choose": "Choose",
+    "submit": "Book the package ({{amount}})",
+    "successTitle": "Your package is booked!",
+    "note": "Payment by PayPal or bank transfer (via WhatsApp). Packages are personal.",
+    "theory": "Includes theory material",
+    "danceOnly": "Dance classes only"
   }
 }

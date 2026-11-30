@@ -1,10 +1,10 @@
 // POST /functions/v1/book
 // Reserva de un servicio o inscripción a un evento desde el sitio.
-// Body: { serviceKey, startsAt } o { eventId }, más
+// Body: { serviceKey, startsAt }, { eventId } o { packageKey } (paquete mensual), más
 //       { name, email, phone?, notes?, lang, tz?, trial?, website (trampa anti-spam, vacío) }
-import { admin, clean, cors, errorCode, isEmail, json, LANGS, loadFull, paypalLink } from '../_shared/common.ts'
+import { admin, clean, cors, errorCode, isEmail, json, LANGS, loadFull, loadPackage, paypalLink } from '../_shared/common.ts'
 import { sendAll } from '../_shared/email.ts'
-import { adminEmail, confirmationEmail } from '../_shared/templates.ts'
+import { adminEmail, adminPackageEmail, confirmationEmail, packageEmail } from '../_shared/templates.ts'
 
 const validTz = (tz: string) => {
   try {
@@ -37,6 +37,30 @@ Deno.serve(async (req) => {
   if (!name || !isEmail(email)) return json({ error: 'invalid_input' }, 400)
 
   const db = admin()
+  const tz = clean(body.tz, 64)
+
+  // Paquete mensual: no tiene fecha, Zulgey lo activa cuando recibe el pago
+  if (typeof body.packageKey === 'string') {
+    const { data, error } = await db.rpc('create_package_purchase', {
+      p_package_key: body.packageKey, p_name: name, p_email: email,
+      p_phone: phone, p_lang: lang, p_notes: notes,
+    }).single()
+    if (error || !data) {
+      const code = errorCode(error?.message)
+      if (code === 'server_error') console.error(error)
+      return json({ error: code }, code === 'server_error' ? 500 : 409)
+    }
+    const id = (data as { id: string }).id
+    if (tz && tz !== 'Europe/Paris' && validTz(tz)) await db.from('package_purchases').update({ client_tz: tz }).eq('id', id)
+    const f = await loadPackage(id)
+    const emailed = await sendAll([packageEmail(f, 'new'), adminPackageEmail(f)])
+    return json({
+      ok: true,
+      emailed,
+      booking: { status: f.purchase.status, price: f.purchase.price, paypalUrl: paypalLink(f.settings.paypal_url, f.purchase.price) },
+    })
+  }
+
   const rpc = typeof body.eventId === 'string'
     ? db.rpc('register_event', {
         p_event_id: body.eventId, p_name: name, p_email: email,
@@ -60,7 +84,6 @@ Deno.serve(async (req) => {
 
   // Zona horaria de quien reserva (la manda el sitio): para los mails
   const id = (data as { id: string }).id
-  const tz = clean(body.tz, 64)
   if (tz && tz !== 'Europe/Paris' && validTz(tz)) {
     const { error: tzError } = await db.from('bookings').update({ client_tz: tz }).eq('id', id)
     if (tzError) console.error('client_tz', tzError.message) // si falta la columna, se sigue igual

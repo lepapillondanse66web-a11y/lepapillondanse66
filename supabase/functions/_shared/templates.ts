@@ -1,5 +1,5 @@
 // Emails en los 4 idiomas del sitio (a la clienta) y en español (a Zulgey)
-import { amountText, cancelLink, type Full, type Lang, paypalLink } from './common.ts'
+import { amountText, cancelLink, type Full, type Lang, type PackFull, paypalLink } from './common.ts'
 import type { Mail } from './email.ts'
 
 const PHONE = '+33 7 59 74 15 77'
@@ -36,6 +36,19 @@ const T = {
     cancelledIntro: 'Votre réservation a bien été annulée.',
     rebook: 'Vous pouvez réserver un nouveau créneau quand vous le souhaitez :',
     rebookBtn: 'Réserver',
+    pkTitle: 'Forfait {mode} · {months}',
+    pkSalle: 'cours en salle', pkOnline: 'cours en ligne',
+    pkMonth1: '1 mois', pkMonths: '{n} mois',
+    pkWeek: 'Rythme', pkPerWeek: '{n} cours par semaine', pkPerWeek1: '1 cours par semaine',
+    pkValid: 'Validité', pkFrom: 'du {from} au {to} inclus',
+    pkStart: '{months} à partir de la réception du paiement',
+    pkSalleNote: 'Lundi 18:00 et/ou mercredi 11:00, Salle Sweet Om. Les vacances de la salle ne sont pas décomptées.',
+    pkOnlineNote: 'Zulgey vous contactera pour fixer les jours et horaires (mercredi ou samedi après-midi).',
+    pkIntro: 'Merci ! Votre forfait est réservé et en attente de paiement.',
+    pkPayText: 'Pour activer votre forfait, merci de régler {amount} :',
+    pkPaidIntro: 'Nous avons bien reçu votre paiement de {amount}. Votre forfait est actif !',
+    pkSubject: 'Votre forfait : {title}',
+    pkTheory: 'Inclut du matériel théorique', pkIncl: 'Inclus',
     paidSubject: 'Paiement reçu : {title}',
     paidIntro: 'Nous avons bien reçu votre paiement de {amount}. Votre réservation est confirmée !',
   },
@@ -69,6 +82,19 @@ const T = {
     cancelledIntro: 'Tu reserva fue cancelada.',
     rebook: 'Podés reservar un nuevo horario cuando quieras:',
     rebookBtn: 'Reservar',
+    pkTitle: 'Paquete {mode} · {months}',
+    pkSalle: 'clases en la sala', pkOnline: 'clases online',
+    pkMonth1: '1 mes', pkMonths: '{n} meses',
+    pkWeek: 'Ritmo', pkPerWeek: '{n} clases por semana', pkPerWeek1: '1 clase por semana',
+    pkValid: 'Vigencia', pkFrom: 'del {from} al {to} inclusive',
+    pkStart: '{months} desde que se recibe el pago',
+    pkSalleNote: 'Lunes 18:00 y/o miércoles 11:00, Salle Sweet Om. Las vacaciones de la sala no se descuentan.',
+    pkOnlineNote: 'Zulgey te va a escribir para arreglar los días y horarios (miércoles o sábado a la tarde).',
+    pkIntro: '¡Gracias! Tu paquete quedó reservado y está pendiente de pago.',
+    pkPayText: 'Para activar tu paquete, aboná {amount}:',
+    pkPaidIntro: 'Recibimos tu pago de {amount}. ¡Tu paquete ya está activo!',
+    pkSubject: 'Tu paquete: {title}',
+    pkTheory: 'Incluye material teórico', pkIncl: 'Incluye',
     paidSubject: 'Pago recibido: {title}',
     paidIntro: 'Recibimos tu pago de {amount}. ¡Tu reserva está confirmada!',
   },
@@ -102,6 +128,19 @@ const T = {
     cancelledIntro: 'Your booking has been cancelled.',
     rebook: 'You can book a new time whenever you like:',
     rebookBtn: 'Book',
+    pkTitle: 'Package {mode} · {months}',
+    pkSalle: 'studio classes', pkOnline: 'online classes',
+    pkMonth1: '1 month', pkMonths: '{n} months',
+    pkWeek: 'Frequency', pkPerWeek: '{n} classes per week', pkPerWeek1: '1 class per week',
+    pkValid: 'Valid', pkFrom: 'from {from} to {to} inclusive',
+    pkStart: '{months} from when the payment is received',
+    pkSalleNote: 'Monday 18:00 and/or Wednesday 11:00, Salle Sweet Om. Studio holidays are not counted.',
+    pkOnlineNote: 'Zulgey will contact you to arrange days and times (Wednesday or Saturday afternoon).',
+    pkIntro: 'Thank you! Your package is reserved and awaiting payment.',
+    pkPayText: 'To activate your package, please pay {amount}:',
+    pkPaidIntro: 'We have received your payment of {amount}. Your package is active!',
+    pkSubject: 'Your package: {title}',
+    pkTheory: 'Includes theory material', pkIncl: 'Includes',
     paidSubject: 'Payment received: {title}',
     paidIntro: 'We have received your payment of {amount}. Your booking is confirmed!',
   },
@@ -135,6 +174,19 @@ const T = {
     cancelledIntro: 'تم إلغاء حجزك.',
     rebook: 'يمكنك حجز موعد جديد متى شئتِ:',
     rebookBtn: 'احجزي',
+    pkTitle: 'باقة {mode} · {months}',
+    pkSalle: 'دروس في القاعة', pkOnline: 'دروس عبر الإنترنت',
+    pkMonth1: 'شهر واحد', pkMonths: '{n} أشهر',
+    pkWeek: 'الإيقاع', pkPerWeek: '{n} درس في الأسبوع', pkPerWeek1: 'درس واحد في الأسبوع',
+    pkValid: 'الصلاحية', pkFrom: 'من {from} إلى {to}',
+    pkStart: '{months} من تاريخ استلام الدفع',
+    pkSalleNote: 'الاثنين 18:00 و/أو الأربعاء 11:00، Salle Sweet Om. لا تُحتسب عطل القاعة.',
+    pkOnlineNote: 'ستتواصل معك زولغي لتحديد الأيام والمواعيد (الأربعاء أو السبت بعد الظهر).',
+    pkIntro: 'شكرا! تم حجز باقتك وهي في انتظار الدفع.',
+    pkPayText: 'لتفعيل باقتك، يُرجى دفع {amount}:',
+    pkPaidIntro: 'استلمنا دفعتك بقيمة {amount}. باقتك مفعّلة!',
+    pkSubject: 'باقتك: {title}',
+    pkTheory: 'يشمل موادًا نظرية', pkIncl: 'يشمل',
     paidSubject: 'تم استلام الدفع: {title}',
     paidIntro: 'لقد استلمنا دفعتك بقيمة {amount}. تم تأكيد حجزك!',
   },
@@ -207,28 +259,34 @@ function details(f: Full, t: Dict) {
 const title = (f: Full) => f.title[f.booking.lang] || f.title.fr || f.title.es || ''
 
 function payBlock(f: Full, t: Dict, intro: string) {
-  const amount = money(f.booking.price)
-  return `<p>${esc(fill(intro, { amount }))}</p>
-    ${button(paypalLink(f.settings.paypal_url, f.booking.price), fill(t.payBtn, { amount }), '#b08533')}
-    <p style="text-align:center">${esc(t.waOr)}</p>
-    ${button(waLink(f, t), t.waBtn, '#1f8f55')}
-    <p style="font-size:13px;color:#8a7350">${esc(t.payNote)}</p>`
+  const b = f.booking
+  return payButtons(t, intro, f.settings.paypal_url, b.price, [
+    title(f),
+    `${t.when}: ${formatDate(b.starts_at, b.lang, f.settings.timezone)} (${t.tz})`,
+  ], b)
 }
 
-// WhatsApp a Zulgey con los datos de la reserva, para pagar por transferencia
-function waLink(f: Full, t: Dict) {
-  const b = f.booking
+// PayPal + WhatsApp (transferencia: le escribe a Zulgey con todos los datos)
+function payButtons(
+  t: Dict, intro: string, paypalBase: string, price: number, what: string[],
+  c: { client_name: string; client_email: string; client_phone: string | null },
+) {
+  const amount = money(price)
   const lines = [
     t.waHello, '',
-    `• ${title(f)}`,
-    `• ${t.when}: ${formatDate(b.starts_at, b.lang, f.settings.timezone)} (${t.tz})`,
-    `• ${t.amount}: ${money(b.price)}`,
-    `• ${t.waName}: ${b.client_name}`,
-    `• Email: ${b.client_email}`,
-    ...(b.client_phone ? [`• ${t.waPhone}: ${b.client_phone}`] : []),
+    ...what.map((w) => `• ${w}`),
+    `• ${t.amount}: ${amount}`,
+    `• ${t.waName}: ${c.client_name}`,
+    `• Email: ${c.client_email}`,
+    ...(c.client_phone ? [`• ${t.waPhone}: ${c.client_phone}`] : []),
     '', t.waAsk,
   ]
-  return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`
+  const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`
+  return `<p>${esc(fill(intro, { amount }))}</p>
+    ${button(paypalLink(paypalBase, price), fill(t.payBtn, { amount }), '#b08533')}
+    <p style="text-align:center">${esc(t.waOr)}</p>
+    ${button(wa, t.waBtn, '#1f8f55')}
+    <p style="font-size:13px;color:#8a7350">${esc(t.payNote)}</p>`
 }
 
 const footer = (f: Full, t: Dict, withCancel = true) => `
@@ -335,5 +393,91 @@ export function adminEmail(f: Full, kind: 'new' | 'cancelled' | 'unpaid'): Mail 
     subject: `${{ new: 'Nueva reserva', cancelled: 'Reserva cancelada', unpaid: 'Sin pagar' }[kind]}: ${name} · ${formatDate(b.starts_at, 'es', f.settings.timezone, 'short')} · ${b.client_name}`,
     html: layout('es', body),
     replyTo: b.client_email,
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Paquetes mensuales
+// ---------------------------------------------------------------------------
+const dayText = (d: string, lang: Lang) =>
+  new Intl.DateTimeFormat(locale(lang), { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`))
+
+export function packageTitle(p: PackFull['pack'], lang: Lang) {
+  const t = T[lang] ?? T.fr
+  const months = p.months === 1 ? t.pkMonth1 : fill(t.pkMonths, { n: String(p.months) })
+  const base = fill(t.pkTitle, { mode: p.mode === 'online' ? t.pkOnline : t.pkSalle, months })
+  return p.per_week > 1 ? `${base} · ${fill(t.pkPerWeek, { n: String(p.per_week) })}` : base
+}
+
+function packRows(f: PackFull, t: Dict, lang: Lang) {
+  const { pack: p, purchase: x } = f
+  const months = p.months === 1 ? t.pkMonth1 : fill(t.pkMonths, { n: String(p.months) })
+  const rows: [string, string][] = [
+    [t.pkWeek, p.per_week === 1 ? t.pkPerWeek1 : fill(t.pkPerWeek, { n: String(p.per_week) })],
+    [t.pkValid, x.starts_on && x.ends_on
+      ? fill(t.pkFrom, { from: dayText(x.starts_on, lang), to: dayText(x.ends_on, lang) })
+      : fill(t.pkStart, { months })],
+    [t.place, p.mode === 'online' ? t.pkOnlineNote : t.pkSalleNote],
+    ...(p.months >= 3 ? [[t.pkIncl, t.pkTheory] as [string, string]] : []),
+    [t.amount, money(x.price)],
+  ]
+  return `<h2 style="font-size:19px;color:#762b87;margin:18px 0 8px">${esc(packageTitle(p, lang))}</h2>
+  <table role="presentation" style="border-collapse:collapse;width:100%">${rows
+    .map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#8a7350;vertical-align:top;white-space:nowrap">${esc(k)}</td>
+      <td style="padding:4px 0">${esc(v)}</td></tr>`)
+    .join('')}</table>`
+}
+
+const packEnd = (t: Dict) => `<p>${esc(t.questions)}</p><p>${t.sign}</p>`
+
+export function packageEmail(f: PackFull, kind: 'new' | 'paid'): Mail {
+  const x = f.purchase
+  const lang = x.lang
+  const t = T[lang] ?? T.fr
+  const amount = money(x.price)
+  const body = kind === 'new'
+    ? `<p>${esc(fill(t.hello, { name: x.client_name }))}</p>
+      <p>${esc(t.pkIntro)}</p>
+      ${packRows(f, t, lang)}
+      ${payButtons(t, t.pkPayText, f.settings.paypal_url, x.price, [packageTitle(f.pack, lang)], x)}
+      ${packEnd(t)}`
+    : `<p>${esc(fill(t.hello, { name: x.client_name }))}</p>
+      <p>${esc(fill(t.pkPaidIntro, { amount }))}</p>
+      ${packRows(f, t, lang)}
+      ${packEnd(t)}`
+  return {
+    to: x.client_email,
+    subject: fill(kind === 'new' ? t.pkSubject : t.paidSubject, { title: packageTitle(f.pack, lang) }),
+    html: layout(lang, body),
+    replyTo: f.settings.admin_email,
+  }
+}
+
+export function adminPackageEmail(f: PackFull): Mail {
+  const x = f.purchase
+  const name = packageTitle(f.pack, 'es')
+  const rows: [string, string][] = [
+    ['Paquete', `${name} · ${f.pack.per_week === 1 ? '1 clase' : `${f.pack.per_week} clases`} por semana${f.pack.months >= 3 ? ' · con material teórico' : ''}`],
+    ['Clienta', x.client_name],
+    ['Email', x.client_email],
+    ['Teléfono', x.client_phone ?? '—'],
+    ['Idioma', LANG_ES[x.lang] ?? x.lang],
+    ['Monto', money(x.price)],
+    ['Estado', STATUS_ES[x.status]],
+  ]
+  if (x.client_tz) rows.push(['Zona horaria', x.client_tz])
+  if (x.notes) rows.push(['Mensaje', x.notes])
+  const site = f.settings.site_url.replace(/\/+$/, '')
+  const body = `<p>¡Compraron un paquete! Cuando te pague, marcalo como pagado en el panel (pestaña Paquetes): ahí empieza a correr.${f.pack.mode === 'online' ? ' Escribile para arreglar los días de las clases online.' : ''}</p>
+    <table role="presentation" style="border-collapse:collapse;width:100%">${rows
+      .map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#8a7350;vertical-align:top">${esc(k)}</td>
+        <td style="padding:4px 0;white-space:pre-wrap">${esc(v)}</td></tr>`)
+      .join('')}</table>
+    ${button(`${site}/admin/paquetes`, 'Abrir el panel')}`
+  return {
+    to: f.settings.admin_email,
+    subject: `Nuevo paquete: ${name} · ${x.client_name}`,
+    html: layout('es', body),
+    replyTo: x.client_email,
   }
 }

@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async'
 import { SERVICES } from '../config/booking'
 import ServiceCard from '../components/ServiceCard'
 import FreeCall from '../components/FreeCall'
+import Packages from './Packages'
 
 // /:lang/reserver → todas las sesiones que se pueden reservar
 export default function BookIndex() {
@@ -19,6 +20,8 @@ export default function BookIndex() {
       <div className="services">
         {SERVICES.dance.map((s) => <ServiceCard key={s.key} service={s} />)}
       </div>
+
+      <Packages />
 
       <h2 className="events__subtitle">{t('services.careTitle')}</h2>
       <div className="services">

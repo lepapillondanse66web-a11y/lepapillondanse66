@@ -1,0 +1,54 @@
+// Paquetes mensuales: npm run test:db
+import { PGlite } from '@electric-sql/pglite'
+import { btree_gist } from '@electric-sql/pglite/contrib/btree_gist'
+import { readFileSync } from 'node:fs'
+
+const db = new PGlite({ extensions: { btree_gist } })
+await db.exec(`
+  create role anon; create role authenticated; create role service_role;
+  create schema auth; create table auth.users (id uuid primary key, email text);
+  create function auth.uid() returns uuid language sql stable as
+    $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
+  set timezone = 'UTC';`)
+for (const f of ['20261030000000_reservas', '20261031000000_reglas_zulgey', '20261118000000_clases_danza', '20261130000000_zona_horaria_alumna', '20261130010000_primera_clase_gratis', '20261130020000_clase_de_prueba', '20261130030000_prueba_paga', '20261130040000_vacaciones_presencial', '20261201000000_paquetes'])
+  await db.exec(readFileSync(new URL(`../migrations/${f}.sql`, import.meta.url), 'utf8'))
+
+const q = async (sql, p) => (await db.query(sql, p)).rows
+let fails = 0
+const ok = (c, m) => { console.log(c ? '✔' : '✘', m); if (!c) fails++ }
+const err = async (sql, p, code, m) => { try { await db.query(sql, p); ok(false, m + ' (sin error)') } catch (e) { ok(e.message.includes(code), `${m} → ${e.message}`) } }
+const d = (x) => new Date(x).toISOString().slice(0, 10)
+const buy = async (key, email = 'a@m.com') => (await q(`select * from create_package_purchase($1, 'Ana', $2, '', 'es', '')`, [key, email]))[0]
+
+await db.exec('set role anon')
+const shown = (await q(`select key from packages order by sort`)).map((r) => r.key)
+await q('reset role')
+ok(shown.join() === 'presencial1,presencial3,online1,online3', `en la página se ven 4 paquetes → ${shown.join()}`)
+
+const a = await buy('presencial1')
+ok(Number(a.price) === 45 && a.status === 'pending_payment' && !a.starts_on, `compra pendiente de pago, sin fecha → ${a.price} ${a.status}`)
+await err(`select * from create_package_purchase('presencial1x2', 'A', 'a@m.com', '', 'es', '')`, [], 'service_not_found', 'paquete apagado (2 por semana sin precio) no se puede comprar')
+
+// Online: sin vacaciones
+const [o] = await q(`insert into package_purchases (package_id, price, client_name, client_email, status, starts_on)
+  select id, 45, 'O', 'o@m.com', 'paid', '2026-12-10' from packages where key='online1' returning *`)
+ok(d(o.ends_on) === '2027-01-09', `online 1 mes desde 10/12 vence el 9/1 → ${o.ends_on}`)
+
+// Presencial: Navidad (21/12 al 3/1 = 14 días) corre el paquete
+const [p1] = await q(`update package_purchases set status='paid', starts_on='2026-12-10' where id=$1 returning *`, [a.id])
+ok(d(p1.ends_on) === '2027-01-23' && p1.paid_at, `presencial 1 mes desde 10/12 vence el 23/1 (9/1 + 14 días de vacaciones) → ${d(p1.ends_on)}`)
+const [p2] = await q(`update package_purchases set starts_on='2027-02-01' where id=$1 returning *`, [a.id])
+ok(d(p2.ends_on) === '2027-02-28', `presencial en febrero, sin vacaciones → ${d(p2.ends_on)}`)
+const b = await buy('presencial3', 'b@m.com')
+const [p3] = await q(`update package_purchases set status='paid', starts_on='2027-03-01' where id=$1 returning *`, [b.id])
+ok(d(p3.ends_on) === '2027-06-07', `3 meses desde 1/3: vence el 31/5 + 7 días de Semana Santa → ${d(p3.ends_on)}`)
+const [p4] = await q(`update package_purchases set status='paid', starts_on=null where id=$1 returning *`, [(await buy('online3', 'c@m.com')).id])
+ok(p4.starts_on && p4.ends_on, `al marcarlo pagado sin fecha arranca hoy → ${d(p4.starts_on)} a ${d(p4.ends_on)}`)
+const [c] = await q(`update package_purchases set status='cancelled' where id=$1 returning *`, [b.id])
+ok(c.cancelled_at && !c.paid_at, 'cancelar guarda la fecha y saca la de pago')
+
+await q(`update packages set price=80, active=true where key='presencial1x2'`)
+ok(Number((await buy('presencial1x2', 'd@m.com')).price) === 80, 'cuando Zulgey le pone precio, se puede comprar el de 2 por semana')
+
+console.log(fails ? `\n${fails} fallas` : '\nTodo bien')
+process.exit(fails ? 1 : 0)

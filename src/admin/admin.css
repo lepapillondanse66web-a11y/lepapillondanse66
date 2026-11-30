@@ -157,3 +157,8 @@
 .adm-service .adm-field { width: 8rem; }
 .adm-trial { color: #0b5753; font-weight: 700; }
 .adm-trial--warn { color: #b3261e; }
+
+/* Paquetes */
+.adm-table { width: 100%; border-collapse: collapse; margin-block: 0.6rem 1rem; }
+.adm-table th, .adm-table td { text-align: start; padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--a-line); }
+.adm-table th { font-weight: 600; font-size: 0.85rem; color: var(--a-purple); }

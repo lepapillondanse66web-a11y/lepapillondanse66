@@ -1847,3 +1847,19 @@ p { margin: 0 0 1em; }
 .bk-wa:hover, .bk-wa:focus-visible { background: #17784a; color: #fff; }
 .bk-success__wanote { font-size: 0.9rem; opacity: 0.8; margin-top: -0.6rem; }
 .bk-closed{color:var(--plum,#5b2a5e);font-style:italic}
+
+/* Paquetes mensuales */
+.packs { max-width: 1100px; margin: clamp(3rem, 6vw, 4.5rem) auto 0; }
+.packs__group { margin-top: 2rem; }
+.packs__mode { text-align: center; font-weight: 400; color: var(--plum); font-size: clamp(1.3rem, 2.2vw, 1.6rem); margin: 0; }
+.packs__text { max-width: 46rem; margin: 0.5rem auto 1.2rem; text-align: center; line-height: 1.6; }
+.packs__list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(1rem, 2vw, 1.5rem); }
+.pack { flex: 0 1 260px; display: flex; flex-direction: column; align-items: center; gap: 0.35rem; padding: 1.5rem 1.25rem 1.6rem; text-align: center; background: rgb(255 250 242 / 0.88); border: 1px solid rgb(176 133 51 / 0.45); border-radius: 18px; box-shadow: 0 6px 22px rgb(91 42 94 / 0.08); }
+.pack--open { flex-basis: 100%; max-width: 640px; }
+.pack--open .bk-form { width: 100%; text-align: start; }
+.pack--open .bk-success { width: 100%; }
+.pack__title { margin: 0; font-weight: 400; font-size: 1.35rem; color: var(--purple); letter-spacing: 0.02em; }
+.pack__price { margin: 0; font-size: 2rem; color: #8a6420; line-height: 1.1; }
+.pack__rhythm { margin: 0; opacity: 0.85; }
+.pack__extra { margin: 0 0 0.8rem; font-size: 0.92rem; opacity: 0.75; }
+.pack__extra--gem { opacity: 1; color: #0f7c78; font-weight: 600; }

@@ -4,6 +4,7 @@ import { Helmet } from 'react-helmet-async'
 import { supabase } from '../booking/api'
 import Agenda from './Agenda'
 import Events from './Events'
+import Packs from './Packs'
 import Schedule from './Schedule'
 import Services from './Services'
 import Settings from './Settings'
@@ -74,6 +75,7 @@ export default function Admin() {
 function Shell({ email }) {
   const tabs = [
     ['agenda', 'Agenda'],
+    ['paquetes', 'Paquetes'],
     ['eventos', 'Eventos'],
     ['horarios', 'Horarios'],
     ['servicios', 'Servicios'],
@@ -105,6 +107,7 @@ function Shell({ email }) {
         <Routes>
           <Route index element={<Navigate to="agenda" replace />} />
           <Route path="agenda" element={<Agenda />} />
+          <Route path="paquetes" element={<Packs />} />
           <Route path="eventos" element={<Events />} />
           <Route path="horarios" element={<Schedule />} />
           <Route path="servicios" element={<Services />} />

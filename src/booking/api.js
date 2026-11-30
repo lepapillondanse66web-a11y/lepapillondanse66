@@ -115,6 +115,13 @@ export async function fetchClosures() {
   return data
 }
 
+// Paquetes mensuales activos (los que Zulgey prende en el panel)
+export async function fetchPackages() {
+  const { data, error } = await supabase.from('packages').select('key, mode, months, per_week, price').order('sort')
+  if (error) throw error
+  return data
+}
+
 export async function fetchEvents() {
   const { data, error } = await supabase.rpc('public_events')
   if (error) throw error
@@ -130,3 +137,4 @@ export async function bookingByToken(token) {
 export const book = (payload) => invoke('book', payload)
 export const cancelBooking = (token) => invoke('cancel', { token })
 export const notify = (bookingId, kind) => invoke('notify', { bookingId, kind })
+export const notifyPackage = (packageId, kind) => invoke('notify', { packageId, kind })
