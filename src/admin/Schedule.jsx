@@ -10,16 +10,17 @@ export default function Schedule() {
   const [error, setError] = useState(null)
 
   const load = useCallback(async () => {
-    const [a, r, b, c] = await Promise.all([
+    const [a, r, b, c, z] = await Promise.all([
       supabase.from('availability').select('*').order('weekday').order('start_time'),
       supabase.from('recurring_blocks').select('*').order('weekday').order('start_time'),
       supabase.from('blocks').select('*').gte('ends_at', new Date().toISOString()).order('starts_at'),
       supabase.from('class_slots').select('*').order('weekday').order('start_time'),
+      supabase.from('class_closures').select('*').gte('ends_on', todayParis()).order('starts_on'),
     ])
     // class_slots puede no existir todavía si falta correr la migración de clases
     const err = a.error || r.error || b.error
     if (err) setError(errText(err))
-    else setData({ availability: a.data, recurring: r.data, blocks: b.data, classes: c.error ? null : c.data })
+    else setData({ availability: a.data, recurring: r.data, blocks: b.data, classes: c.error ? null : c.data, closures: z.error ? null : z.data })
   }, [])
 
   useEffect(() => { load() }, [load])
@@ -50,6 +51,12 @@ export default function Schedule() {
         rows={data.classes}
         onAdd={(row) => run(supabase.from('class_slots').insert(row))}
         onDelete={(id) => run(supabase.from('class_slots').delete().eq('id', id))}
+      />}
+
+      {data.closures && <Closures
+        rows={data.closures}
+        onAdd={(row) => run(supabase.from('class_closures').insert(row))}
+        onDelete={(id) => run(supabase.from('class_closures').delete().eq('id', id))}
       />}
 
       <WeeklyTable
@@ -158,6 +165,44 @@ function Blocks({ rows, onAdd, onDelete }) {
         {!allDay && <input name="start" type="time" required aria-label="Hora desde" />}
         <label>Hasta <input name="to" type="date" /></label>
         {!allDay && <input name="end" type="time" required aria-label="Hora hasta" />}
+        <input name="label" placeholder="Motivo (opcional)" />
+        <button className="adm-btn">Agregar</button>
+      </form>
+    </div>
+  )
+}
+
+const fDay = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('es-AR', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+
+function Closures({ rows, onAdd, onDelete }) {
+  function add(e) {
+    e.preventDefault()
+    const v = Object.fromEntries(new FormData(e.currentTarget))
+    const to = v.to || v.from
+    if (to < v.from) return alert('La fecha "hasta" tiene que ser igual o posterior a "desde".')
+    onAdd({ starts_on: v.from, ends_on: to, label: v.label || null })
+    e.currentTarget.reset()
+  }
+  return (
+    <div className="adm-box">
+      <h2>Vacaciones de las clases presenciales</h2>
+      <p className="adm-help">
+        En estas fechas no se pueden reservar las clases de la sala (lunes y miércoles). Las sesiones online y
+        las individuales siguen normales. Para frenar todo (por ejemplo si te vas de viaje), usá «Días u horas ocupadas».
+      </p>
+      {rows.length === 0 ? <p className="adm-muted">Nada cargado.</p> : (
+        <ul className="adm-plain">
+          {rows.map((z) => (
+            <li key={z.id}>
+              {fDay(z.starts_on)} → {fDay(z.ends_on)}{z.label ? ` · ${z.label}` : ''}{' '}
+              <button className="adm-link" onClick={() => confirm('¿Quitar estas vacaciones?') && onDelete(z.id)}>Quitar</button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <form className="adm-inline" onSubmit={add}>
+        <label>Desde <input name="from" type="date" required /></label>
+        <label>Hasta (incluido) <input name="to" type="date" /></label>
         <input name="label" placeholder="Motivo (opcional)" />
         <button className="adm-btn">Agregar</button>
       </form>

@@ -347,7 +347,9 @@
       "ask": "I would like to pay by bank transfer. Could you send me the bank details? Thank you!",
       "trial": "trial class",
       "or": "or"
-    }
+    },
+    "closed": "No classes during the holidays: {{dates}}",
+    "closedRange": "{{from}} to {{to}}"
   },
   "lp": {
     "eyebrow": "Perpignan · Pyrénées-Orientales",

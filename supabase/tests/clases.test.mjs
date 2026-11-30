@@ -10,7 +10,7 @@ await db.exec(`
   create function auth.uid() returns uuid language sql stable as
     $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
   set timezone = 'UTC';`)
-for (const f of ['20261030000000_reservas', '20261031000000_reglas_zulgey', '20261118000000_clases_danza', '20261130000000_zona_horaria_alumna', '20261130010000_primera_clase_gratis', '20261130020000_clase_de_prueba', '20261130030000_prueba_paga'])
+for (const f of ['20261030000000_reservas', '20261031000000_reglas_zulgey', '20261118000000_clases_danza', '20261130000000_zona_horaria_alumna', '20261130010000_primera_clase_gratis', '20261130020000_clase_de_prueba', '20261130030000_prueba_paga', '20261130040000_vacaciones_presencial'])
   await db.exec(readFileSync(new URL(`../migrations/${f}.sql`, import.meta.url), 'utf8'))
 
 const q = async (sql, p) => (await db.query(sql, p)).rows
@@ -59,6 +59,14 @@ ok((await q(`select * from available_slots('orientalIntuitive', $1, $1)`, [wed])
 const [man] = await q(`insert into bookings (service_id, starts_at, ends_at, status, client_name, client_email)
   select id, $1::timestamptz, $1::timestamptz + interval '75 min', 'paid', 'Panel', 'p@m.com' from services where key='pilatesOnline' returning is_class`, [slot])
 ok(man.is_class, 'reserva cargada desde el panel queda como clase (no choca)')
+
+await q(`insert into class_closures (starts_on, ends_on) values ($1, $2)`, [mon, sat])
+ok((await q(`select * from available_slots('orientalIntuitive', $1, $1)`, [mon])).length === 0, 'vacaciones sacan la clase del lunes')
+ok((await q(`select * from available_slots('tarot', $1, $1)`, [sat])).length > 0, 'las vacaciones no frenan las sesiones individuales')
+const xmas = hm(await q(`select starts_at from available_slots('orientalIntuitive', '2026-12-21', '2027-01-03')`))
+ok(xmas.length === 0, `sin clases del 21/12 al 3/1 → ${xmas.length}`)
+const jan = hm(await q(`select starts_at from available_slots('orientalIntuitive', '2027-01-04', '2027-01-06')`))
+ok(jan.length === 2, `vuelven el lunes 4/1 → ${jan.join(' | ')}`)
 
 console.log(fails ? `\n${fails} fallas` : '\nTodo bien')
 process.exit(fails ? 1 : 0)

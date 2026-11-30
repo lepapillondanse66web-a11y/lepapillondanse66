@@ -347,7 +347,9 @@
       "ask": "Je souhaite payer par virement. Pouvez-vous m'envoyer les coordonnées bancaires ? Merci !",
       "trial": "cours d’essai",
       "or": "ou"
-    }
+    },
+    "closed": "Pas de cours pendant les vacances : {{dates}}",
+    "closedRange": "du {{from}} au {{to}}"
   },
   "lp": {
     "eyebrow": "Perpignan · Pyrénées-Orientales",

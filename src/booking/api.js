@@ -105,6 +105,16 @@ export async function fetchSlots(key, days = 62) {
   return byDay
 }
 
+// Vacaciones de las clases presenciales que empiezan en los próximos 90 días
+export async function fetchClosures() {
+  const today = dayKey(new Date())
+  const until = dayKey(Date.now() + 90 * 86400000)
+  const { data, error } = await supabase.from('class_closures')
+    .select('starts_on, ends_on').gte('ends_on', today).lte('starts_on', until).order('starts_on')
+  if (error) return []
+  return data
+}
+
 export async function fetchEvents() {
   const { data, error } = await supabase.rpc('public_events')
   if (error) throw error

@@ -6,9 +6,11 @@ import { ServiceMeta, usePrice } from '../components/ServiceCard'
 import { findService } from '../config/booking'
 import Calendar from './Calendar'
 import { BookingForm, BookingSuccess } from './BookingForm'
-import { book, dayKey, fetchService, fetchSlots, formatDay, formatTime, localLabel, sameOffset, tzName, visitorTz } from './api'
+import { book, dayKey, fetchClosures, fetchService, fetchSlots, formatDay, formatTime, localLabel, sameOffset, tzName, visitorTz } from './api'
 
 // /:lang/reserver/:key → elegir día, horario y completar datos
+const shortDay = (d, lang) => new Date(`${d}T12:00:00Z`).toLocaleDateString(lang === 'ar' ? 'ar' : lang, { day: 'numeric', month: 'short', timeZone: 'UTC' })
+
 export default function BookService() {
   const { key, lang } = useParams()
   const { t } = useTranslation()
@@ -18,6 +20,7 @@ export default function BookService() {
   const [day, setDay] = useState(null)
   const [slot, setSlot] = useState(null)
   const [done, setDone] = useState(null)
+  const [closures, setClosures] = useState([])
 
   const load = () =>
     Promise.all([fetchService(key), fetchSlots(key)])
@@ -31,6 +34,7 @@ export default function BookService() {
 
   useEffect(() => {
     load()
+    fetchClosures().then(setClosures)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key])
 
@@ -141,6 +145,11 @@ export default function BookService() {
                     ))}
                   </ul>
                 </>
+              )}
+              {service?.category === 'dance' && closures.length > 0 && (
+                <p className="bk-tz bk-closed">
+                  {t('booking.closed', { dates: closures.map((z) => t('booking.closedRange', { from: shortDay(z.starts_on, lang), to: shortDay(z.ends_on, lang) })).join(' · ') })}
+                </p>
               )}
               <p className="bk-tz">
                 {sameOffset(new Date().toISOString(), 'Europe/Paris', tz)

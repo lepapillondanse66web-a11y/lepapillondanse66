@@ -347,7 +347,9 @@
       "ask": "Quiero pagar por transferencia. ¿Me pasás los datos de la cuenta? ¡Gracias!",
       "trial": "clase de prueba",
       "or": "o"
-    }
+    },
+    "closed": "No hay clases en vacaciones: {{dates}}",
+    "closedRange": "del {{from}} al {{to}}"
   },
   "lp": {
     "eyebrow": "Perpignan · Pirineos Orientales",
