@@ -21,6 +21,7 @@ export default function DanceOptions({ classTitle, modes, days, trialPrice, onTr
   const [plan, setPlan] = useState(null) // 'meses-porSemana', ej. '1-1'
   const [mode, setMode] = useState(null)
   const [start, setStart] = useState(null) // 'AAAA-MM-DD'
+  const [time, setTime] = useState(null) // en la sala: la clase elegida (iso)
   const [done, setDone] = useState(null)
 
   useEffect(() => {
@@ -57,10 +58,13 @@ export default function DanceOptions({ classTitle, modes, days, trialPrice, onTr
     setPlan(id)
     setMode(g.packs.length === 1 ? g.packs[0].mode : g.packs.some((p) => p.mode === mode) ? mode : null)
     setStart(null)
+    setTime(null)
   }
 
   // Texto de la fecha elegida (sala: día y hora de la clase; online: desde qué día)
-  const slotIso = mode === 'presencial' && start ? days?.get(start)?.[0] : null
+  const slotIso = mode === 'presencial' ? time : null
+  const ready = mode === 'presencial' ? !!time : !!start
+  const tz = visitorTz()
   const startText = !start ? '' : slotIso
     ? `${t('packs.firstClass')}: ${formatDay(slotIso, lang)} · ${formatTime(slotIso, lang)} (${t('booking.franceTime')})`
     : `${t('packs.startFrom')}: ${formatDay(`${start}T12:00:00Z`, lang)}`
@@ -114,7 +118,7 @@ export default function DanceOptions({ classTitle, modes, days, trialPrice, onTr
             {current.packs.map((p) => (
               <button key={p.mode} type="button" role="radio" aria-checked={mode === p.mode}
                 className={`opt-card opt-card--wide ${mode === p.mode ? 'is-on' : ''}`}
-                onClick={() => { setMode(p.mode); setStart(null) }}>
+                onClick={() => { setMode(p.mode); setStart(null); setTime(null) }}>
                 <span className="opt-card__name">{t(`packs.${p.mode}Title`)}</span>
                 <span className="opt-card__note">{t(`packs.${p.mode}Text`)}</span>
                 {theory(p) && <span className="opt-card__note opt-card__gem">✦ {t('packs.theory')}</span>}
@@ -135,21 +139,48 @@ export default function DanceOptions({ classTitle, modes, days, trialPrice, onTr
           ) : calDays.size === 0 ? (
             <p className="bk-empty">{t('booking.noSlots')}</p>
           ) : (
-            <div className="plan-cal">
-              <Calendar key={mode} days={calDays} today={dayKey(new Date())} selected={start} onSelect={setStart} />
-              {start && (
-                <p className="bk-chosen plan-cal__chosen">
-                  <span>
-                    <strong>{startText}</strong>
-                    {slotIso && localLabel(slotIso, lang) && (
-                      <span className="bk-france">{t('booking.localTime', { time: `${formatDay(slotIso, lang, visitorTz())} · ${formatTime(slotIso, lang, visitorTz())} (${tzName()})` })}</span>
+            <div className="bk-pick">
+              <div>
+                <Calendar key={mode} days={calDays} today={dayKey(new Date())} selected={start}
+                  onSelect={(k) => { setStart(k); setTime(null) }} />
+              </div>
+              <div className="bk-times-wrap">
+                {mode === 'presencial' ? (
+                  <>
+                    <h2 className="bk-step">{t('booking.pickTime')}</h2>
+                    {start && days?.has(start) && (
+                      <>
+                        <p className="bk-day">{formatDay(days.get(start)[0], lang)}</p>
+                        <ul className="bk-times">
+                          {days.get(start).map((iso) => (
+                            <li key={iso}>
+                              <button type="button" className={`bk-time ${time === iso ? 'is-on' : ''}`}
+                                aria-pressed={time === iso} onClick={() => setTime(iso)}>
+                                {localLabel(iso, lang, tz) ?? formatTime(iso, lang)}
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
+                      </>
                     )}
-                  </span>
-                </p>
-              )}
+                  </>
+                ) : (
+                  start && <p className="bk-tz">{t('packs.onlineTime')}</p>
+                )}
+              </div>
             </div>
           )}
-          {start && (
+          {ready && (
+            <p className="bk-chosen plan-cal__chosen">
+              <span>
+                <strong>{startText}</strong>
+                {slotIso && localLabel(slotIso, lang) && (
+                  <span className="bk-france">{t('booking.localTime', { time: `${formatDay(slotIso, lang, tz)} · ${formatTime(slotIso, lang, tz)} (${tzName()})` })}</span>
+                )}
+              </span>
+            </p>
+          )}
+          {ready && (
             <>
               <h2 className="bk-step">{t('booking.details')}</h2>
               <BookingForm key={pack.key} onSubmit={buy}

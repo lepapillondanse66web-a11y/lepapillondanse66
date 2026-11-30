@@ -436,6 +436,7 @@
     "firstClass": "Premier cours",
     "startFrom": "Début souhaité",
     "pickFirst": "Choisissez votre premier cours",
-    "pickStart": "À partir de quand voulez-vous commencer ?"
+    "pickStart": "À partir de quand voulez-vous commencer ?",
+    "onlineTime": "Les jours et horaires des cours en ligne se fixent avec Zulgey par WhatsApp."
   }
 }

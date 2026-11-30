@@ -1483,9 +1483,9 @@ p { margin: 0 0 1em; }
   border-color: rgb(214 168 79 / 0.65);
   color: var(--purple); font-weight: 600;
 }
-.bk-cal__day.is-open:hover { background: #fff; }
+@media (hover: hover) { .bk-cal__day.is-open:hover { background: #fff; } }
 .bk-cal__day.is-today { text-decoration: underline; text-underline-offset: 3px; }
-.bk-cal__day.is-selected { background: var(--purple); border-color: var(--purple); color: var(--ivory); }
+.bk-cal__day.is-selected, .bk-cal__day.is-selected:hover { background: var(--purple); border-color: var(--purple); color: var(--ivory); }
 .bk-cal__empty { text-align: center; font-size: 0.95rem; opacity: 0.8; }
 
 /* Horarios */
@@ -1881,3 +1881,4 @@ p { margin: 0 0 1em; }
 @media (prefers-reduced-motion: reduce) { .opt-card { transition: none; } .opt-card:hover { transform: none; } }
 .plan-cal { display: grid; gap: 0.8rem; justify-items: center; margin-block-end: 1.2rem; }
 .plan-cal__chosen { width: 100%; }
+.bk-time.is-on { background: var(--purple); border-color: var(--purple); color: var(--ivory); }
