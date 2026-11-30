@@ -48,7 +48,7 @@ export function BookingForm({ onSubmit, submitLabel, trial = null }) {
       {trial && (
         <fieldset className="bk-field bk-mode">
           <legend>{t('booking.kind.question')}</legend>
-          <label><input type="radio" name="kind" value="trial" required /> {t('booking.kind.trial')}</label>
+          <label><input type="radio" name="kind" value="trial" required /> {trial.trialPrice ? t('booking.kind.trialPaid', { price: trial.trialPrice }) : t('booking.kind.trial')}</label>
           <label><input type="radio" name="kind" value="normal" /> {t('booking.kind.normal', { price: trial.price })}</label>
         </fieldset>
       )}

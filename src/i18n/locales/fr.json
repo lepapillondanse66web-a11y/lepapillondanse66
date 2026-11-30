@@ -171,7 +171,8 @@
       "title": "Faisons connaissance",
       "text": "Un premier appel personnalisé de 30 minutes, en direct et sans frais, pour répondre à vos questions et choisir l'accompagnement qui vous correspond.",
       "cta": "Réserver mon appel gratuit"
-    }
+    },
+    "trialPaid": "Cours d'essai : {{price}}"
   },
   "services": {
     "metaTitle": "Soins holistiques, coaching et cours en ligne | Le Papillon Danse 66",
@@ -180,7 +181,7 @@
     "motto": "Renaître • Rayonner • S'envoler",
     "intro": "Des séances pour vous reconnecter à votre intuition, libérer ce qui vous pèse et avancer avec confiance, en ligne ou à Perpignan.",
     "danceTitle": "Danse & mouvement",
-    "danceIntro": "Des cours en ligne pour danser chez vous, à votre rythme. Le premier cours est offert.",
+    "danceIntro": "Des cours en ligne pour danser chez vous, à votre rythme. Cours d'essai : 15 €.",
     "careTitle": "Soins & accompagnement",
     "careIntro": "Des séances individuelles guidées par Sully, entre intuition, énergie et transformation personnelle.",
     "howTitle": "Comment réserver",
@@ -298,7 +299,7 @@
       "service_not_found": "Cette séance n'est plus disponible.",
       "generic": "Une erreur est survenue. Réessayez ou écrivez-nous sur WhatsApp.",
       "too_late": "Il reste moins de 24 h avant votre rendez-vous : pour l'annuler ou changer la date, écrivez-nous sur WhatsApp.",
-      "trial_used": "Tu as déjà profité de ton cours d'essai offert. Choisis « Cours normal » pour réserver."
+      "trial_used": "Tu as déjà fait ton cours d'essai. Choisis « Cours normal » pour réserver."
     },
     "events": {
       "title": "Prochains événements",
@@ -331,7 +332,8 @@
     "kind": {
       "question": "Quel cours veux-tu réserver ?",
       "trial": "Cours d'essai offert (seulement la première fois)",
-      "normal": "Cours normal ({{price}})"
+      "normal": "Cours normal ({{price}})",
+      "trialPaid": "Cours d'essai ({{price}}, seulement la première fois)"
     }
   },
   "lp": {

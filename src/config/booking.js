@@ -26,11 +26,11 @@ export const BOOKING = {
 // price en euros (0 = gratis), minutes = duración
 export const SERVICES = {
   dance: [
-    { key: 'intuitiveDance', price: 45, minutes: 45, online: true, freeTrial: true,
+    { key: 'intuitiveDance', price: 45, minutes: 45, online: true, freeTrial: true, trialPrice: 15,
       url: service('73ecbe7b-ae30-4e90-a0a4-e887201f2e33') },
-    { key: 'orientalIntuitive', price: 35, minutes: 45, online: true, freeTrial: true,
+    { key: 'orientalIntuitive', price: 35, minutes: 45, online: true, freeTrial: true, trialPrice: 15,
       url: service('b680ddc3-931e-440d-89e3-d5ca0ad3d495') },
-    { key: 'pilatesOnline', price: 60, minutes: 45, online: true, freeTrial: true,
+    { key: 'pilatesOnline', price: 60, minutes: 45, online: true, freeTrial: true, trialPrice: 15,
       url: service('aad8c50e-880d-41b4-b4ad-55c266877270') },
   ],
   care: [

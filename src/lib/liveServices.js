@@ -48,6 +48,7 @@ export function useLiveService(service) {
     minutes: row.minutes,
     online: row.online,
     freeTrial: row.free_trial,
+    trialPrice: Number(row.trial_price ?? 0),
     sessions: row.sessions,
   }
 }

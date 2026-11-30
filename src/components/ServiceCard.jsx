@@ -38,7 +38,11 @@ export function ServiceMeta({ service: base }) {
         {service.sessions > 1 && `${service.sessions} × `}{duration(service.minutes)} · <strong>{price(service.price)}</strong>
       </span>
       {service.online && <span className="tag">{t('book.online')}</span>}
-      {service.freeTrial && <span className="tag tag--gem">{t('book.freeTrial')}</span>}
+      {service.freeTrial && (
+        <span className="tag tag--gem">
+          {service.trialPrice > 0 ? t('book.trialPaid', { price: price(service.trialPrice) }) : t('book.freeTrial')}
+        </span>
+      )}
     </div>
   )
 }

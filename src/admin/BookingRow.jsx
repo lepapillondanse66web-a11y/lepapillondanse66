@@ -52,7 +52,7 @@ export default function BookingRow({ b, onChange, onDelete, showDate = false, tr
 
   // Borrar para siempre (solo reservas canceladas)
   async function remove() {
-    const extra = b.is_trial ? '\n\nEra una clase de prueba: al borrarla, esta persona podría volver a reservar una prueba gratis.' : ''
+    const extra = b.is_trial ? '\n\nEra una clase de prueba: al borrarla, esta persona podría volver a reservar una clase de prueba.' : ''
     if (!confirm(`¿Borrar definitivamente la reserva de ${b.client_name}? No se puede deshacer.${extra}`)) return
     setBusy(true)
     setMsg(null)
@@ -104,7 +104,7 @@ export default function BookingRow({ b, onChange, onDelete, showDate = false, tr
               <>
                 <dt>Clase de prueba</dt>
                 <dd>
-                  {b.is_trial ? 'Esta reserva es su clase de prueba gratis.' : ''}
+                  {b.is_trial ? `Esta reserva es su clase de prueba (${Number(b.price) > 0 ? money(b.price) : 'gratis'}).` : ''}
                   {others.length > 0 && (
                     <>{b.is_trial ? ' ⚠ ' : ''}Ya hizo {others.length === 1 ? 'una clase de prueba' : `${others.length} clases de prueba`}: {others.map((x) => `${fShort(x.starts_at)} (${x.client_name}, ${x.client_email})`).join('; ')}</>
                   )}

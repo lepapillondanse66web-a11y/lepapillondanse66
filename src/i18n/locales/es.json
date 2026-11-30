@@ -171,7 +171,8 @@
       "title": "Conozcámonos",
       "text": "Una primera llamada personalizada de 30 minutos, en vivo y sin costo, para responder tus dudas y elegir el acompañamiento que mejor te va.",
       "cta": "Reservar mi llamada gratis"
-    }
+    },
+    "trialPaid": "Clase de prueba: {{price}}"
   },
   "services": {
     "metaTitle": "Terapias holísticas, coaching y clases online | Le Papillon Danse 66",
@@ -180,7 +181,7 @@
     "motto": "Renacer • Brillar • Volar",
     "intro": "Sesiones para reconectar con tu intuición, soltar lo que te pesa y avanzar con confianza, online o en Perpignan.",
     "danceTitle": "Danza y movimiento",
-    "danceIntro": "Clases online para bailar desde casa, a tu ritmo. La primera clase es gratis.",
+    "danceIntro": "Clases online para bailar desde casa, a tu ritmo. Clase de prueba: 15 €.",
     "careTitle": "Terapias y acompañamiento",
     "careIntro": "Sesiones individuales guiadas por Sully, entre intuición, energía y transformación personal.",
     "howTitle": "Cómo reservar",
@@ -298,7 +299,7 @@
       "service_not_found": "Esta sesión ya no está disponible.",
       "generic": "Ocurrió un error. Probá de nuevo o escribinos por WhatsApp.",
       "too_late": "Faltan menos de 24 h para tu encuentro: para cancelar o cambiar la fecha, escribinos por WhatsApp.",
-      "trial_used": "Ya usaste tu clase de prueba gratis. Elegí \"Clase normal\" para reservar."
+      "trial_used": "Ya hiciste tu clase de prueba. Elegí \"Clase normal\" para reservar."
     },
     "events": {
       "title": "Próximos eventos",
@@ -331,7 +332,8 @@
     "kind": {
       "question": "¿Qué clase querés reservar?",
       "trial": "Clase de prueba gratis (solo la primera vez)",
-      "normal": "Clase normal ({{price}})"
+      "normal": "Clase normal ({{price}})",
+      "trialPaid": "Clase de prueba ({{price}}, solo la primera vez)"
     }
   },
   "lp": {

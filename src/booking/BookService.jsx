@@ -39,7 +39,7 @@ export default function BookService() {
   const text = isCall ? t('book.call.text') : t(`services.items.${key}.text`, { defaultValue: '' })
   // Precio y duración: los de la base (los que edita Zulgey) o los del sitio
   const meta = service
-    ? { price: Number(service.price), minutes: service.minutes, online: service.online, freeTrial: service.free_trial, sessions: service.sessions }
+    ? { price: Number(service.price), minutes: service.minutes, online: service.online, freeTrial: service.free_trial, trialPrice: Number(service.trial_price ?? 0), sessions: service.sessions }
     : findService(key)
 
   const price = usePrice()
@@ -116,7 +116,7 @@ export default function BookService() {
             </div>
             <h2 className="bk-step">{t('booking.details')}</h2>
             <BookingForm onSubmit={submit} submitLabel={t('booking.submit')}
-              trial={meta?.freeTrial && meta.price > 0 ? { price: price(meta.price) } : null} />
+              trial={meta?.freeTrial && meta.price > 0 ? { price: price(meta.price), trialPrice: meta.trialPrice > 0 ? price(meta.trialPrice) : null } : null} />
           </>
         ) : (
           <div className="bk-pick">

@@ -10,7 +10,7 @@ await db.exec(`
   create function auth.uid() returns uuid language sql stable as
     $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
   set timezone = 'UTC';`)
-for (const f of ['20261030000000_reservas', '20261031000000_reglas_zulgey', '20261118000000_clases_danza', '20261130000000_zona_horaria_alumna', '20261130010000_primera_clase_gratis', '20261130020000_clase_de_prueba'])
+for (const f of ['20261030000000_reservas', '20261031000000_reglas_zulgey', '20261118000000_clases_danza', '20261130000000_zona_horaria_alumna', '20261130010000_primera_clase_gratis', '20261130020000_clase_de_prueba', '20261130030000_prueba_paga'])
   await db.exec(readFileSync(new URL(`../migrations/${f}.sql`, import.meta.url), 'utf8'))
 
 const q = async (sql, p) => (await db.query(sql, p)).rows
@@ -34,7 +34,7 @@ const [b] = await q(`select * from create_booking('intuitiveDance', $1::timestam
 ok(a.is_class && b.is_class, 'dos alumnas reservan la misma clase')
 ok(Number(a.price) === 35 && a.status === 'pending_payment' && !a.is_trial, `clase normal se cobra → ${a.price} ${a.status}`)
 const [tr] = await q(`select * from create_booking('intuitiveDance', $1::timestamptz, 'Caro', 'c@m.com', '+33 6 11 22 33 44', 'es', '', true)`, [`${wed} 11:00 Europe/Paris`])
-ok(Number(tr.price) === 0 && tr.status === 'confirmed' && tr.is_trial, `clase de prueba gratis y marcada → ${tr.price} ${tr.status} ${tr.is_trial}`)
+ok(Number(tr.price) === 15 && tr.status === 'pending_payment' && tr.is_trial, `clase de prueba a 15 € y marcada → ${tr.price} ${tr.status} ${tr.is_trial}`)
 await err(`select * from create_booking('orientalIntuitive', $1::timestamptz, 'Caro', 'C@M.COM', '', 'es', '', true)`, [`${wed} 11:00 Europe/Paris`], 'trial_used', 'segunda prueba con el mismo email rechazada')
 await err(`select * from create_booking('orientalIntuitive', $1::timestamptz, 'Carolina', 'otro@m.com', '06 11 22 33 44', 'es', '', true)`, [`${wed} 11:00 Europe/Paris`], 'trial_used', 'segunda prueba con otro email pero el mismo teléfono rechazada')
 const [n2] = await q(`select * from create_booking('orientalIntuitive', $1::timestamptz, 'Caro', 'c@m.com', '', 'es', '', false)`, [`${wed} 11:00 Europe/Paris`])
