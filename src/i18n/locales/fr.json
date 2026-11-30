@@ -369,5 +369,10 @@
     ],
     "book": "Réserver ma place",
     "all": "Tous les cours et ateliers"
+  },
+  "reviews": {
+    "title": "Ce qu'en disent les élèves",
+    "leave": "Laisser un avis",
+    "stars": "{{n}} étoiles sur 5"
   }
 }

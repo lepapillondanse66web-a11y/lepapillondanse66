@@ -1,3 +1,7 @@
+# Opiniones: el QR impreso apunta a /avis, que abre directo la ventana para
+# dejar una opinión en la ficha de Google de Le Papillon Danse 66.
+/avis  https://search.google.com/local/writereview?placeid=ChIJo_toBBxvsBIRPbE9nelhvY8  302
+
 # Direcciones del sitio viejo de Wix → páginas nuevas (301 = mudanza permanente,
 # así Google pasa el posicionamiento de las páginas viejas a las nuevas)
 /portfolio-collections/portfolio/réservation-de-cours-en-ligne  /fr/reserver  301

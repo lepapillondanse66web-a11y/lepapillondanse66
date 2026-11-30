@@ -369,5 +369,10 @@
     ],
     "book": "Book my spot",
     "all": "All classes and workshops"
+  },
+  "reviews": {
+    "title": "What students say",
+    "leave": "Leave a review",
+    "stars": "{{n}} out of 5 stars"
   }
 }
