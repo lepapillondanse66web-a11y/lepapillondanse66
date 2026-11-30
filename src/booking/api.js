@@ -117,7 +117,8 @@ export async function fetchClosures() {
 
 // Paquetes mensuales activos (los que Zulgey prende en el panel)
 export async function fetchPackages() {
-  const { data, error } = await supabase.from('packages').select('key, mode, months, per_week, price').order('sort')
+  const { data, error } = await supabase.from('packages').select('key, mode, months, per_week, price')
+    .eq('active', true).gt('price', 0).order('sort')
   if (error) throw error
   return data
 }
