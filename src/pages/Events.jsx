@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Helmet } from 'react-helmet-async'
 import { EVENTS, SITE } from '../config/site'
 import OrnateButton from '../components/OrnateButton'
-import SafeImg from '../components/SafeImg'
+import Carousel from '../components/Carousel'
 import { pauseMusic } from '../lib/music'
 import { BOOKING_ENABLED } from '../config/booking'
 
@@ -53,13 +53,7 @@ export default function Events() {
       {gallery.length > 0 && (
         <>
           <h2 className="events__subtitle">{t('events.galleryTitle')}</h2>
-          <ul className="events__gallery">
-            {gallery.map((img) => (
-              <li key={img.src}>
-                <SafeImg src={img.src} alt={img.alt || ''} loading="lazy" />
-              </li>
-            ))}
-          </ul>
+          <Carousel images={gallery} label={t('events.galleryTitle')} />
         </>
       )}
 
