@@ -411,7 +411,7 @@
     "online": "cours en ligne",
     "title": "Forfait {{mode}} · {{months}}",
     "presencialTitle": "En salle, à Perpignan",
-    "presencialText": "Lundi 18:00–19:15 ou mercredi 11:00–12:00 (heure de France), à la Salle Sweet Om. Danse uniquement. De septembre à fin juin ; les vacances scolaires ne sont pas décomptées.",
+    "presencialText": "{{schedule}} (heure de France), à la Salle Sweet Om. Danse uniquement. De septembre à fin juin ; les vacances scolaires ne sont pas décomptées.",
     "onlineTitle": "En ligne, depuis chez vous",
     "onlineText": "Cours individuels, toute l’année et partout dans le monde. Vous choisissez quand commencer et Zulgey vous contacte pour fixer les jours et horaires.",
     "month1": "1 mois",
@@ -427,7 +427,7 @@
     "classLabel": "Cours",
     "question": "Que souhaitez-vous réserver ?",
     "trialName": "Cours d'essai",
-    "trialNote": "En salle à Perpignan · une seule fois · vous choisissez le jour et l’heure",
+    "trialNote": "En salle à Perpignan · une seule fois · l’horaire se fixe sur WhatsApp",
     "planName": "Forfait {{months}}",
     "where": "Où allez-vous suivre les cours ?",
     "otherOptions": "Voir les autres options (forfaits)",
@@ -453,6 +453,7 @@
       "5": "vendredi",
       "6": "samedi",
       "7": "dimanche"
-    }
+    },
+    "trialDays": "Cours d’essai en salle à Perpignan, le {{days}}. Après la réservation, vous fixez l’horaire avec Zulgey sur WhatsApp."
   }
 }

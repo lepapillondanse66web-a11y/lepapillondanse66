@@ -3,10 +3,10 @@ import { useTranslation } from 'react-i18next'
 import { usePrice } from '../components/ServiceCard'
 import Calendar from './Calendar'
 import { BookingForm, BookingSuccess } from './BookingForm'
-import { book, dayKey, fetchBlockedDays, fetchPackages, formatDay, formatTime, localLabel, tzName, visitorTz } from './api'
+import { book, dayKey, fetchBlockedDays, fetchClassSlots, fetchPackages, scheduleText, formatDay, formatTime, localLabel, tzName, visitorTz } from './api'
 
 // Opciones de una clase, dentro de su página de reserva:
-//   · clase de prueba (en la sala, con fecha) → onTrial() y sigue el calendario
+//   · clase de prueba (en la sala; día elegido, horario por WhatsApp) → onTrial()
 //   · plan de 1 / 3 meses, en la sala o online (según `modes`):
 //       sala   → elige su primera clase (lunes o miércoles) en el calendario
 //       online → elige desde qué día quiere empezar (días a convenir con Zulgey)
@@ -25,6 +25,10 @@ export default function DanceOptions({ classTitle, modes, days, trialPrice, onTr
   const [done, setDone] = useState(null)
 
   const [blocked, setBlocked] = useState(() => new Set())
+  // Horarios de la sala tal como están en el panel, para el texto de la opción
+  const [slots, setSlots] = useState([])
+  useEffect(() => { fetchClassSlots().then(setSlots) }, [])
+  const schedule = scheduleText(slots, lang)
   useEffect(() => {
     fetchBlockedDays(dayKey(Date.now() + 86400000), dayKey(Date.now() + 56 * 86400000)).then(setBlocked)
   }, [])
@@ -130,7 +134,7 @@ export default function DanceOptions({ classTitle, modes, days, trialPrice, onTr
                 className={`opt-card opt-card--wide ${mode === p.mode ? 'is-on' : ''}`}
                 onClick={() => { setMode(p.mode); setStart(null); setTime(null) }}>
                 <span className="opt-card__name">{t(`packs.${p.mode}Title`)}</span>
-                <span className="opt-card__note">{t(`packs.${p.mode}Text`)}</span>
+                <span className="opt-card__note">{t(`packs.${p.mode}Text`, { schedule })}</span>
                 {theory(p) && <span className="opt-card__note opt-card__gem">✦ {t('packs.theory')}</span>}
               </button>
             ))}
@@ -138,7 +142,7 @@ export default function DanceOptions({ classTitle, modes, days, trialPrice, onTr
         </>
       )}
       {current && current.packs.length === 1 && pack && (
-        <p className="info bk-text">{t(`packs.${pack.mode}Text`)}</p>
+        <p className="info bk-text">{t(`packs.${pack.mode}Text`, { schedule })}</p>
       )}
 
       {pack && (

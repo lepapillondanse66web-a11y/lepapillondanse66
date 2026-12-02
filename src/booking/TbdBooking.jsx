@@ -2,13 +2,14 @@ import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import Calendar from './Calendar'
 import { BookingForm, BookingSuccess } from './BookingForm'
-import { book, dayKey, fetchBlockedDays, formatDay, visitorTz } from './api'
+import { book, dayKey, fetchBlockedDays, fetchClosures, formatDay, visitorTz } from './api'
 
-// Turno online "a convenir": la persona elige el día (los que permite el servicio,
+// Turno "a convenir": la persona elige el día (los que permite el servicio,
 // ej. miércoles o sábado) y el horario lo arregla con Zulgey por WhatsApp.
+// Con `trial` es la clase de prueba en la sala: sin los días de vacaciones de la sala.
 const AHEAD = 60
 
-export default function TbdBooking({ serviceKey, title, weekdays }) {
+export default function TbdBooking({ serviceKey, title, weekdays, trial = false, onBack }) {
   const { t, i18n } = useTranslation()
   const lang = i18n.language
   const [blocked, setBlocked] = useState(null)
@@ -16,10 +17,19 @@ export default function TbdBooking({ serviceKey, title, weekdays }) {
   const [done, setDone] = useState(null)
 
   useEffect(() => {
-    fetchBlockedDays(dayKey(Date.now() + 86400000), dayKey(Date.now() + AHEAD * 86400000))
-      .then(setBlocked)
+    const from = dayKey(Date.now() + 86400000)
+    const to = dayKey(Date.now() + AHEAD * 86400000)
+    Promise.all([fetchBlockedDays(from, to), trial ? fetchClosures() : []])
+      .then(([b, closures]) => {
+        const all = new Set(b)
+        // Vacaciones de la sala: no hay clase de prueba
+        for (const z of closures) {
+          for (let d = new Date(`${z.starts_on}T12:00:00Z`); dayKey(d) <= z.ends_on; d.setUTCDate(d.getUTCDate() + 1)) all.add(dayKey(d))
+        }
+        setBlocked(all)
+      })
       .catch(() => setBlocked(new Set()))
-  }, [])
+  }, [trial])
 
   // Días posibles: desde mañana, solo los días de la semana permitidos (1 = lunes … 7 = domingo)
   const days = useMemo(() => {
@@ -36,20 +46,24 @@ export default function TbdBooking({ serviceKey, title, weekdays }) {
   const dayText = day ? `${formatDay(`${day}T12:00:00Z`, lang)} · ${t('tbd.time')}` : ''
 
   async function submit(values) {
-    const res = await book({ ...values, lang, tz: visitorTz(), serviceKey, day })
+    const res = await book({ ...values, lang, tz: visitorTz(), serviceKey, day, trial })
     setDone({ email: values.email, name: values.name, phone: values.phone, booking: res.booking })
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   if (done) {
     return <BookingSuccess title={t('booking.successTitle')} email={done.email} booking={done.booking}
-      what={title} start={dayText} name={done.name} phone={done.phone} />
+      what={trial ? `${title} (${t('booking.wa.trial')})` : title} start={dayText} name={done.name} phone={done.phone} />
   }
 
   return (
     <div className="tbd">
+      {onBack && (
+        <p className="bk-switch"><button type="button" className="bk-link" onClick={onBack}>
+          {lang === 'ar' ? '→' : '←'} {t('packs.otherOptions')}</button></p>
+      )}
       <h2 className="bk-step">{t('tbd.pickDay')}</h2>
-      <p className="bk-tz tbd__note">{t(weekdays.length >= 7 ? 'tbd.anyDay' : 'tbd.days', { days: weekdays.map((d) => t(`tbd.dow.${d}`)).join(` ${t('tbd.or')} `) })}</p>
+      <p className="bk-tz tbd__note">{t(trial ? 'tbd.trialDays' : weekdays.length >= 7 ? 'tbd.anyDay' : 'tbd.days', { days: [...weekdays].sort().map((d) => t(`tbd.dow.${d}`)).join(` ${t('tbd.or')} `) })}</p>
       {!days ? (
         <p className="bk-loading">{t('booking.loading')}</p>
       ) : (

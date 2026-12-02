@@ -12,7 +12,7 @@ const listeners = new Set()
 function load() {
   const url = import.meta.env.VITE_SUPABASE_URL
   const key = import.meta.env.VITE_SUPABASE_ANON_KEY
-  fetch(`${url}/rest/v1/services?select=key,price,minutes,online,free_trial,trial_price,sessions,tbd_days`, {
+  fetch(`${url}/rest/v1/services?select=key,price,minutes,online,free_trial,trial_price,sessions,tbd_days,plan_modes,trial_days`, {
     // Las claves nuevas (sb_publishable_…) van solo en apikey; las viejas (JWT) también en Authorization
     headers: key.startsWith('eyJ') ? { apikey: key, Authorization: `Bearer ${key}` } : { apikey: key },
   })
@@ -50,5 +50,7 @@ export function useLiveService(service) {
     freeTrial: row.free_trial,
     trialPrice: Number(row.trial_price ?? 0),
     sessions: row.sessions,
+    // Dónde se dan los planes de 1 y 3 meses (lo marca Zulgey en el panel)
+    plans: row.plan_modes?.length ? row.plan_modes : undefined,
   }
 }

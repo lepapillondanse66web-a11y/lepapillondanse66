@@ -163,3 +163,28 @@
 .adm-table th, .adm-table td { text-align: start; padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--a-line); }
 .adm-table th { font-weight: 600; font-size: 0.85rem; color: var(--a-purple); }
 .adm-tbd { flex-wrap: wrap; align-items: center; gap: .5rem .9rem; padding: .7rem .9rem; margin-block: .6rem; border-radius: 12px; background: rgb(255 243 196 / .6); border: 1px solid rgb(214 168 79 / .5); }
+
+/* Servicios: una tarjeta por servicio, en partes con título */
+.adm-svc { padding: 1.1rem 1.2rem 1.2rem; }
+.adm-svc + .adm-svc { margin-block-start: 1rem; }
+.adm-svc__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 0.6rem 1rem; margin-block-end: 0.4rem; }
+.adm-svc__name { margin: 0; font-size: 1.2rem; color: var(--a-purple); }
+.adm-svc__cat { font-size: 0.85rem; opacity: 0.7; }
+.adm-svc__part { border: 0; border-top: 1px solid var(--a-line); margin: 0.8rem 0 0; padding: 0.8rem 0 0; min-width: 0; }
+.adm-svc__part legend { float: left; width: 100%; padding: 0; margin-block-end: 0.5rem; font-weight: 700; font-size: 0.95rem; color: var(--a-plum); }
+.adm-svc__part legend + * { clear: left; }
+.adm-svc__save { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin-block-start: 1rem; }
+.adm-opts { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; align-items: end; }
+.adm-opts--col { flex-direction: column; align-items: start; }
+.adm-check input { width: 1.15rem; height: 1.15rem; accent-color: var(--a-purple); flex: none; }
+.adm-note { margin: 0.5rem 0 0; font-size: 0.9rem; opacity: 0.85; }
+.adm-field--short { width: 14rem; margin-block-start: 0.4rem; }
+.adm-days { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-block-start: 0.45rem; }
+.adm-day { position: relative; display: inline-flex; align-items: center; padding: 0.4rem 0.8rem; border: 1px solid var(--a-line); border-radius: 999px; background: #fff; font-size: 0.92rem; cursor: pointer; user-select: none; transition: background-color 150ms ease, border-color 150ms ease; }
+.adm-day input { position: absolute; opacity: 0; pointer-events: none; }
+.adm-day.is-on { background: var(--a-purple); border-color: var(--a-purple); color: #fff; font-weight: 600; }
+.adm-day:focus-within { outline: 2px solid var(--a-gold); outline-offset: 2px; }
+.adm-switch { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.8rem; border-radius: 999px; font-size: 0.9rem; font-weight: 600; background: #f6e3e6; color: var(--a-bad); cursor: pointer; }
+.adm-switch.is-on { background: #e1f2ea; color: var(--a-ok); }
+.adm-switch input { accent-color: var(--a-ok); width: 1.1rem; height: 1.1rem; }
+.adm-label { margin: 0.8rem 0 0; font-size: 0.9rem; font-weight: 600; }

@@ -411,7 +411,7 @@
     "online": "clases online",
     "title": "Paquete {{mode}} · {{months}}",
     "presencialTitle": "En la sala, en Perpignan",
-    "presencialText": "Lunes de 18:00 a 19:15 o miércoles de 11:00 a 12:00 (hora de Francia), en la Salle Sweet Om. Solo danza. De septiembre a fin de junio; las vacaciones escolares no se descuentan.",
+    "presencialText": "{{schedule}} (hora de Francia), en la Salle Sweet Om. Solo danza. De septiembre a fin de junio; las vacaciones escolares no se descuentan.",
     "onlineTitle": "Online, desde tu casa",
     "onlineText": "Clases individuales, todo el año y desde cualquier país. Elegís cuándo empezar y Zulgey te escribe para arreglar los días y horarios.",
     "month1": "1 mes",
@@ -427,7 +427,7 @@
     "classLabel": "Clase",
     "question": "¿Qué querés reservar?",
     "trialName": "Clase de prueba",
-    "trialNote": "En la sala de Perpignan · una sola vez · elegís día y hora",
+    "trialNote": "En la sala de Perpignan · una sola vez · el horario se arregla por WhatsApp",
     "planName": "Plan {{months}}",
     "where": "¿Dónde vas a tomar las clases?",
     "otherOptions": "Ver las otras opciones (planes)",
@@ -453,6 +453,7 @@
       "5": "viernes",
       "6": "sábados",
       "7": "domingos"
-    }
+    },
+    "trialDays": "Clase de prueba en la sala de Perpignan, los {{days}}. Después de reservar, arreglás el horario con Zulgey por WhatsApp."
   }
 }

@@ -69,10 +69,11 @@ Deno.serve(async (req) => {
         p_phone: phone, p_lang: lang, p_notes: notes,
       })
     : typeof body.serviceKey === 'string' && typeof body.day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(body.day)
-      // Turno online "a convenir": día elegido, el horario se arregla por WhatsApp
+      // Turno "a convenir" (online, o la clase de prueba en la sala): día elegido,
+      // el horario se arregla por WhatsApp
       ? db.rpc('create_booking_tbd', {
           p_service_key: body.serviceKey, p_day: body.day, p_name: name, p_email: email,
-          p_phone: phone, p_lang: lang, p_notes: notes,
+          p_phone: phone, p_lang: lang, p_notes: notes, p_trial: body.trial === true,
         })
     : typeof body.serviceKey === 'string' && typeof body.startsAt === 'string'
       ? db.rpc('create_booking', {

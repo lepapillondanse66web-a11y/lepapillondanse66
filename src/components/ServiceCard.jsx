@@ -1,4 +1,3 @@
-import { findService } from '../config/booking'
 import { useTranslation } from 'react-i18next'
 import BookLink from './BookLink'
 import { useLiveService } from '../lib/liveServices'
@@ -34,7 +33,7 @@ export function ServiceMeta({ service: base }) {
   const service = base?.key ? live : base
   if (!service) return null
   // Clases de danza: clase de prueba (en la sala) y planes de 1 / 3 meses
-  const modes = findService(service.key)?.plans
+  const modes = service.plans
   const plans = !!modes
   const salle = modes?.includes('presencial')
   return (

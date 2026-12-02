@@ -115,6 +115,22 @@ export async function fetchClosures() {
   return data
 }
 
+// Horarios fijos de la sala, tal como están en el panel (Horarios → Clases de danza)
+export async function fetchClassSlots() {
+  const { data, error } = await supabase.from('class_slots')
+    .select('weekday, start_time, end_time').order('weekday').order('start_time')
+  if (error) return []
+  return data
+}
+
+// "Lunes 18:00–19:15 · miércoles 11:00–12:00" en el idioma de la página
+export function scheduleText(slots, lang) {
+  const loc = lang === 'ar' ? 'ar' : lang
+  const dow = (n) => new Date(Date.UTC(2024, 0, n)).toLocaleDateString(loc, { weekday: 'long', timeZone: 'UTC' }) // 1/1/2024 fue lunes
+  const txt = slots.map((c) => `${dow(c.weekday)} ${c.start_time.slice(0, 5)}–${c.end_time.slice(0, 5)}`).join(' · ')
+  return txt.charAt(0).toUpperCase() + txt.slice(1)
+}
+
 // Días enteros sin turnos (vacaciones o viajes de Zulgey), para los planes online
 export async function fetchBlockedDays(from, to) {
   const { data, error } = await supabase.rpc('blocked_days', { p_from: from, p_to: to })

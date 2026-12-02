@@ -10,7 +10,7 @@ await db.exec(`
   create function auth.uid() returns uuid language sql stable as
     $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
   set timezone = 'UTC';`)
-for (const f of ['20261030000000_reservas', '20261031000000_reglas_zulgey', '20261118000000_clases_danza', '20261130000000_zona_horaria_alumna', '20261130010000_primera_clase_gratis', '20261130020000_clase_de_prueba', '20261130030000_prueba_paga', '20261130040000_vacaciones_presencial', '20261201000000_paquetes', '20261201010000_paquetes_inicio', '20261202000000_dias_sin_online', '20261202010000_turnos_a_convenir'])
+for (const f of ['20261030000000_reservas', '20261031000000_reglas_zulgey', '20261118000000_clases_danza', '20261130000000_zona_horaria_alumna', '20261130010000_primera_clase_gratis', '20261130020000_clase_de_prueba', '20261130030000_prueba_paga', '20261130040000_vacaciones_presencial', '20261201000000_paquetes', '20261201010000_paquetes_inicio', '20261202000000_dias_sin_online', '20261202010000_turnos_a_convenir', '20261202020000_panel_servicios'])
   await db.exec(readFileSync(new URL(`../migrations/${f}.sql`, import.meta.url), 'utf8'))
 
 const q = async (sql, p) => (await db.query(sql, p)).rows
@@ -80,6 +80,23 @@ const c1 = await tb('call', thu)
 ok(c1.time_tbd && c1.status === 'confirmed', 'la llamada gratis cualquier día, confirmada')
 await err(`select * from create_booking_tbd('call', '2026-12-24', 'T', 't@m.com', '', 'es', '')`, [], 'slot_unavailable', 'nada en los días bloqueados (vacaciones)')
 await err(`select * from create_booking_tbd('intuitiveDance', $1, 'T', 't@m.com', '', 'es', '')`, [wed], 'invalid_input', 'las clases de danza siguen con su calendario')
+
+// Clase de prueba en la sala: lunes o miércoles, horario por WhatsApp
+const lun = nextD(1)
+const trial = async (key, day, email) => (await q(`select * from create_booking_tbd($1, $2, 'P', $3, '', 'es', '', true)`, [key, day, email]))[0]
+const p1t = await trial('intuitiveDance', lun, 'p1@m.com')
+ok(p1t.is_trial && p1t.time_tbd && Number(p1t.price) === 15 && p1t.status === 'pending_payment', `prueba el lunes ${lun}: 15 €, a convenir`)
+ok(!!(await trial('orientalIntuitive', wed, 'p2@m.com')).id, 'prueba de oriental el miércoles')
+await err(`select * from create_booking_tbd('intuitiveDance', $1, 'P', 'p3@m.com', '', 'es', '', true)`, [thu], 'slot_unavailable', 'prueba un jueves no')
+await err(`select * from create_booking_tbd('intuitiveDance', $1, 'P', 'P1@m.com', '', 'es', '', true)`, [wed], 'trial_used', 'una sola prueba por persona')
+await err(`select * from create_booking_tbd('intuitiveDance', '2026-12-21', 'P', 'p4@m.com', '', 'es', '', true)`, [], 'slot_unavailable', 'sin prueba en las vacaciones de la sala')
+await err(`select * from create_booking_tbd('pilatesOnline', $1, 'P', 'p5@m.com', '', 'es', '', true)`, [lun], 'invalid_input', 'preparación corporal no tiene prueba')
+await err(`update services set trial_days = '{8}' where key = 'tarot'`, [], 'check', 'no se puede guardar un día que no existe')
+const modes = await q(`select key, plan_modes from services where plan_modes is not null order by sort`)
+ok(modes.length === 3, `planes: ${modes.map((m) => m.key + ' ' + m.plan_modes).join(' · ')}`)
+await db.exec('set role anon')
+ok((await q(`select count(*)::int n from class_slots`))[0].n >= 2, 'los horarios de la sala se pueden leer desde la página')
+await q('reset role')
 
 console.log(fails ? `\n${fails} fallas` : '\nTodo bien')
 process.exit(fails ? 1 : 0)

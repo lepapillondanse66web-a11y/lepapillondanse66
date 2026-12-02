@@ -46,12 +46,13 @@ export default function BookService() {
   const text = isCall ? t('book.call.text') : t(`services.items.${key}.text`, { defaultValue: '' })
   // Precio y duración: los de la base (los que edita Zulgey) o los del sitio
   const meta = service
-    ? { key, price: Number(service.price), minutes: service.minutes, online: service.online, freeTrial: service.free_trial, trialPrice: Number(service.trial_price ?? 0), sessions: service.sessions }
+    ? { key, price: Number(service.price), minutes: service.minutes, online: service.online, freeTrial: service.free_trial, trialPrice: Number(service.trial_price ?? 0), sessions: service.sessions, plans: service.plan_modes?.length ? service.plan_modes : undefined }
     : findService(key)
 
   const price = usePrice()
-  // Clases de danza: primero se elige clase de prueba o plan de 1 / 3 meses
-  const modes = findService(key)?.plans
+  // Clases de danza: primero se elige clase de prueba o plan de 1 / 3 meses.
+  // Dónde se dan los planes lo marca Zulgey en el panel (plan_modes)
+  const modes = service ? (service.plan_modes?.length ? service.plan_modes : null) : findService(key)?.plans
   const withPlans = !!modes
   const hasTrial = !!(meta?.freeTrial && meta.trialPrice > 0)
   const tz = visitorTz()
@@ -104,6 +105,9 @@ export default function BookService() {
             trial={meta?.freeTrial && meta.price > 0 && Number(done.booking?.price) === 0} />
         ) : service?.tbd_days?.length ? (
           <TbdBooking serviceKey={key} title={title} weekdays={service.tbd_days} />
+        ) : trialChosen && service?.trial_days?.length ? (
+          <TbdBooking key="trial" serviceKey={key} title={title} weekdays={service.trial_days} trial
+            onBack={() => setTrialChosen(false)} />
         ) : withPlans && !trialChosen ? (
           <DanceOptions serviceKey={key} classTitle={title} modes={modes} days={days}
             trialPrice={hasTrial ? meta.trialPrice : null} onTrial={() => setTrialChosen(true)} />

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useCallback, useEffect, useState } from 'react'
 import { supabase } from '../booking/api'
 import BookingRow from './BookingRow'
@@ -32,8 +33,9 @@ export default function Events() {
         </button>
       </div>
       <p className="adm-help">
-        Clases gratis de prueba, talleres, haflas… Cada evento tiene un cupo; cuando se llena, en el sitio aparece
-        «Complet». Si es pago, la inscripción queda pendiente de pago como cualquier reserva.
+        Talleres, haflas, stages… Cada evento tiene un cupo; cuando se llena, en el sitio aparece «Complet».
+        Si es pago, la inscripción queda pendiente de pago como cualquier reserva. (Las clases de prueba no van
+        acá: se configuran en <Link to="/admin/servicios">Servicios</Link>.)
       </p>
 
       {editing && (
