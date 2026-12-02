@@ -172,7 +172,7 @@
       "text": "A first personalised 30-minute call, live and free of charge, to answer your questions and choose the guidance that suits you.",
       "cta": "Book my free call"
     },
-    "trialPaid": "Trial class: {{price}}",
+    "trialPaid": "Studio trial class: {{price}}",
     "plansTag": "1- and 3-month plans",
     "classLength": "1 h – 1 h 15",
     "salleOnline": "Studio or online"
@@ -427,7 +427,7 @@
     "classLabel": "Class",
     "question": "What would you like to book?",
     "trialName": "Trial class",
-    "trialNote": "Once only · you choose the day and time",
+    "trialNote": "In the studio in Perpignan · once only · you choose the day and time",
     "planName": "{{months}} plan",
     "where": "Where will you take the classes?",
     "otherOptions": "See the other options (plans)",

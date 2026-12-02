@@ -172,7 +172,7 @@
       "text": "Un premier appel personnalisé de 30 minutes, en direct et sans frais, pour répondre à vos questions et choisir l'accompagnement qui vous correspond.",
       "cta": "Réserver mon appel gratuit"
     },
-    "trialPaid": "Cours d'essai : {{price}}",
+    "trialPaid": "Cours d'essai en salle : {{price}}",
     "plansTag": "Forfaits 1 et 3 mois",
     "classLength": "1 h – 1 h 15",
     "salleOnline": "En salle ou en ligne"
@@ -427,7 +427,7 @@
     "classLabel": "Cours",
     "question": "Que souhaitez-vous réserver ?",
     "trialName": "Cours d'essai",
-    "trialNote": "Une seule fois · vous choisissez le jour et l’heure",
+    "trialNote": "En salle à Perpignan · une seule fois · vous choisissez le jour et l’heure",
     "planName": "Forfait {{months}}",
     "where": "Où allez-vous suivre les cours ?",
     "otherOptions": "Voir les autres options (forfaits)",

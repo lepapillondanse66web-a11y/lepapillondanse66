@@ -172,7 +172,7 @@
       "text": "Una primera llamada personalizada de 30 minutos, en vivo y sin costo, para responder tus dudas y elegir el acompañamiento que mejor te va.",
       "cta": "Reservar mi llamada gratis"
     },
-    "trialPaid": "Clase de prueba: {{price}}",
+    "trialPaid": "Clase de prueba en la sala: {{price}}",
     "plansTag": "Planes de 1 y 3 meses",
     "classLength": "1 h – 1 h 15",
     "salleOnline": "En la sala u online"
@@ -427,7 +427,7 @@
     "classLabel": "Clase",
     "question": "¿Qué querés reservar?",
     "trialName": "Clase de prueba",
-    "trialNote": "Una sola vez · elegís día y hora",
+    "trialNote": "En la sala de Perpignan · una sola vez · elegís día y hora",
     "planName": "Plan {{months}}",
     "where": "¿Dónde vas a tomar las clases?",
     "otherOptions": "Ver las otras opciones (planes)",
