@@ -1954,3 +1954,12 @@ p { margin: 0 0 1em; }
 
 /* Subtítulos (Galería, Próximos eventos, secciones de Reservar): el mismo filete con gema, más chico */
 .events__subtitle::after { width: min(240px, 60%); height: 14px; margin-top: .35em; }
+
+/* Notas chicas (ej. aviso de las terapias en Reservar): sobre un velo crema, así se leen encima del mar */
+.info--small {
+  opacity: 1; color: var(--plum);
+  width: fit-content; max-width: min(46ch, 92%); padding: 0.7em 1.3em;
+  background: rgb(255 250 244 / 0.82); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  border: 1px solid rgb(214 168 79 / 0.55); border-radius: 18px;
+  box-shadow: 0 6px 20px rgb(61 36 76 / 0.1);
+}

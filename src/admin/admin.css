@@ -162,3 +162,4 @@
 .adm-table { width: 100%; border-collapse: collapse; margin-block: 0.6rem 1rem; }
 .adm-table th, .adm-table td { text-align: start; padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--a-line); }
 .adm-table th { font-weight: 600; font-size: 0.85rem; color: var(--a-purple); }
+.adm-tbd { flex-wrap: wrap; align-items: center; gap: .5rem .9rem; padding: .7rem .9rem; margin-block: .6rem; border-radius: 12px; background: rgb(255 243 196 / .6); border: 1px solid rgb(214 168 79 / .5); }

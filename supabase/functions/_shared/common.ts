@@ -46,6 +46,7 @@ export type Booking = {
   lang: Lang
   notes: string | null
   client_tz?: string | null
+  time_tbd?: boolean
   cancel_token: string
   created_at: string
 }

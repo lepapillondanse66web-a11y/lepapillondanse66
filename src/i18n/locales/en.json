@@ -189,9 +189,9 @@
     "careIntro": "One-to-one sessions guided by Sully, between intuition, energy and personal transformation.",
     "howTitle": "How to book",
     "how": [
-      "Choose your session and book your time online.",
+      "Choose your session and the day that suits you.",
       "You receive a confirmation email.",
-      "Message Zulgey on WhatsApp to pay in advance by bank transfer: unpaid bookings are cancelled."
+      "Message Zulgey on WhatsApp to arrange the time and pay in advance by bank transfer: unpaid bookings are cancelled."
     ],
     "disclaimer": "These holistic sessions do not replace medical advice or treatment.",
     "items": {
@@ -438,5 +438,21 @@
     "pickFirst": "Choose your first class",
     "pickStart": "When would you like to start?",
     "onlineTime": "Days and times for online classes are arranged with Zulgey on WhatsApp."
+  },
+  "tbd": {
+    "pickDay": "Choose the day",
+    "time": "time to be arranged with Zulgey on WhatsApp",
+    "days": "Online sessions on {{days}}. After booking, you arrange the time with Zulgey on WhatsApp.",
+    "anyDay": "Any day. After booking, you arrange the time with Zulgey on WhatsApp.",
+    "or": "or",
+    "dow": {
+      "1": "Mondays",
+      "2": "Tuesdays",
+      "3": "Wednesdays",
+      "4": "Thursdays",
+      "5": "Fridays",
+      "6": "Saturdays",
+      "7": "Sundays"
+    }
   }
 }

@@ -36,6 +36,7 @@ const T = {
     cancelledIntro: 'Votre réservation a bien été annulée.',
     rebook: 'Vous pouvez réserver un nouveau créneau quand vous le souhaitez :',
     rebookBtn: 'Réserver',
+    tbdTime: 'horaire à convenir avec Zulgey sur WhatsApp',
     pkTitle: 'Forfait {mode} · {months}',
     pkSalle: 'cours en salle', pkOnline: 'cours en ligne',
     pkMonth1: '1 mois', pkMonths: '{n} mois',
@@ -82,6 +83,7 @@ const T = {
     cancelledIntro: 'Tu reserva fue cancelada.',
     rebook: 'Podés reservar un nuevo horario cuando quieras:',
     rebookBtn: 'Reservar',
+    tbdTime: 'horario a convenir con Zulgey por WhatsApp',
     pkTitle: 'Plan {months} · {mode}',
     pkSalle: 'clases en la sala', pkOnline: 'clases online',
     pkMonth1: '1 mes', pkMonths: '{n} meses',
@@ -128,6 +130,7 @@ const T = {
     cancelledIntro: 'Your booking has been cancelled.',
     rebook: 'You can book a new time whenever you like:',
     rebookBtn: 'Book',
+    tbdTime: 'time to be arranged with Zulgey on WhatsApp',
     pkTitle: '{months} plan · {mode}',
     pkSalle: 'studio classes', pkOnline: 'online classes',
     pkMonth1: '1 month', pkMonths: '{n} months',
@@ -174,6 +177,7 @@ const T = {
     cancelledIntro: 'تم إلغاء حجزك.',
     rebook: 'يمكنك حجز موعد جديد متى شئتِ:',
     rebookBtn: 'احجزي',
+    tbdTime: 'الموعد يُحدَّد مع زولغي عبر واتساب',
     pkTitle: 'باقة {mode} · {months}',
     pkSalle: 'دروس في القاعة', pkOnline: 'دروس عبر الإنترنت',
     pkMonth1: 'شهر واحد', pkMonths: '{n} أشهر',
@@ -213,6 +217,14 @@ export function formatDate(iso: string, lang: Lang, tz: string, style: 'full' | 
 
 const money = (n: number) => `${amountText(n)} €`
 
+const dateOnly = (iso: string, lang: Lang, tz: string, style: 'full' | 'short' = 'full') =>
+  new Intl.DateTimeFormat(locale(lang), { timeZone: tz, dateStyle: style === 'full' ? 'full' : 'medium' }).format(new Date(iso))
+
+// Fecha y hora de la reserva; si el horario es "a convenir", solo el día
+function whenText(b: Full['booking'], t: Dict, tz: string) {
+  return b.time_tbd ? `${dateOnly(b.starts_at, b.lang, tz)} · ${t.tbdTime}` : `${formatDate(b.starts_at, b.lang, tz)} (${t.tz})`
+}
+
 // ---------------------------------------------------------------------------
 // Diseño del email (colores del sitio: dorado y turquesa)
 // ---------------------------------------------------------------------------
@@ -237,10 +249,10 @@ function details(f: Full, t: Dict) {
   const { booking: b, settings: s } = f
   const lang = b.lang
   const rows: [string, string][] = [
-    [t.when, `${formatDate(b.starts_at, lang, s.timezone)} (${t.tz})`],
+    [t.when, whenText(b, t, s.timezone)],
   ]
   // Si reservó desde otro país: también la hora en su zona
-  if (b.client_tz && formatDate(b.starts_at, lang, b.client_tz) !== formatDate(b.starts_at, lang, s.timezone)) {
+  if (!b.time_tbd && b.client_tz && formatDate(b.starts_at, lang, b.client_tz) !== formatDate(b.starts_at, lang, s.timezone)) {
     const place = b.client_tz.split('/').pop()!.replace(/_/g, ' ')
     rows.push([t.yourTime, `${formatDate(b.starts_at, lang, b.client_tz)} (${place})`])
   }
@@ -262,7 +274,7 @@ function payBlock(f: Full, t: Dict, intro: string) {
   const b = f.booking
   return payButtons(t, intro, f.settings.paypal_url, b.price, [
     title(f),
-    `${t.when}: ${formatDate(b.starts_at, b.lang, f.settings.timezone)} (${t.tz})`,
+    `${t.when}: ${whenText(b, t, f.settings.timezone)}`,
   ], b)
 }
 
@@ -362,10 +374,10 @@ const LANG_ES: Record<Lang, string> = { fr: 'francés', es: 'español', en: 'ing
 export function adminEmail(f: Full, kind: 'new' | 'cancelled' | 'unpaid'): Mail {
   const b = f.booking
   const name = f.title.es || f.title.fr || ''
-  const date = formatDate(b.starts_at, 'es', f.settings.timezone)
+  const date = b.time_tbd ? dateOnly(b.starts_at, 'es', f.settings.timezone) : formatDate(b.starts_at, 'es', f.settings.timezone)
   const rows: [string, string][] = [
     [f.isEvent ? 'Evento' : 'Servicio', f.sessions > 1 ? `${name} (paquete de ${f.sessions} sesiones)` : name],
-    ['Fecha', `${date} (hora de Francia)`],
+    ['Fecha', b.time_tbd ? `${date} · horario a convenir: escribile por WhatsApp y fijá la hora en el panel` : `${date} (hora de Francia)`],
     ['Clienta', b.client_name],
     ['Email', b.client_email],
     ['Teléfono', b.client_phone ?? '—'],
@@ -388,7 +400,7 @@ export function adminEmail(f: Full, kind: 'new' | 'cancelled' | 'unpaid'): Mail 
     ${button(`${site}/admin`, 'Abrir el panel')}`
   return {
     to: f.settings.admin_email,
-    subject: `${{ new: 'Nueva reserva', cancelled: 'Reserva cancelada', unpaid: 'Sin pagar' }[kind]}: ${name} · ${formatDate(b.starts_at, 'es', f.settings.timezone, 'short')} · ${b.client_name}`,
+    subject: `${{ new: 'Nueva reserva', cancelled: 'Reserva cancelada', unpaid: 'Sin pagar' }[kind]}: ${name} · ${b.time_tbd ? dateOnly(b.starts_at, 'es', f.settings.timezone, 'short') + ' (a convenir)' : formatDate(b.starts_at, 'es', f.settings.timezone, 'short')} · ${b.client_name}`,
     html: layout('es', body),
     replyTo: b.client_email,
   }

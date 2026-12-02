@@ -189,9 +189,9 @@
     "careIntro": "Des séances individuelles guidées par Sully, entre intuition, énergie et transformation personnelle.",
     "howTitle": "Comment réserver",
     "how": [
-      "Choisissez votre séance et réservez votre horaire en ligne.",
+      "Choisissez votre séance et le jour qui vous convient.",
       "Vous recevez un email de confirmation.",
-      "Écrivez à Zulgey sur WhatsApp pour payer à l'avance par virement : sans paiement, la réservation est annulée."
+      "Écrivez à Zulgey sur WhatsApp pour fixer l’horaire et payer à l’avance par virement : sans paiement, la réservation est annulée."
     ],
     "disclaimer": "Ces accompagnements holistiques ne remplacent pas un avis ou un traitement médical.",
     "items": {
@@ -438,5 +438,21 @@
     "pickFirst": "Choisissez votre premier cours",
     "pickStart": "À partir de quand voulez-vous commencer ?",
     "onlineTime": "Les jours et horaires des cours en ligne se fixent avec Zulgey par WhatsApp."
+  },
+  "tbd": {
+    "pickDay": "Choisissez le jour",
+    "time": "horaire à convenir avec Zulgey sur WhatsApp",
+    "days": "Séances en ligne le {{days}}. Après la réservation, vous fixez l’horaire avec Zulgey sur WhatsApp.",
+    "anyDay": "N’importe quel jour. Après la réservation, vous fixez l’horaire avec Zulgey sur WhatsApp.",
+    "or": "ou",
+    "dow": {
+      "1": "lundi",
+      "2": "mardi",
+      "3": "mercredi",
+      "4": "jeudi",
+      "5": "vendredi",
+      "6": "samedi",
+      "7": "dimanche"
+    }
   }
 }

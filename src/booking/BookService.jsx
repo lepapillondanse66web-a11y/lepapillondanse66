@@ -7,6 +7,7 @@ import { findService } from '../config/booking'
 import Calendar from './Calendar'
 import { BookingForm, BookingSuccess } from './BookingForm'
 import DanceOptions from './Packages'
+import TbdBooking from './TbdBooking'
 import { book, dayKey, fetchClosures, fetchService, fetchSlots, formatDay, formatTime, localLabel, sameOffset, tzName, visitorTz } from './api'
 
 // /:lang/reserver/:key → elegir día, horario y completar datos
@@ -101,6 +102,8 @@ export default function BookService() {
           <BookingSuccess email={done.email} booking={done.booking} slot={done.slot}
             name={done.name} phone={done.phone} what={done.trial ? `${title} (${t('booking.wa.trial')})` : title}
             trial={meta?.freeTrial && meta.price > 0 && Number(done.booking?.price) === 0} />
+        ) : service?.tbd_days?.length ? (
+          <TbdBooking serviceKey={key} title={title} weekdays={service.tbd_days} />
         ) : withPlans && !trialChosen ? (
           <DanceOptions serviceKey={key} classTitle={title} modes={modes} days={days}
             trialPrice={hasTrial ? meta.trialPrice : null} onTrial={() => setTrialChosen(true)} />

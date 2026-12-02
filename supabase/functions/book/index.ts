@@ -1,6 +1,7 @@
 // POST /functions/v1/book
 // Reserva de un servicio o inscripción a un evento desde el sitio.
 // Body: { serviceKey, startsAt }, { eventId } o { packageKey } (paquete mensual), más
+//       o { serviceKey, day } (turno online con horario a convenir por WhatsApp)
 //       { name, email, phone?, notes?, lang, tz?, trial?, startsOn? (planes), website (trampa anti-spam, vacío) }
 import { admin, clean, cors, errorCode, isEmail, json, LANGS, loadFull, loadPackage, paypalLink } from '../_shared/common.ts'
 import { sendAll } from '../_shared/email.ts'
@@ -67,6 +68,12 @@ Deno.serve(async (req) => {
         p_event_id: body.eventId, p_name: name, p_email: email,
         p_phone: phone, p_lang: lang, p_notes: notes,
       })
+    : typeof body.serviceKey === 'string' && typeof body.day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(body.day)
+      // Turno online "a convenir": día elegido, el horario se arregla por WhatsApp
+      ? db.rpc('create_booking_tbd', {
+          p_service_key: body.serviceKey, p_day: body.day, p_name: name, p_email: email,
+          p_phone: phone, p_lang: lang, p_notes: notes,
+        })
     : typeof body.serviceKey === 'string' && typeof body.startsAt === 'string'
       ? db.rpc('create_booking', {
           p_service_key: body.serviceKey, p_starts_at: body.startsAt, p_name: name,

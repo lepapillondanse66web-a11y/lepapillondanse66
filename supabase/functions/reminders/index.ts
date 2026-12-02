@@ -24,6 +24,7 @@ Deno.serve(async (req) => {
     .select('id, created_at, starts_at, status')
     .is('reminder_sent_at', null)
     .neq('status', 'cancelled')
+    .eq('time_tbd', false) // sin horario fijo todavía: no hay recordatorio
     .gt('starts_at', now.toISOString())
     .lte('starts_at', limit.toISOString())
     .limit(50)

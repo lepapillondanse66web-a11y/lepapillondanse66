@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { supabase, notify } from '../booking/api'
-import { STATUS, errText, fShort, fTime, money, nameOf, waLink } from './util'
+import { STATUS, dateInput, errText, fShort, fTime, money, nameOf, parisToIso, waLink } from './util'
 
 const LANG = { fr: 'Francés', es: 'Español', en: 'Inglés', ar: 'Árabe' }
 
@@ -65,6 +65,29 @@ export default function BookingRow({ b, onChange, onDelete, showDate = false, tr
     }
   }
 
+  // Turno "a convenir": Zulgey fija el horario cuando lo arregla por WhatsApp
+  const [fixDate, setFixDate] = useState(dateInput(b.starts_at))
+  const [fixTime, setFixTime] = useState('')
+  async function fixHour() {
+    if (!fixTime) return setMsg({ error: 'Poné la hora.' })
+    const start = parisToIso(fixDate, fixTime)
+    const len = new Date(b.ends_at) - new Date(b.starts_at)
+    const tell = confirm('¿Le mando a la clienta el email de confirmación con el día y la hora?')
+    setBusy(true)
+    setMsg(null)
+    const { data, error } = await supabase.from('bookings')
+      .update({ starts_at: start, ends_at: new Date(Date.parse(start) + len).toISOString(), time_tbd: false })
+      .eq('id', b.id).select('*, service:services(key, name), event:events(title)').single()
+    if (error) setMsg({ error: errText(error) })
+    else {
+      onChange(data)
+      if (tell) {
+        try { await notify(b.id, 'confirmation'); setMsg({ ok: 'Horario guardado y email enviado.' }) } catch { setMsg({ error: 'El horario se guardó, pero no se pudo enviar el email.' }) }
+      } else setMsg({ ok: 'Horario guardado.' })
+    }
+    setBusy(false)
+  }
+
   async function resend() {
     setBusy(true)
     setMsg(null)
@@ -80,7 +103,9 @@ export default function BookingRow({ b, onChange, onDelete, showDate = false, tr
   return (
     <li className={`adm-bk adm-bk--${st.tone}`}>
       <button className="adm-bk__head" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
-        <span className="adm-bk__time">{showDate ? fShort(b.starts_at) : `${fTime(b.starts_at)}–${fTime(b.ends_at)}`}</span>
+        <span className="adm-bk__time">{b.time_tbd
+          ? (showDate ? `${new Date(b.starts_at).toLocaleDateString('es-AR', { day: 'numeric', month: 'short', timeZone: 'Europe/Paris' })} · a convenir` : 'Horario a convenir')
+          : showDate ? fShort(b.starts_at) : `${fTime(b.starts_at)}–${fTime(b.ends_at)}`}</span>
         <span className="adm-bk__who">
           <strong>{b.client_name}</strong>
           <small>
@@ -116,6 +141,14 @@ export default function BookingRow({ b, onChange, onDelete, showDate = false, tr
             {b.paid_at && <><dt>Pagó</dt><dd>{fShort(b.paid_at)}</dd></>}
             {b.reminder_sent_at && <><dt>Recordatorio</dt><dd>enviado {fShort(b.reminder_sent_at)}</dd></>}
           </dl>
+          {b.time_tbd && b.status !== 'cancelled' && (
+            <div className="adm-inline adm-tbd">
+              <strong>Horario a convenir.</strong> Cuando lo arreglen por WhatsApp:
+              <label>Día <input type="date" value={fixDate} onChange={(e) => setFixDate(e.target.value)} /></label>
+              <label>Hora (Francia) <input type="time" value={fixTime} onChange={(e) => setFixTime(e.target.value)} /></label>
+              <button className="adm-btn adm-btn--main" disabled={busy} onClick={fixHour}>Fijar horario</button>
+            </div>
+          )}
           <div className="adm-actions">
             {b.status === 'pending_payment' && (
               <button className="adm-btn adm-btn--main" disabled={busy}

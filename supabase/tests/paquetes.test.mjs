@@ -10,7 +10,7 @@ await db.exec(`
   create function auth.uid() returns uuid language sql stable as
     $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
   set timezone = 'UTC';`)
-for (const f of ['20261030000000_reservas', '20261031000000_reglas_zulgey', '20261118000000_clases_danza', '20261130000000_zona_horaria_alumna', '20261130010000_primera_clase_gratis', '20261130020000_clase_de_prueba', '20261130030000_prueba_paga', '20261130040000_vacaciones_presencial', '20261201000000_paquetes', '20261201010000_paquetes_inicio', '20261202000000_dias_sin_online'])
+for (const f of ['20261030000000_reservas', '20261031000000_reglas_zulgey', '20261118000000_clases_danza', '20261130000000_zona_horaria_alumna', '20261130010000_primera_clase_gratis', '20261130020000_clase_de_prueba', '20261130030000_prueba_paga', '20261130040000_vacaciones_presencial', '20261201000000_paquetes', '20261201010000_paquetes_inicio', '20261202000000_dias_sin_online', '20261202010000_turnos_a_convenir'])
   await db.exec(readFileSync(new URL(`../migrations/${f}.sql`, import.meta.url), 'utf8'))
 
 const q = async (sql, p) => (await db.query(sql, p)).rows
@@ -67,6 +67,19 @@ ok((await q(`select free_trial from services where key='pilatesOnline'`))[0].fre
 const bd = (await q(`select d::text from blocked_days('2026-12-18', '2027-01-05') d`)).map((r) => Object.values(r)[0])
 ok(bd[0] === '2026-12-20' && bd.at(-1) === '2027-01-03' && bd.length === 15, `sin turnos del 20/12 al 3/1 → ${bd[0]} … ${bd.at(-1)} (${bd.length} días)`)
 ok((await q(`select count(*)::int n from available_slots('tarot', '2026-12-21', '2027-01-02')`))[0].n === 0, 'las sesiones online no se pueden reservar en esas fechas')
+
+// Turnos online a convenir: terapias miércoles o sábado, llamada cualquier día
+const nextD = (dow, after = 1) => { const d = new Date(); d.setUTCDate(d.getUTCDate() + after); while (d.getUTCDay() !== dow) d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10) }
+const wed = nextD(3), sat = nextD(6), thu = nextD(4)
+const tb = async (key, day) => (await q(`select * from create_booking_tbd($1, $2, 'T', 't@m.com', '', 'es', '')`, [key, day]))[0]
+const t1 = await tb('tarot', wed)
+ok(t1.time_tbd && t1.status === 'pending_payment' && Number(t1.price) === 40, `tarot el miércoles ${wed}: pendiente de pago, horario a convenir`)
+ok(!!(await tb('tarot', sat)).id, 'tarot el sábado también')
+await err(`select * from create_booking_tbd('tarot', $1, 'T', 't@m.com', '', 'es', '')`, [thu], 'slot_unavailable', 'tarot un jueves no')
+const c1 = await tb('call', thu)
+ok(c1.time_tbd && c1.status === 'confirmed', 'la llamada gratis cualquier día, confirmada')
+await err(`select * from create_booking_tbd('call', '2026-12-24', 'T', 't@m.com', '', 'es', '')`, [], 'slot_unavailable', 'nada en los días bloqueados (vacaciones)')
+await err(`select * from create_booking_tbd('intuitiveDance', $1, 'T', 't@m.com', '', 'es', '')`, [wed], 'invalid_input', 'las clases de danza siguen con su calendario')
 
 console.log(fails ? `\n${fails} fallas` : '\nTodo bien')
 process.exit(fails ? 1 : 0)
