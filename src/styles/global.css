@@ -1629,7 +1629,7 @@ p { margin: 0 0 1em; }
 /* 1. Títulos: sin negrita falsa, más espaciado, filete dorado con gema */
 .block__title, .closing__title { font-weight: 400 !important; letter-spacing: .07em; text-wrap: balance; }
 @media (min-width: 821px) { .block__title { font-size: clamp(2.1rem, 3.1vw, 4.4rem) !important; } }
-.block__title::after {
+.block__title::after, .events__subtitle::after {
   content: ''; display: block; width: min(380px, 70%); height: 20px; margin: .5em auto 0;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 14'%3E%3Cdefs%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='260' y2='0'%3E%3Cstop offset='0' stop-color='%23c9a24a' stop-opacity='0'/%3E%3Cstop offset='.25' stop-color='%23c9a24a'/%3E%3Cstop offset='.75' stop-color='%23c9a24a'/%3E%3Cstop offset='1' stop-color='%23c9a24a' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='t' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%237ee6dd'/%3E%3Cstop offset='1' stop-color='%2312807a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 7H112M148 7H260' stroke='url(%23g)' stroke-width='2'/%3E%3Cpath d='M130 1l6 6-6 6-6-6z' fill='url(%23t)' stroke='%23c9a24a' stroke-width='1'/%3E%3Ccircle cx='117' cy='7' r='1.6' fill='%23c9a24a'/%3E%3Ccircle cx='143' cy='7' r='1.6' fill='%23c9a24a'/%3E%3C/svg%3E") center / contain no-repeat;
 }
@@ -1951,3 +1951,6 @@ p { margin: 0 0 1em; }
   .marquee__item { scroll-snap-align: start; }
   .marquee__item[aria-hidden='true'] { display: none; }
 }
+
+/* Subtítulos (Galería, Próximos eventos, secciones de Reservar): el mismo filete con gema, más chico */
+.events__subtitle::after { width: min(240px, 60%); height: 14px; margin-top: .35em; }
