@@ -31,7 +31,7 @@ export const SITE = {
 export const IMAGES = {
   logo: '/images/logo.png',
   // Etapas de la Méthode Mariposa (chenille, chrysalide, papillon)
-  stages: ['/images/stages/chenille.jpg', '/images/stages/chrysalide.jpg', '/images/stages/papillon.jpg'],
+  stages: ['/images/stages/chenille.jpg?v=2', '/images/stages/chrysalide.jpg', '/images/stages/papillon.jpg'],
   // Capas del logo para animar las alas (ver FlutterLogo)
   // ?v=N: subir el número cada vez que cambian las capas, así el navegador no usa las viejas
   logoLayers: {
