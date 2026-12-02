@@ -438,10 +438,5 @@
     "pickFirst": "Elegí tu primera clase",
     "pickStart": "¿Desde cuándo querés empezar?",
     "onlineTime": "Los días y horarios de las clases online los arreglás con Zulgey por WhatsApp."
-  },
-  "carousel": {
-    "prev": "Foto anterior",
-    "next": "Foto siguiente",
-    "goTo": "Ir a la foto {{n}}"
   }
 }

@@ -1883,66 +1883,34 @@ p { margin: 0 0 1em; }
 .plan-cal__chosen { width: 100%; }
 .bk-time.is-on { background: var(--purple); border-color: var(--purple); color: var(--ivory); }
 
-/* Carrusel de fotos (Eventos) */
-.carousel { --slide-w: min(78vw, 340px); --ease-out: cubic-bezier(0.23, 1, 0.32, 1); position: relative; max-width: 1200px; margin: 0 auto 3rem; }
-.carousel__track {
-  list-style: none; margin: 0; padding: 1.2rem calc((100% - var(--slide-w)) / 2);
-  display: flex; gap: clamp(0.6rem, 2vw, 1.4rem);
-  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
-  /* el gesto horizontal no dispara el "atrás" del navegador ni arrastra la página */
-  overscroll-behavior-x: contain;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-          mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+/* Cinta de fotos continua (Eventos) */
+.marquee {
+  --item-w: clamp(220px, 26vw, 340px); --gap: clamp(0.75rem, 1.6vw, 1.4rem);
+  overflow: hidden; margin: 0 auto 3rem; padding-block: 0.8rem;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+          mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
 }
-.carousel__track::-webkit-scrollbar { display: none; }
-.carousel__track:focus-visible { outline: 2px solid var(--purple); outline-offset: 4px; border-radius: 20px; }
-.carousel__slide {
-  flex: 0 0 var(--slide-w); scroll-snap-align: center; scroll-snap-stop: always; cursor: pointer;
-  transform: scale(0.86); opacity: 0.5;
-  transition: transform 500ms var(--ease-out), opacity 500ms var(--ease-out);
-  -webkit-tap-highlight-color: transparent;
+.marquee__track {
+  list-style: none; margin: 0; padding: 0; display: flex; width: max-content;
+  animation: marquee var(--marquee-duration, 48s) linear infinite;
 }
-.carousel__slide.is-active { transform: scale(1); opacity: 1; cursor: default; }
-.carousel__slide img {
+/* margen a la derecha de cada foto (no "gap"), así la mitad exacta empalma sin saltos */
+.marquee__item { flex: 0 0 var(--item-w); margin-inline-end: var(--gap); }
+.marquee__item img {
   display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
   user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
   border-radius: 22px; border: 1px solid rgb(214 168 79 / 0.65);
-  box-shadow: 0 14px 34px rgb(61 36 76 / 0.18);
+  box-shadow: 0 10px 26px rgb(61 36 76 / 0.16);
 }
-.carousel__nav {
-  position: absolute; top: calc(50% - 1.4rem); translate: 0 -50%; z-index: 1;
-  width: 2.9rem; height: 2.9rem; border-radius: 50%; display: grid; place-items: center;
-  font-size: 1.9rem; line-height: 1; color: var(--purple); cursor: pointer;
-  background: rgb(255 250 242 / 0.92); border: 1px solid rgb(214 168 79 / 0.8);
-  box-shadow: 0 4px 14px rgb(61 36 76 / 0.15);
-  transition: transform 160ms var(--ease-out), background-color 160ms ease;
-  touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
-}
-.carousel__nav span { margin-top: -0.15em; }
-.carousel__nav:active { transform: scale(0.94); }
-.carousel__nav--prev { inset-inline-start: max(0.5rem, calc(50% - var(--slide-w) / 2 - 3.6rem)); }
-.carousel__nav--next { inset-inline-end: max(0.5rem, calc(50% - var(--slide-w) / 2 - 3.6rem)); }
-[dir='rtl'] .carousel__nav span { display: inline-block; transform: scaleX(-1); }
-@media (hover: hover) and (pointer: fine) {
-  .carousel__nav:hover { background: #fff; }
-  .carousel__slide:not(.is-active):hover { opacity: 0.75; }
-}
-.carousel__nav:focus-visible, .carousel__dot:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
-.carousel__dots { display: flex; justify-content: center; align-items: center; gap: 0.15rem; margin-top: 0.4rem; }
-/* área táctil de 28px con el puntito chico adentro */
-.carousel__dot {
-  width: 1.75rem; height: 1.75rem; padding: 0; border: 0; background: none; cursor: pointer;
-  display: grid; place-items: center; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
-}
-.carousel__dot::after {
-  content: ''; width: 0.55rem; height: 0.55rem; border-radius: 50%; border: 1px solid #b08533; background: transparent;
-  transition: transform 300ms var(--ease-out), background-color 300ms ease;
-}
-.carousel__dot.is-on::after { background: #b08533; transform: scale(1.35); }
-@media (min-width: 900px) { .carousel { --slide-w: 340px; } }
-@media (min-width: 1600px) { .carousel { max-width: 88vw; --slide-w: 22vw; } }
-/* menos movimiento: sin escala, solo un cambio suave de opacidad */
+@keyframes marquee { to { transform: translateX(-50%); } }
+[dir='rtl'] .marquee__track { animation-direction: reverse; }
+/* pausa para mirar: mouse encima o dedo apretado */
+@media (hover: hover) and (pointer: fine) { .marquee:hover .marquee__track { animation-play-state: paused; } }
+.marquee:active .marquee__track { animation-play-state: paused; }
+/* menos movimiento: sin animación, fila que se desliza a mano */
 @media (prefers-reduced-motion: reduce) {
-  .carousel__slide { transform: none; transition: opacity 200ms ease; }
-  .carousel__dot::after { transition: background-color 200ms ease; }
+  .marquee { overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
+  .marquee__track { animation: none; }
+  .marquee__item { scroll-snap-align: start; }
+  .marquee__item[aria-hidden='true'] { display: none; }
 }
