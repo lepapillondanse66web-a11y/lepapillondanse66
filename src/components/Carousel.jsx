@@ -12,6 +12,7 @@ export default function Carousel({ images, label }) {
   const track = useRef(null)
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
+  const resume = useRef(0)
   const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
   const goTo = useCallback((i, smooth = true) => {
@@ -53,6 +54,11 @@ export default function Carousel({ images, label }) {
     }
   }, [])
 
+  // Arranca en la segunda foto, así se ven fotos a los dos lados desde el principio
+  useEffect(() => {
+    if (images.length > 2) goTo(1, false)
+  }, [goTo, images.length])
+
   // Pase automático (se detiene si la pestaña no está visible)
   useEffect(() => {
     if (reduced || paused || images.length < 2) return
@@ -64,9 +70,12 @@ export default function Carousel({ images, label }) {
 
   const onKey = (e) => {
     const rtl = getComputedStyle(e.currentTarget).direction === 'rtl'
-    if (e.key === 'ArrowRight') { e.preventDefault(); goTo(active + (rtl ? -1 : 1)) }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(active + (rtl ? 1 : -1)) }
+    // Con teclado el cambio es inmediato (sin animación)
+    if (e.key === 'ArrowRight') { e.preventDefault(); goTo(active + (rtl ? -1 : 1), false) }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(active + (rtl ? 1 : -1), false) }
   }
+
+  useEffect(() => () => clearTimeout(resume.current), [])
 
   return (
     <div
@@ -78,7 +87,8 @@ export default function Carousel({ images, label }) {
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
-      onTouchStart={() => setPaused(true)}
+      onTouchStart={() => { clearTimeout(resume.current); setPaused(true) }}
+      onTouchEnd={() => { clearTimeout(resume.current); resume.current = setTimeout(() => setPaused(false), 6000) }}
       onKeyDown={onKey}
     >
       <ul className="carousel__track" ref={track} tabIndex={0}>
