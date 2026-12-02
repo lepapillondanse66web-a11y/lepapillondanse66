@@ -44,16 +44,17 @@ export const IMAGES = {
     antennae: '/images/logo-antennae.png?v=5',
   },
   // Retrato de Sully recortado del afiche (página de terapias)
-  portrait: '/images/sully-portrait.jpg',
+  portrait: '/images/sully-portrait.jpg?v=2',
   sky: '/images/sky.jpg',
-  about: '/images/about.jpg',
+  about: '/images/about.jpg?v=2',
   philosophyBg: '/images/philosophy-bg-full.jpg',
   sully: '/images/sully.jpg',
+  // ?v=2: fotos nuevas del Wix (dic 2026); subir el número si se cambian
   courses: [
-    '/images/course-intuitive.jpg',
-    '/images/course-orientale.jpg',
+    '/images/course-intuitive.jpg?v=2',
+    '/images/course-orientale.jpg?v=2',
     '/images/course-prepa.jpg',
-    '/images/course-ateliers.jpg',
+    '/images/course-ateliers.jpg?v=2',
   ],
 }
 
@@ -65,5 +66,15 @@ export const EVENTS = {
     poster: '/video/hafla-poster.jpg',
     sources: ['/video/hafla.mp4'],
   },
-  gallery: [],
+  // Fotos profesionales del hafla en la playa (rescatadas del Wix de Zulgey)
+  gallery: [
+    { src: '/images/eventos/hafla-1.jpg', alt: 'Sully danse sur la plage' },
+    { src: '/images/eventos/hafla-2.jpg', alt: 'Sully avec son voile' },
+    { src: '/images/eventos/hafla-3.jpg', alt: 'Danse à deux sur la plage' },
+    { src: '/images/eventos/hafla-4.jpg', alt: 'Sully, danse orientale au bord de la mer' },
+    { src: '/images/eventos/hafla-5.jpg', alt: 'Danse en groupe sur la plage' },
+    { src: '/images/eventos/hafla-6.jpg', alt: 'Atelier sur la plage' },
+    { src: '/images/eventos/hafla-7.jpg', alt: 'Sully danse (noir et blanc)' },
+    { src: '/images/eventos/hafla-8.jpg', alt: 'Pique-nique dansé sur la plage' },
+  ],
 }

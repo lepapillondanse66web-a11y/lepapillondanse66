@@ -59,7 +59,7 @@ export default function DanseOrientale() {
       </p>
 
       <div className="lp__intro">
-        <SafeImg className="lp__img" src="/images/course-orientale.jpg" alt={t('lp.imgAlt')} loading="lazy" />
+        <SafeImg className="lp__img" src="/images/course-orientale.jpg?v=2" alt={t('lp.imgAlt')} loading="lazy" />
         <div className="lp__text">
           <h2 className="lp__h2">{t('lp.h2')}</h2>
           <p>{t('lp.text')}</p>
