@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Helmet } from 'react-helmet-async'
 import { EVENTS, SITE } from '../config/site'
 import OrnateButton from '../components/OrnateButton'
+import OrnateFrame from '../components/OrnateFrame'
 import Carousel from '../components/Carousel'
 import { pauseMusic } from '../lib/music'
 import { BOOKING_ENABLED } from '../config/booking'
@@ -25,12 +26,12 @@ function EventVideo({ title }) {
 
   if (failed) return null
   return (
-    <div className="events__video">
+    <OrnateFrame className="events__video">
       {/* Al darle play al video se pausa la música de fondo */}
       <video ref={ref} onPlay={pauseMusic} controls playsInline preload="metadata" poster={EVENTS.video.poster} title={title}>
         {EVENTS.video.sources.map((src) => <source key={src} src={src} type="video/mp4" />)}
       </video>
-    </div>
+    </OrnateFrame>
   )
 }
 

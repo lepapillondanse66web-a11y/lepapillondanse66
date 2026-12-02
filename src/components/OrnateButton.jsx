@@ -7,7 +7,7 @@ import { forwardRef, useId } from 'react'
 // Se adapta al ancho del texto. Acepta `as` para usarlo como link
 // (por ej. as={Link} o as="a").
 
-function Curl({ id, side }) {
+export function Curl({ id, side }) {
   return (
     <svg className={`ornate__curl ornate__curl--${side}`} viewBox="0 0 26 44" aria-hidden="true">
       <g fill="none" stroke={`url(#${id})`} strokeWidth="1.6" strokeLinecap="round">
@@ -20,7 +20,7 @@ function Curl({ id, side }) {
   )
 }
 
-function Gem({ id }) {
+export function Gem({ id }) {
   return (
     <svg className="ornate__gem" viewBox="0 0 40 18" aria-hidden="true">
       <defs>

@@ -1372,15 +1372,52 @@ p { margin: 0 0 1em; }
 }
 
 /* ---------- Eventos ---------- */
-.events__video {
-  max-width: 1100px;
-  margin: 0 auto 3rem;
-  padding: 6px;
-  border-radius: 24px;
-  background: linear-gradient(135deg, #f5e3b3, var(--gold) 40%, #f2d896 65%, #b08533);
-  box-shadow: 0 14px 40px rgb(61 36 76 / 0.22);
+/* Marco dorado como el de los botones grandes (borde doble, crema, gema y volutas) */
+.ornate-frame {
+  position: relative;
+  padding: clamp(8px, 1vw, 12px);
+  border: 2px solid transparent;
+  border-radius: 30px;
+  background:
+    linear-gradient(#fffaf4, var(--ivory) 55%, #f8e7d6) padding-box,
+    linear-gradient(135deg, #f5e3b3, var(--gold) 40%, #f2d896 65%, #b08533) border-box;
+  box-shadow: 0 14px 40px rgb(61 36 76 / 0.2), 0 0 0 5px rgb(245 227 179 / 0.25);
 }
-.events__video video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 19px; background: var(--plum); object-fit: cover; }
+/* línea dorada interior */
+.ornate-frame::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgb(214 168 79 / 0.75);
+  border-radius: 25px;
+  pointer-events: none;
+}
+.ornate-frame__inner { position: relative; z-index: 1; border-radius: 20px; overflow: hidden; }
+.ornate-frame .ornate__gem { inset-block-start: -10px; z-index: 2; width: 52px; height: 23px; inset-inline-start: calc(50% - 26px); }
+.ornate-frame .ornate__curl { width: 34px; height: 58px; z-index: 2; }
+.ornate-frame .ornate__curl--start { inset-inline-start: -33px; }
+.ornate-frame .ornate__curl--end { inset-inline-end: -33px; }
+.events__video { max-width: 1100px; margin: 0 auto 3rem; }
+.events__video video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--plum); object-fit: cover; }
+.events__video { margin-block-start: 1.6rem; }
+@media (min-width: 900px) {
+  .ornate-frame { padding: 14px; border-width: 2.5px; border-radius: 34px; }
+  .ornate-frame::after { inset: 6px; border-radius: 28px; }
+  .ornate-frame__inner { border-radius: 22px; }
+  .ornate-frame .ornate__gem { width: 110px; height: 50px; inset-block-start: -24px; inset-inline-start: calc(50% - 55px); }
+  .ornate-frame .ornate__curl { width: 52px; height: 88px; }
+  .ornate-frame .ornate__curl--start { inset-inline-start: -50px; }
+  .ornate-frame .ornate__curl--end { inset-inline-end: -50px; }
+}
+@media (max-width: 640px) {
+  .events__video { margin-inline: 22px; }
+  .ornate-frame { border-radius: 22px; padding: 7px; }
+  .ornate-frame::after { inset: 4px; border-radius: 18px; }
+  .ornate-frame__inner { border-radius: 15px; }
+  .ornate-frame .ornate__curl { width: 22px; height: 38px; }
+  .ornate-frame .ornate__curl--start { inset-inline-start: -21px; }
+  .ornate-frame .ornate__curl--end { inset-inline-end: -21px; }
+}
 .events__subtitle {
   margin: 0 0 1.25rem;
   text-align: center;
