@@ -51,7 +51,13 @@ export default function DanceOptions({ classTitle, modes, days, trialPrice, onTr
   const current = plans.find((g) => g.id === plan)
   const pack = current?.packs.find((p) => p.mode === mode) ?? null
   const from = (g) => Math.min(...g.packs.map((p) => Number(p.price)))
-  const calDays = mode === 'presencial' ? days : onlineDays
+  // En la sala, el plan de 1 clase por semana es solo los lunes (18:00–19:15);
+  // el de 2 clases suma el miércoles (11:00–12:00)
+  const salleDays = useMemo(() => {
+    if (!days || !pack || pack.per_week > 1) return days
+    return new Map([...days].filter(([k]) => new Date(`${k}T12:00:00Z`).getUTCDay() === 1))
+  }, [days, pack])
+  const calDays = mode === 'presencial' ? salleDays : onlineDays
 
   function pickPlan(id) {
     const g = plans.find((x) => x.id === id)
