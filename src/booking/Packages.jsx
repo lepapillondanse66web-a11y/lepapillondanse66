@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { usePrice } from '../components/ServiceCard'
 import Calendar from './Calendar'
 import { BookingForm, BookingSuccess } from './BookingForm'
-import { book, dayKey, fetchPackages, formatDay, formatTime, localLabel, tzName, visitorTz } from './api'
+import { book, dayKey, fetchBlockedDays, fetchPackages, formatDay, formatTime, localLabel, tzName, visitorTz } from './api'
 
 // Opciones de una clase, dentro de su página de reserva:
 //   · clase de prueba (en la sala, con fecha) → onTrial() y sigue el calendario
@@ -24,6 +24,11 @@ export default function DanceOptions({ classTitle, modes, days, trialPrice, onTr
   const [time, setTime] = useState(null) // en la sala: la clase elegida (iso)
   const [done, setDone] = useState(null)
 
+  const [blocked, setBlocked] = useState(() => new Set())
+  useEffect(() => {
+    fetchBlockedDays(dayKey(Date.now() + 86400000), dayKey(Date.now() + 56 * 86400000)).then(setBlocked)
+  }, [])
+
   useEffect(() => {
     fetchPackages()
       .then((all) => setPacks(all.filter((p) => modes.includes(p.mode))))
@@ -33,9 +38,12 @@ export default function DanceOptions({ classTitle, modes, days, trialPrice, onTr
   // Online: se puede empezar cualquier día de las próximas 8 semanas
   const onlineDays = useMemo(() => {
     const m = new Map()
-    for (let i = 1; i <= 56; i++) m.set(dayKey(Date.now() + i * 86400000), [])
+    for (let i = 1; i <= 56; i++) {
+      const k = dayKey(Date.now() + i * 86400000)
+      if (!blocked.has(k)) m.set(k, [])
+    }
     return m
-  }, [])
+  }, [blocked])
 
   const months = (n) => (n === 1 ? t('packs.month1') : t('packs.months', { n }))
   const perWeek = (n) => (n === 1 ? t('packs.perWeek1') : t('packs.perWeek', { n }))

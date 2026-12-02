@@ -10,7 +10,7 @@ await db.exec(`
   create function auth.uid() returns uuid language sql stable as
     $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
   set timezone = 'UTC';`)
-for (const f of ['20261030000000_reservas', '20261031000000_reglas_zulgey', '20261118000000_clases_danza', '20261130000000_zona_horaria_alumna', '20261130010000_primera_clase_gratis', '20261130020000_clase_de_prueba', '20261130030000_prueba_paga', '20261130040000_vacaciones_presencial', '20261201000000_paquetes', '20261201010000_paquetes_inicio'])
+for (const f of ['20261030000000_reservas', '20261031000000_reglas_zulgey', '20261118000000_clases_danza', '20261130000000_zona_horaria_alumna', '20261130010000_primera_clase_gratis', '20261130020000_clase_de_prueba', '20261130030000_prueba_paga', '20261130040000_vacaciones_presencial', '20261201000000_paquetes', '20261201010000_paquetes_inicio', '20261202000000_dias_sin_online'])
   await db.exec(readFileSync(new URL(`../migrations/${f}.sql`, import.meta.url), 'utf8'))
 
 const q = async (sql, p) => (await db.query(sql, p)).rows
@@ -63,6 +63,10 @@ await err(`select * from create_package_purchase('online1', 'S', 's@m.com', '', 
 const [s3] = await q(`update package_purchases set status='paid' where id=$1 returning *`, [s1.id])
 ok(d(s3.starts_on) === mon, 'al marcarlo pagado se respeta la fecha elegida')
 ok((await q(`select free_trial from services where key='pilatesOnline'`))[0].free_trial === false, 'preparación corporal (online) ya no tiene clase de prueba')
+
+const bd = (await q(`select d::text from blocked_days('2026-12-18', '2027-01-05') d`)).map((r) => Object.values(r)[0])
+ok(bd[0] === '2026-12-20' && bd.at(-1) === '2027-01-03' && bd.length === 15, `sin turnos del 20/12 al 3/1 → ${bd[0]} … ${bd.at(-1)} (${bd.length} días)`)
+ok((await q(`select count(*)::int n from available_slots('tarot', '2026-12-21', '2027-01-02')`))[0].n === 0, 'las sesiones online no se pueden reservar en esas fechas')
 
 console.log(fails ? `\n${fails} fallas` : '\nTodo bien')
 process.exit(fails ? 1 : 0)

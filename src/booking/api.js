@@ -115,6 +115,13 @@ export async function fetchClosures() {
   return data
 }
 
+// Días enteros sin turnos (vacaciones o viajes de Zulgey), para los planes online
+export async function fetchBlockedDays(from, to) {
+  const { data, error } = await supabase.rpc('blocked_days', { p_from: from, p_to: to })
+  if (error) return new Set()
+  return new Set(data.map((r) => (typeof r === 'string' ? r : Object.values(r)[0])))
+}
+
 // Paquetes mensuales activos (los que Zulgey prende en el panel)
 export async function fetchPackages() {
   const { data, error } = await supabase.from('packages').select('key, mode, months, per_week, price')
