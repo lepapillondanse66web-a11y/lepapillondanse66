@@ -2003,10 +2003,20 @@ p { margin: 0 0 1em; }
   pointer-events: none;
 }
 .sully-video__text .block__title { margin-block-end: 1rem; }
+.sully-video__quote { text-wrap: balance; margin: 0 auto 1rem; max-width: 30ch; font-family: var(--f-text); font-style: italic; font-weight: 600; font-size: clamp(1.3rem, 1rem + 1vw, 1.75rem); line-height: 1.3; color: var(--purple); }
 .sully-video__text .info { font-size: 1.22rem; color: var(--plum); margin-block-end: 1.4rem; }
 .sully-video__text small { display: inline-block; margin-block-start: .35rem; font-size: .82em; font-style: italic; color: var(--purple); }
 .sully-video video::cue { font-size: .95em; line-height: 1.35; background: rgb(40 20 50 / .72); color: #fff; }
+/* En escritorio: mismo ancho y misma grilla de dos columnas que la presentación
+   de arriba (.about), así crece con la pantalla en vez de quedar chico */
 @media (min-width: 760px) {
-  .sully-video { grid-template-columns: 340px 1fr; align-items: center; gap: 3.5rem; }
-  .sully-video__frame { width: 100%; }
+  .sully-video {
+    max-width: var(--max);
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    margin-block-start: clamp(3.5rem, 6vw, 6rem);
+  }
+  .sully-video__frame { width: min(100%, 440px); }
+  .sully-video__text { max-width: 34rem; }
 }

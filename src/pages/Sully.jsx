@@ -46,6 +46,7 @@ function SullyVideo() {
       </OrnateFrame>
       <div className="sully-video__text">
         <h2 className="block__title">{t('sully.videoTitle')}</h2>
+        <blockquote className="sully-video__quote">{t('sully.videoQuote')}</blockquote>
         <p className="info">
           {t('sully.videoText')}
           {t('sully.videoLang') && <><br /><small>{t('sully.videoLang')}</small></>}
