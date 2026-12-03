@@ -2,11 +2,24 @@ import { useTranslation } from 'react-i18next'
 import { REVIEWS, REVIEW_LINK } from '../config/reviews'
 import OrnateButton from './OrnateButton'
 
-// Opiniones de alumnas. No se muestra nada hasta que haya opiniones cargadas
-// en src/config/reviews.js.
+// Opiniones de alumnas (src/config/reviews.js). Mientras no haya ninguna
+// cargada, se muestra solo la invitación a dejar la primera en Google.
 export default function Reviews() {
   const { t } = useTranslation()
-  if (!REVIEWS.length) return null
+  if (!REVIEWS.length) {
+    return (
+      <section className="block lilac reviews reviews--empty">
+        <h2 className="block__title">{t('reviews.emptyTitle')}</h2>
+        <p className="info reviews__invite">{t('reviews.emptyText')}</p>
+        <p className="review__stars reviews__deco" aria-hidden="true">★★★★★</p>
+        <p className="center">
+          <OrnateButton as="a" size="sm" href={REVIEW_LINK} target="_blank" rel="noopener">
+            {t('reviews.leave')}
+          </OrnateButton>
+        </p>
+      </section>
+    )
+  }
   return (
     <section className="block lilac reviews">
       <h2 className="block__title">{t('reviews.title')}</h2>

@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { SITE, IMAGES } from '../config/site'
+import { REVIEW_LINK } from '../config/reviews'
 
 const Icon = {
   facebook: (
@@ -37,6 +38,9 @@ export default function Footer() {
             ))}
           </ul>
           <p>{t('contact.address')}</p>
+          <p className="footer__review">
+            <a href={REVIEW_LINK} target="_blank" rel="noopener"><span aria-hidden="true">★ </span>{t('footer.review')}</a>
+          </p>
         </div>
       </div>
       <p className="footer__legal">© {year} {SITE.name}. {t('footer.rights')}</p>

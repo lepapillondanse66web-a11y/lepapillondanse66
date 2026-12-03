@@ -85,7 +85,8 @@
   },
   "footer": {
     "tagline": "Danse, transformation, féminité, expression de soi.",
-    "rights": "Tous droits réservés."
+    "rights": "Tous droits réservés.",
+    "review": "Laissez un avis sur Google"
   },
   "notFound": {
     "title": "Page introuvable",
@@ -402,7 +403,9 @@
   "reviews": {
     "title": "Ce qu'en disent les élèves",
     "leave": "Laisser un avis",
-    "stars": "{{n}} étoiles sur 5"
+    "stars": "{{n}} étoiles sur 5",
+    "emptyTitle": "Vous avez déjà suivi un cours ?",
+    "emptyText": "Partagez votre expérience sur Google : votre avis aide d’autres femmes à oser faire le premier pas."
   },
   "packs": {
     "heading": "Forfaits : 1 mois ou 3 mois",

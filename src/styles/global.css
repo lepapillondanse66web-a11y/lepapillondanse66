@@ -1963,3 +1963,10 @@ p { margin: 0 0 1em; }
   border: 1px solid rgb(214 168 79 / 0.55); border-radius: 18px;
   box-shadow: 0 6px 20px rgb(61 36 76 / 0.1);
 }
+
+/* Invitación a dejar la primera opinión (mientras no haya opiniones cargadas) */
+.reviews--empty .reviews__invite { max-width: 34rem; margin-inline: auto; text-align: center; }
+.reviews__deco { text-align: center; font-size: 1.4rem; margin: .4rem 0 1rem; }
+.footer__review { margin: .4rem 0 0; }
+.footer__review a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+.footer__review span { color: #b8862f; }
