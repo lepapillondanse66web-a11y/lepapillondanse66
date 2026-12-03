@@ -60,12 +60,17 @@ export const IMAGES = {
 
 // Video de presentación de Sully (vertical, habla en francés).
 // Subtítulos: un archivo .vtt por idioma en public/video/subtitulos/.
-// Se activa solo el del idioma de la página; en francés no hace falta.
-// Para sumar uno, agregar el idioma a `subtitles` (ej. es: '/video/subtitulos/sully-es.vtt').
+// Se prende solo el del idioma de la página (en francés quedan apagados,
+// pero se pueden activar desde el reproductor).
 export const SULLY_VIDEO = {
   src: '/video/sully.mp4',
   poster: '/video/sully-poster.jpg',
-  subtitles: {},
+  subtitles: {
+    fr: '/video/subtitulos/sully-fr.vtt',
+    es: '/video/subtitulos/sully-es.vtt',
+    en: '/video/subtitulos/sully-en.vtt',
+    ar: '/video/subtitulos/sully-ar.vtt',
+  },
 }
 
 // Eventos: video profesional (hafla en la playa) y galería de fotos.

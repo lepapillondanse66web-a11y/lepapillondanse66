@@ -7,6 +7,8 @@ import OrnateFrame from '../components/OrnateFrame'
 import OrnateButton from '../components/OrnateButton'
 import { musicPlaying, pauseMusic, playMusic } from '../lib/music'
 
+const SUB_LABELS = { fr: 'Français', es: 'Español', en: 'English', ar: 'العربية' }
+
 // Video de presentación: no arranca solo (es Sully hablando). Al darle play se
 // pausa la música de fondo y vuelve cuando termina o al salir de la página.
 function SullyVideo() {
@@ -15,7 +17,6 @@ function SullyVideo() {
   const ref = useRef(null)
   const musicWasOn = useRef(false)
   const [failed, setFailed] = useState(false)
-  const track = SULLY_VIDEO.subtitles[lang]
 
   useEffect(() => () => { if (musicWasOn.current) playMusic() }, [])
 
@@ -34,10 +35,13 @@ function SullyVideo() {
   return (
     <div className="sully-video">
       <OrnateFrame className="sully-video__frame">
-        <video ref={ref} controls playsInline preload="metadata" poster={SULLY_VIDEO.poster}
+        <video key={lang} ref={ref} controls playsInline preload="metadata" poster={SULLY_VIDEO.poster}
           title={t('sully.videoTitle')} lang="fr" onPlay={onPlay} onEnded={onEnded} onError={() => setFailed(true)}
           src={SULLY_VIDEO.src}>
-          {track && <track kind="subtitles" src={track} srcLang={lang} label={lang.toUpperCase()} default />}
+          {Object.entries(SULLY_VIDEO.subtitles).map(([code, src]) => (
+            <track key={code} kind="subtitles" src={src} srcLang={code} label={SUB_LABELS[code]}
+              default={code === lang && lang !== 'fr'} />
+          ))}
         </video>
       </OrnateFrame>
       <div className="sully-video__text">
