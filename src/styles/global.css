@@ -1970,3 +1970,23 @@ p { margin: 0 0 1em; }
 .footer__review { margin: .4rem 0 0; }
 .footer__review a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
 .footer__review span { color: #b8862f; }
+
+/* Sully: video de presentación (vertical) con el marco dorado */
+.sully-video {
+  max-width: 880px;
+  margin: 3.5rem auto 1rem;
+  padding-inline: 2.4rem; /* lugar para las volutas del marco */
+  display: grid;
+  gap: 2rem;
+  justify-items: center;
+  text-align: center;
+}
+.sully-video__frame { width: min(100%, 320px); }
+.sully-video video { display: block; width: 100%; aspect-ratio: 9 / 16; background: var(--plum); object-fit: cover; }
+.sully-video__text .block__title { margin-block-end: 1rem; }
+.sully-video__text small { opacity: .75; font-style: italic; }
+.sully-video video::cue { font-size: .95em; line-height: 1.35; background: rgb(40 20 50 / .72); color: #fff; }
+@media (min-width: 760px) {
+  .sully-video { grid-template-columns: 340px 1fr; align-items: center; gap: 3.5rem; }
+  .sully-video__frame { width: 100%; }
+}

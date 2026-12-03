@@ -58,6 +58,16 @@ export const IMAGES = {
   ],
 }
 
+// Video de presentación de Sully (vertical, habla en francés).
+// Subtítulos: un archivo .vtt por idioma en public/video/subtitulos/.
+// Se activa solo el del idioma de la página; en francés no hace falta.
+// Para sumar uno, agregar el idioma a `subtitles` (ej. es: '/video/subtitulos/sully-es.vtt').
+export const SULLY_VIDEO = {
+  src: '/video/sully.mp4',
+  poster: '/video/sully-poster.jpg',
+  subtitles: {},
+}
+
 // Eventos: video profesional (hafla en la playa) y galería de fotos.
 // Para la galería: poner las fotos en public/images/eventos/ y agregarlas a
 // `gallery` ({ src, alt }). Si la lista está vacía, la galería no se muestra.
