@@ -63,7 +63,7 @@ export const IMAGES = {
 // `gallery` ({ src, alt }). Si la lista está vacía, la galería no se muestra.
 export const EVENTS = {
   video: {
-    poster: '/video/hafla-poster.jpg',
+    poster: '/video/hafla-poster.jpg?v=2', // cuadro del segundo 2,6 (frente al mar)
     sources: ['/video/hafla.mp4'],
   },
   // Fotos profesionales del hafla en la playa (rescatadas del Wix de Zulgey)

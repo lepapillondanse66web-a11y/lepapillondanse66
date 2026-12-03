@@ -49,6 +49,9 @@ export async function playMusic() {
   }
 }
 
+// ¿Está sonando la música de fondo ahora?
+export const musicPlaying = () => !!audio && !audio.paused
+
 export function pauseMusic() {
   pausedByBackground = false
   audio?.pause()

@@ -12,7 +12,20 @@ import LanguageSwitcher from './LanguageSwitcher'
 // ya entró (o llegó directo a una página de reservas), al moverse por el menú
 // no vuelve a aparecer.
 let done = false
+const waiting = new Set()
+const finish = () => {
+  done = true
+  waiting.forEach((fn) => fn())
+  waiting.clear()
+}
 export const skipWelcome = () => { done = true }
+// Corre `fn` cuando la persona ya entró al sitio (enseguida si ya había entrado).
+// Devuelve una función para cancelar la espera.
+export function whenEntered(fn) {
+  if (done) { fn(); return () => {} }
+  waiting.add(fn)
+  return () => waiting.delete(fn)
+}
 
 export default function Welcome() {
   const { t } = useTranslation()
@@ -52,10 +65,9 @@ export default function Welcome() {
   if (state === 'closed') return null
 
   const enter = (withMusic) => {
-    done = true
     if (withMusic) playMusic()
     setState('closing')
-    setTimeout(() => setState('closed'), 700)
+    setTimeout(() => { setState('closed'); finish() }, 700)
   }
 
   return (

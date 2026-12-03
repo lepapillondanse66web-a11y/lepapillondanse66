@@ -5,11 +5,15 @@ import { EVENTS, SITE } from '../config/site'
 import OrnateButton from '../components/OrnateButton'
 import OrnateFrame from '../components/OrnateFrame'
 import Carousel from '../components/Carousel'
-import { pauseMusic } from '../lib/music'
+import { musicPlaying, pauseMusic, playMusic } from '../lib/music'
+import { whenEntered } from '../components/Welcome'
 import { BOOKING_ENABLED } from '../config/booking'
 
 // Eventos con cupo e inscripción (solo con el sistema de reservas propio)
 const UpcomingEvents = BOOKING_ENABLED ? lazy(() => import('../booking/UpcomingEvents')) : () => null
+
+// Volumen del video de eventos (0 a 1)
+const VIDEO_VOLUME = 0.35
 
 // Video: si ninguna fuente carga, se oculta en vez de mostrar un reproductor roto
 function EventVideo({ title }) {
@@ -24,11 +28,41 @@ function EventVideo({ title }) {
     return () => last.removeEventListener('error', onError)
   }, [])
 
+  // Arranca solo al entrar a la página, con el volumen bajo (como fondo).
+  // Si sonaba la música, se pausa y vuelve cuando termina el video o al salir.
+  // Si el navegador no deja reproducir con sonido, arranca sin sonido.
+  // Con "reducir movimiento" activado no arranca solo.
+  const musicWasOn = useRef(false)
+  useEffect(() => {
+    const v = ref.current
+    if (!v || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
+    const cancel = whenEntered(() => {
+      musicWasOn.current = musicPlaying()
+      v.volume = VIDEO_VOLUME
+      v.play().catch(() => {
+        v.muted = true
+        v.play().catch(() => {})
+      })
+    })
+    return () => {
+      cancel()
+      if (musicWasOn.current) playMusic()
+    }
+  }, [])
+
+  const onEnded = () => {
+    if (musicWasOn.current) {
+      musicWasOn.current = false
+      playMusic()
+    }
+  }
+
   if (failed) return null
   return (
     <OrnateFrame className="events__video">
       {/* Al darle play al video se pausa la música de fondo */}
-      <video ref={ref} onPlay={pauseMusic} controls playsInline preload="metadata" poster={EVENTS.video.poster} title={title}>
+      <video ref={ref} onPlay={pauseMusic} onEnded={onEnded} controls playsInline preload="auto"
+        poster={EVENTS.video.poster} title={title}>
         {EVENTS.video.sources.map((src) => <source key={src} src={src} type="video/mp4" />)}
       </video>
     </OrnateFrame>
