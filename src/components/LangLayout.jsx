@@ -7,7 +7,7 @@ import { LANGUAGES, DEFAULT_LANG, getDir, isSupported } from '../i18n'
 import { SITE } from '../config/site'
 import Header from './Header'
 import Footer from './Footer'
-import Welcome from './Welcome'
+import Welcome, { skipWelcome } from './Welcome'
 import useReveal from '../hooks/useReveal'
 
 export default function LangLayout() {
@@ -61,8 +61,9 @@ export default function LangLayout() {
         ))}
         <link rel="alternate" hrefLang="x-default" href={urlFor(DEFAULT_LANG)} />
       </Helmet>
-      {/* Las páginas de reserva (y el link de cancelar del email) abren directo */}
-      {!rest.startsWith('reserver') && <Welcome />}
+      {/* Las páginas de reserva (y el link de cancelar del email) abren directo,
+          y desde ahí ya no se muestra la bienvenida al pasar a otra página */}
+      {rest.startsWith('reserver') ? skipWelcome() : <Welcome />}
       <Header full={!rest} />
       <main id="main">
         {/* key = página sin el idioma: al cambiar de página hay fundido,

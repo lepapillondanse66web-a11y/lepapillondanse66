@@ -8,9 +8,15 @@ import LanguageSwitcher from './LanguageSwitcher'
 // Pantalla de bienvenida con el logo. Al tocar "Entrer" se abre la página
 // y arranca la música (ese toque es el permiso que piden los navegadores).
 // El contenido del sitio se carga igual por debajo, así Google lo lee.
+// La bienvenida se muestra una sola vez por carga de la página: si la persona
+// ya entró (o llegó directo a una página de reservas), al moverse por el menú
+// no vuelve a aparecer.
+let done = false
+export const skipWelcome = () => { done = true }
+
 export default function Welcome() {
   const { t } = useTranslation()
-  const [state, setState] = useState('open') // open | closing | closed
+  const [state, setState] = useState(() => (done ? 'closed' : 'open')) // open | closing | closed
   // La intro de la mariposa se ve en las primeras 3 cargas de la visita
   // (entrar y recargar); después la bienvenida aparece directo
   const INTRO_VECES = 3
@@ -22,12 +28,14 @@ export default function Welcome() {
     }
   })
   useEffect(() => {
+    if (state === 'closed') return // ya había entrado: no cuenta como otra carga
     try {
       const n = Number(sessionStorage.getItem('papillon-intro') || 0)
       sessionStorage.setItem('papillon-intro', String(n + 1))
     } catch {
       /* sin almacenamiento: se ve la intro siempre */
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   const button = useRef(null)
 
@@ -44,6 +52,7 @@ export default function Welcome() {
   if (state === 'closed') return null
 
   const enter = (withMusic) => {
+    done = true
     if (withMusic) playMusic()
     setState('closing')
     setTimeout(() => setState('closed'), 700)
