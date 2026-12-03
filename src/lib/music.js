@@ -32,7 +32,8 @@ function fadeIn(a) {
   a.volume = 0
   const start = performance.now()
   const step = (now) => {
-    const progress = Math.min((now - start) / FADE_MS, 1)
+    // El reloj de la animación puede ir un poco antes que `start`: nunca menos de 0
+    const progress = Math.min(Math.max((now - start) / FADE_MS, 0), 1)
     a.volume = VOLUME * progress
     if (progress < 1 && !a.paused) requestAnimationFrame(step)
   }

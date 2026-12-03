@@ -462,5 +462,9 @@
       "7": "domingos"
     },
     "trialDays": "Clase de prueba en la sala de Perpignan, los {{days}}. Después de reservar, arreglás el horario con Zulgey por WhatsApp."
+  },
+  "errors": {
+    "page": "Hubo un problema al cargar esta parte de la página.",
+    "reload": "Recargar"
   }
 }

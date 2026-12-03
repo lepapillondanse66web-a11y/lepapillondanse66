@@ -462,5 +462,9 @@
       "7": "dimanche"
     },
     "trialDays": "Cours d’essai en salle à Perpignan, le {{days}}. Après la réservation, vous fixez l’horaire avec Zulgey sur WhatsApp."
+  },
+  "errors": {
+    "page": "Un problème est survenu lors du chargement de la page.",
+    "reload": "Recharger"
   }
 }

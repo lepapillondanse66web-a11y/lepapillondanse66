@@ -1,4 +1,6 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
+import { lazyPage } from '../lib/lazyPage'
+import ErrorBoundary from '../components/ErrorBoundary'
 import { useTranslation } from 'react-i18next'
 import { Helmet } from 'react-helmet-async'
 import { EVENTS, SITE } from '../config/site'
@@ -10,7 +12,7 @@ import { whenEntered } from '../components/Welcome'
 import { BOOKING_ENABLED } from '../config/booking'
 
 // Eventos con cupo e inscripción (solo con el sistema de reservas propio)
-const UpcomingEvents = BOOKING_ENABLED ? lazy(() => import('../booking/UpcomingEvents')) : () => null
+const UpcomingEvents = BOOKING_ENABLED ? lazyPage(() => import('../booking/UpcomingEvents')) : () => null
 
 // Volumen del video de eventos (0 a 1)
 const VIDEO_VOLUME = 0.35
@@ -81,9 +83,11 @@ export default function Events() {
 
       <EventVideo title={t('events.videoTitle')} />
 
-      <Suspense fallback={null}>
-        <UpcomingEvents />
-      </Suspense>
+      <ErrorBoundary silent>
+        <Suspense fallback={null}>
+          <UpcomingEvents />
+        </Suspense>
+      </ErrorBoundary>
 
       {gallery.length > 0 && (
         <>

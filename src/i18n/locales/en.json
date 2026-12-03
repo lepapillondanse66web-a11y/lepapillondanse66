@@ -462,5 +462,9 @@
       "7": "Sundays"
     },
     "trialDays": "Trial class in the studio in Perpignan, on {{days}}. After booking, you arrange the time with Zulgey on WhatsApp."
+  },
+  "errors": {
+    "page": "Something went wrong while loading this page.",
+    "reload": "Reload"
   }
 }

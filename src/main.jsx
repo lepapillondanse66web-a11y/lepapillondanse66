@@ -5,6 +5,7 @@ import { HelmetProvider } from 'react-helmet-async'
 import './i18n'
 import './styles/global.css'
 import App from './App'
+import ErrorBoundary from './components/ErrorBoundary'
 
 // Los links de invitación y de "olvidé mi contraseña" de Supabase pueden
 // llegar a cualquier página del sitio con el inicio de sesión en el #hash:
@@ -17,7 +18,9 @@ createRoot(document.getElementById('root')).render(
   <StrictMode>
     <HelmetProvider>
       <BrowserRouter>
-        <App />
+        <ErrorBoundary>
+          <App />
+        </ErrorBoundary>
       </BrowserRouter>
     </HelmetProvider>
   </StrictMode>,

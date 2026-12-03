@@ -1,4 +1,6 @@
-import { lazy, Suspense } from 'react'
+import { Suspense } from 'react'
+import { lazyPage } from './lib/lazyPage'
+import ErrorBoundary from './components/ErrorBoundary'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { detectLanguage } from './i18n'
 import LangLayout from './components/LangLayout'
@@ -12,13 +14,13 @@ import NotFound from './pages/NotFound'
 import { BOOKING_ENABLED } from './config/booking'
 
 // Reservas y panel: se cargan solo cuando se visitan
-const BookIndex = lazy(() => import('./booking/BookIndex'))
-const BookService = lazy(() => import('./booking/BookService'))
-const CancelBooking = lazy(() => import('./booking/CancelBooking'))
-const Admin = lazy(() => import('./admin/Admin'))
-const DanseOrientale = lazy(() => import('./pages/DanseOrientale'))
+const BookIndex = lazyPage(() => import('./booking/BookIndex'))
+const BookService = lazyPage(() => import('./booking/BookService'))
+const CancelBooking = lazyPage(() => import('./booking/CancelBooking'))
+const Admin = lazyPage(() => import('./admin/Admin'))
+const DanseOrientale = lazyPage(() => import('./pages/DanseOrientale'))
 
-const page = (el) => <Suspense fallback={<div className="page-loading" />}>{el}</Suspense>
+const page = (el) => <ErrorBoundary><Suspense fallback={<div className="page-loading" />}>{el}</Suspense></ErrorBoundary>
 
 export default function App() {
   return (

@@ -11,7 +11,11 @@ import LanguageSwitcher from './LanguageSwitcher'
 // La bienvenida se muestra una sola vez por carga de la página: si la persona
 // ya entró (o llegó directo a una página de reservas), al moverse por el menú
 // no vuelve a aparecer.
-let done = false
+// Si la página se acaba de recargar sola (ver lib/lazyPage.js), la persona ya
+// había entrado: no se le vuelve a mostrar la bienvenida.
+let done = (() => {
+  try { return Date.now() - Number(sessionStorage.getItem('papillon-recarga') || 0) < 20000 } catch { return false }
+})()
 const waiting = new Set()
 const finish = () => {
   done = true
