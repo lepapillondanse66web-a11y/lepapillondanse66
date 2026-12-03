@@ -1983,8 +1983,28 @@ p { margin: 0 0 1em; }
 }
 .sully-video__frame { width: min(100%, 320px); }
 .sully-video video { display: block; width: 100%; aspect-ratio: 9 / 16; background: var(--plum); object-fit: cover; }
+/* Mismo halo marfil que el texto de arriba (.about__text): se lee sobre el mar */
+.sully-video__text {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(1.25rem, 3vw, 2rem) clamp(1rem, 3vw, 2rem);
+  text-shadow: 0 0 14px rgb(255 245 250 / 0.95), 0 0 3px rgb(255 245 250 / 0.85);
+}
+.sully-video__text::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -8% -12%;
+  background: radial-gradient(ellipse at center, rgb(255 244 250 / 0.72), rgb(255 244 250 / 0.45) 50%, transparent 76%);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 45%, transparent 74%);
+  mask-image: radial-gradient(ellipse at center, #000 45%, transparent 74%);
+  pointer-events: none;
+}
 .sully-video__text .block__title { margin-block-end: 1rem; }
-.sully-video__text small { opacity: .75; font-style: italic; }
+.sully-video__text .info { font-size: 1.22rem; color: var(--plum); margin-block-end: 1.4rem; }
+.sully-video__text small { display: inline-block; margin-block-start: .35rem; font-size: .82em; font-style: italic; color: var(--purple); }
 .sully-video video::cue { font-size: .95em; line-height: 1.35; background: rgb(40 20 50 / .72); color: #fff; }
 @media (min-width: 760px) {
   .sully-video { grid-template-columns: 340px 1fr; align-items: center; gap: 3.5rem; }
